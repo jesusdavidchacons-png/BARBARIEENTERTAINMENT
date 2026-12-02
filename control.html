@@ -9,15 +9,22 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --pino-oscuro: #081c14;
+      --pino-medio: #0f3626;
+      --rojo-navidad: #9e1928;
+      --oro-calido: #f5be41;
+      --crema-oro: #fde68a;
+    }
+
     .font-netflix { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.06em; }
     .font-gala { font-family: 'Cinzel', serif; }
     .font-mono-num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
 
-    /* Logo CVG en blanco total y sutil para overlays en GitHub */
-    .logo-cvg-blanco-sutil {
-      -webkit-filter: brightness(0) invert(1);
-      filter: brightness(0) invert(1);
-      opacity: 0.82;
+    /* LOGOCVG.png en blanco puro y pequeño */
+    .logo-cvg-blanco {
+      -webkit-filter: brightness(0) invert(1) drop-shadow(0 0 6px rgba(255, 255, 255, 0.35));
+      filter: brightness(0) invert(1) drop-shadow(0 0 6px rgba(255, 255, 255, 0.35));
     }
 
     body.overlay-mode {
@@ -27,15 +34,100 @@
       padding: 0 !important;
     }
 
-    .guirnalda-pleca {
-      background: linear-gradient(90deg, #d92638 0%, #f5c249 50%, #16a34a 100%);
+    /* Guirnalda navideña con luces animadas */
+    .guirnalda-luces {
+      background: repeating-linear-gradient(
+        90deg,
+        #d92638 0px,
+        #d92638 18px,
+        #f5be41 18px,
+        #f5be41 36px,
+        #16a34a 36px,
+        #16a34a 54px,
+        #f59e0b 54px,
+        #f59e0b 72px
+      );
+      background-size: 72px 100%;
+      animation: lucesCorriendo 2.4s linear infinite;
     }
 
-    /* Animaciones de entrada y salida para inserts del overlay */
-    @keyframes plecaEnterUp {
+    @keyframes lucesCorriendo {
+      0% { background-position: 0 0; }
+      100% { background-position: 72px 0; }
+    }
+
+    @keyframes parpadeoEstrella {
+      0%, 100% { opacity: 0.45; transform: scale(0.85) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.2) rotate(18deg); }
+    }
+
+    .estrella-navidad {
+      display: inline-block;
+      color: var(--oro-calido);
+      animation: parpadeoEstrella 1.8s ease-in-out infinite;
+    }
+
+    /* ===================== ANIMACIONES DE ENTRADA Y SALIDA ===================== */
+    @keyframes enterFromLeft {
       0% {
         opacity: 0;
-        transform: translateY(24px) scale(0.98);
+        transform: translateX(-48px) scale(0.95);
+      }
+      70% {
+        opacity: 1;
+        transform: translateX(6px) scale(1.01);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    @keyframes exitToLeft {
+      0% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateX(-42px) scale(0.95);
+      }
+    }
+
+    @keyframes enterFromRight {
+      0% {
+        opacity: 0;
+        transform: translateX(48px) scale(0.95);
+      }
+      70% {
+        opacity: 1;
+        transform: translateX(-6px) scale(1.01);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    @keyframes exitToRight {
+      0% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateX(42px) scale(0.95);
+      }
+    }
+
+    @keyframes enterFromTop {
+      0% {
+        opacity: 0;
+        transform: translateY(-34px) scale(0.94);
+      }
+      72% {
+        opacity: 1;
+        transform: translateY(5px) scale(1.01);
       }
       100% {
         opacity: 1;
@@ -43,21 +135,25 @@
       }
     }
 
-    @keyframes plecaExitDown {
+    @keyframes exitToTop {
       0% {
         opacity: 1;
         transform: translateY(0) scale(1);
       }
       100% {
         opacity: 0;
-        transform: translateY(18px) scale(0.98);
+        transform: translateY(-28px) scale(0.95);
       }
     }
 
-    @keyframes plecaEnterTop {
+    @keyframes enterFromBottom {
       0% {
         opacity: 0;
-        transform: translateY(-18px) scale(0.98);
+        transform: translateY(38px) scale(0.95);
+      }
+      70% {
+        opacity: 1;
+        transform: translateY(-5px) scale(1.01);
       }
       100% {
         opacity: 1;
@@ -65,106 +161,121 @@
       }
     }
 
-    @keyframes plecaExitTop {
+    @keyframes exitToBottom {
       0% {
         opacity: 1;
         transform: translateY(0) scale(1);
       }
       100% {
         opacity: 0;
-        transform: translateY(-14px) scale(0.98);
+        transform: translateY(32px) scale(0.95);
       }
     }
 
-    .anim-enter-up {
-      animation: plecaEnterUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+    .fx-in-left { animation: enterFromLeft 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .fx-out-left { animation: exitToLeft 0.38s cubic-bezier(0.4, 0, 1, 1) forwards; }
 
-    .anim-exit-down {
-      animation: plecaExitDown 0.34s cubic-bezier(0.4, 0, 1, 1) forwards;
-    }
+    .fx-in-right { animation: enterFromRight 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .fx-out-right { animation: exitToRight 0.38s cubic-bezier(0.4, 0, 1, 1) forwards; }
 
-    .anim-enter-top {
-      animation: plecaEnterTop 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+    .fx-in-top { animation: enterFromTop 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .fx-out-top { animation: exitToTop 0.36s cubic-bezier(0.4, 0, 1, 1) forwards; }
 
-    .anim-exit-top {
-      animation: plecaExitTop 0.32s cubic-bezier(0.4, 0, 1, 1) forwards;
-    }
+    .fx-in-bottom { animation: enterFromBottom 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .fx-out-bottom { animation: exitToBottom 0.38s cubic-bezier(0.4, 0, 1, 1) forwards; }
   </style>
 </head>
-<body class="min-h-full bg-[#070b0e] text-slate-100" style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif;">
+<body class="min-h-full text-slate-100" style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: radial-gradient(circle at 15% 10%, rgba(158, 25, 40, 0.24), transparent 45%), radial-gradient(circle at 85% 15%, rgba(22, 101, 52, 0.28), transparent 45%), #07120e;">
 
   <!-- =========================================================================
        CAPA OVERLAY TRANSPARENTE PARA YOLOBOX (VISIBLE EN ?mode=overlay)
        ========================================================================= -->
   <div id="yoloboxOverlayStage" class="hidden fixed inset-0 pointer-events-none select-none overflow-hidden">
-    <!-- Insert Superior Izquierdo: Bug / Tally EN VIVO · CVG con LOGOCVG.png blanco sutil -->
-    <div id="ovBugBox" class="hidden absolute top-7 left-8 flex items-center gap-3 px-4 py-2 rounded-lg bg-[#070d0b]/88 border border-white/15 shadow-2xl">
-      <span id="ovLiveDot" class="w-2.5 h-2.5 rounded-full bg-[#ef4444] animate-ping"></span>
-      <span id="ovLiveTag" class="font-netflix text-xl text-white leading-none">EN VIVO</span>
-      <span class="text-white/25">|</span>
-      <img src="./LOGOCVG.png" alt="CVG" class="h-5 w-auto object-contain logo-cvg-blanco-sutil" />
+
+    <!-- Insert Superior Izquierdo: EN VIVO + pequeño LOGOCVG.png en blanco -->
+    <div id="ovBugBox" class="hidden absolute top-7 left-8 rounded-xl overflow-hidden bg-gradient-to-r from-[#7f1320]/95 via-[#0b261b]/95 to-[#081912]/95 border border-[#f5be41]/60 shadow-[0_14px_35px_rgba(0,0,0,0.65)]">
+      <div class="guirnalda-luces h-1 w-full"></div>
+      <div class="px-4 py-2 flex items-center gap-2.5">
+        <span id="ovLiveDot" class="w-2.5 h-2.5 rounded-full bg-[#fde047] animate-ping"></span>
+        <span id="ovLiveTag" class="font-netflix text-xl text-white leading-none tracking-wider">EN VIVO</span>
+        <img src="./LOGOCVG.png" alt="CVG" class="h-4 w-auto object-contain logo-cvg-blanco shrink-0" />
+        <span class="estrella-navidad text-xs">✦</span>
+      </div>
     </div>
 
-    <!-- Insert Superior Derecho: Destino Puerto Ordaz con LOGOCVG.png blanco sutil -->
-    <div id="ovVenueBadge" class="hidden absolute top-7 right-8 px-4 py-2 rounded-lg bg-[#0d2219]/88 border border-white/15 shadow-2xl flex items-center gap-3">
-      <div class="text-right">
-        <span class="block text-[10px] font-extrabold uppercase tracking-[0.2em] text-emerald-300/90">
-          Venezuela Renace Fest
-        </span>
-        <span class="font-netflix text-lg text-white/95 leading-none">
-          PLAZA LAS BANDERAS · PUERTO ORDAZ
-        </span>
+    <!-- Insert Superior Derecho: Destino Puerto Ordaz Navideño -->
+    <div id="ovVenueBadge" class="hidden absolute top-7 right-8 rounded-xl overflow-hidden bg-gradient-to-r from-[#0b281c]/95 to-[#581119]/95 border border-[#f5be41]/45 shadow-[0_14px_35px_rgba(0,0,0,0.65)]">
+      <div class="guirnalda-luces h-1 w-full"></div>
+      <div class="px-4 py-2 flex items-center gap-3 text-right">
+        <div>
+          <span class="block text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#fde68a]">
+            ✦ Venezuela Renace Fest ✦
+          </span>
+          <span class="font-netflix text-lg text-white leading-none">
+            PLAZA LAS BANDERAS · PUERTO ORDAZ
+          </span>
+        </div>
+        <img src="./LOGOCVG.png" alt="CVG" class="h-5 w-auto object-contain logo-cvg-blanco shrink-0" />
       </div>
-      <img src="./LOGOCVG.png" alt="CVG" class="h-6 w-auto object-contain logo-cvg-blanco-sutil shrink-0" />
     </div>
 
     <!-- Insert Especial: Encendido de Luces Navideñas -->
     <div id="ovEncendidoBanner" class="hidden fixed top-24 left-0 right-0 flex justify-center px-4">
-      <div class="px-6 py-2 rounded-full bg-gradient-to-r from-[#d92638] via-[#b91c1c] to-[#166534] border border-[#f5c249]/80 shadow-2xl flex items-center gap-3">
-        <img src="./LOGOCVG.png" alt="CVG" class="h-5 w-auto object-contain logo-cvg-blanco-sutil" />
-        <span class="font-netflix text-2xl sm:text-3xl text-[#fef08a] tracking-wider">
-          GRAN ENCENDIDO DE NAVIDAD · PUERTO ORDAZ
-        </span>
+      <div class="rounded-2xl overflow-hidden bg-gradient-to-r from-[#8f1523]/95 via-[#0e3524]/95 to-[#8f1523]/95 border-2 border-[#f5be41] shadow-[0_18px_45px_rgba(245,190,65,0.28)]">
+        <div class="guirnalda-luces h-1.5 w-full"></div>
+        <div class="px-7 py-2.5 flex items-center gap-3">
+          <span class="estrella-navidad text-lg">✦</span>
+          <span class="font-netflix text-2xl sm:text-3xl text-[#fef08a] tracking-wider">
+            ENCENDIDO DE NAVIDAD CVG · PUERTO ORDAZ
+          </span>
+          <img src="./LOGOCVG.png" alt="CVG" class="h-5 w-auto object-contain logo-cvg-blanco shrink-0" />
+          <span class="estrella-navidad text-lg" style="animation-delay:0.6s;">✦</span>
+        </div>
       </div>
     </div>
 
-    <!-- Insert Inferior Izquierdo: Lower-Third del Artista en Vivo -->
-    <div id="ovLowerThird" class="hidden absolute bottom-10 left-8 max-w-xl rounded-xl overflow-hidden bg-[#070d0b]/92 border border-white/15 shadow-[0_18px_45px_rgba(0,0,0,0.85)]">
-      <div class="guirnalda-pleca h-1 w-full opacity-85"></div>
+    <!-- Insert Inferior Izquierdo: Lower-Third Navideño del Artista en Vivo -->
+    <div id="ovLowerThird" class="hidden absolute bottom-10 left-8 max-w-xl rounded-2xl overflow-hidden bg-gradient-to-r from-[#092117]/96 via-[#0c2d1f]/96 to-[#4a1018]/95 border border-[#f5be41]/60 shadow-[0_20px_50px_rgba(0,0,0,0.85)]">
+      <div class="guirnalda-luces h-1.5 w-full"></div>
       <div class="px-5 py-3.5 flex items-center gap-4">
-        <div class="px-2.5 py-2 rounded-lg bg-white/[0.04] border border-white/10 shrink-0 flex items-center justify-center">
-          <img src="./LOGOCVG.png" alt="CVG" class="h-8 w-auto object-contain logo-cvg-blanco-sutil" />
+        <div class="px-3 py-2 rounded-xl bg-[#7f1320]/80 border border-[#f5be41]/40 shrink-0 flex flex-col items-center justify-center gap-1">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-[#fde047] animate-pulse"></span>
+            <span class="text-[9px] font-extrabold uppercase tracking-wider text-[#fde68a]">EN VIVO</span>
+          </div>
+          <img src="./LOGOCVG.png" alt="CVG" class="h-5 w-auto object-contain logo-cvg-blanco" />
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-[#d92638]/90 text-white text-[10px] font-extrabold uppercase tracking-wider">
-              En Vivo · CVG
+            <span class="px-2 py-0.5 rounded bg-[#9e1928] text-[#fef08a] text-[10px] font-extrabold uppercase tracking-wider">
+              Navidad CVG · 03 Dic
             </span>
-            <span class="text-[11px] font-bold uppercase tracking-widest text-[#f5c249]/90 truncate">
-              Encendido de Navidad CVG
+            <span class="text-[11px] font-bold uppercase tracking-widest text-[#f5be41] truncate">
+              Venezuela Renace Fest
             </span>
           </div>
           <h2 id="ovArtistaNombre" class="font-netflix text-3xl sm:text-4xl text-white leading-none mt-1 truncate">
             ALEJANDRO PALACIO
           </h2>
-          <p id="ovArtistaSub" class="text-xs text-slate-300/90 font-medium truncate">
-            Venezuela Renace Fest · Plaza Las Banderas CVG, Puerto Ordaz
+          <p id="ovArtistaSub" class="text-xs text-emerald-200/90 font-medium truncate">
+            ✦ Encendido de Navidad · Plaza Las Banderas, Puerto Ordaz
           </p>
         </div>
       </div>
     </div>
 
-    <!-- Insert Inferior Derecho: Cintillo de Aviso Dinámico -->
-    <div id="ovAvisoBox" class="hidden absolute bottom-10 right-8 max-w-md px-4 py-3 rounded-xl bg-[#070d0b]/90 border border-white/15 shadow-2xl">
-      <div class="flex items-center justify-between gap-2 mb-0.5">
-        <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#f5c249]">
-          Aviso · CVG
-        </span>
-        <img src="./LOGOCVG.png" alt="CVG" class="h-3.5 w-auto object-contain logo-cvg-blanco-sutil" />
+    <!-- Insert Inferior Derecho: Cintillo de Aviso Navideño -->
+    <div id="ovAvisoBox" class="hidden absolute bottom-10 right-8 max-w-md rounded-2xl overflow-hidden bg-gradient-to-r from-[#132a1f]/95 to-[#5a121b]/95 border border-[#f5be41]/50 shadow-2xl">
+      <div class="guirnalda-luces h-1 w-full"></div>
+      <div class="px-4 py-3">
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#fde68a]">
+            ✦ Aviso · Navidad CVG
+          </span>
+          <img src="./LOGOCVG.png" alt="CVG" class="h-3.5 w-auto object-contain logo-cvg-blanco" />
+        </div>
+        <p id="ovAvisoTexto" class="text-xs sm:text-sm font-bold text-white leading-snug"></p>
       </div>
-      <p id="ovAvisoTexto" class="text-xs sm:text-sm font-bold text-white leading-snug"></p>
     </div>
   </div>
 
@@ -173,48 +284,53 @@
        ========================================================================= -->
   <div id="controlConsole" class="max-w-5xl mx-auto p-4 sm:p-6 space-y-5">
 
-    <!-- Cabecera -->
-    <div class="rounded-2xl bg-gradient-to-r from-[#132a1e] via-[#0c1614] to-[#261116] border border-[#f5c249]/30 p-5 flex flex-wrap items-center justify-between gap-4">
-      <div class="flex items-center gap-3.5">
-        <div class="px-3 py-2 rounded-xl bg-white/[0.05] border border-white/15 flex items-center justify-center shrink-0">
-          <img src="./LOGOCVG.png" alt="CVG" class="h-9 w-auto object-contain logo-cvg-blanco-sutil" />
+    <!-- Cabecera Navideña -->
+    <div class="rounded-2xl overflow-hidden bg-gradient-to-r from-[#123324] via-[#0c1c16] to-[#3a1017] border border-[#f5be41]/40 shadow-2xl">
+      <div class="guirnalda-luces h-1.5 w-full"></div>
+      <div class="p-5 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="px-3 py-2 rounded-xl bg-[#7f1320]/75 border border-[#f5be41]/40 flex items-center gap-2 shrink-0">
+            <span class="w-2 h-2 rounded-full bg-[#fde047] animate-ping"></span>
+            <span class="font-netflix text-base text-white leading-none">EN VIVO</span>
+            <img src="./LOGOCVG.png" alt="CVG" class="h-5 w-auto object-contain logo-cvg-blanco" />
+          </div>
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#f5be41]">
+              ✦ Encendido de Navidad CVG · YoloBox Overlay + Streaming Control ✦
+            </span>
+            <h1 class="font-netflix text-2xl sm:text-3xl text-white leading-none">
+              VENEZUELA RENACE FEST &middot; PUERTO ORDAZ
+            </h1>
+            <p class="text-xs text-emerald-100/80 mt-0.5">
+              Jueves 03 Dic · 7:00 PM · Plaza Las Banderas CVG, Av. Guayana, Alta Vista
+            </p>
+          </div>
         </div>
-        <div>
-          <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#f5c249]">
-            EN VIVO · CVG · YoloBox Overlay + Streaming Control
-          </span>
-          <h1 class="font-netflix text-2xl sm:text-3xl text-white leading-none">
-            ENCENDIDO DE NAVIDAD CVG &middot; VENEZUELA RENACE FEST
-          </h1>
-          <p class="text-xs text-slate-300 mt-0.5">
-            Jueves 03 Dic · 7:00 PM · Plaza Las Banderas CVG, Av. Guayana, Alta Vista, Puerto Ordaz
-          </p>
-        </div>
-      </div>
 
-      <div class="flex items-center gap-2.5 flex-wrap">
-        <span id="mqttStatusPill" class="px-3 py-1.5 rounded-full bg-amber-950/80 border border-amber-400/40 text-amber-200 text-xs font-bold font-mono-num">
-          Conectando MQTT...
-        </span>
-        <button
-          type="button"
-          onclick="abrirVentanaOverlayYoloBox()"
-          class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold uppercase tracking-wider transition cursor-pointer flex items-center gap-1.5"
-        >
-          <i class="fa-solid fa-window-restore"></i>
-          <span>Abrir Overlay YoloBox</span>
-        </button>
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <span id="mqttStatusPill" class="px-3 py-1.5 rounded-full bg-[#2a1708] border border-[#f5be41]/40 text-[#fde68a] text-xs font-bold font-mono-num">
+            Conectando MQTT...
+          </span>
+          <button
+            type="button"
+            onclick="abrirVentanaOverlayYoloBox()"
+            class="px-4 py-2 rounded-xl bg-[#15633a] hover:bg-[#197846] text-white border border-[#f5be41]/40 text-xs font-extrabold uppercase tracking-wider transition cursor-pointer flex items-center gap-1.5"
+          >
+            <i class="fa-solid fa-window-restore"></i>
+            <span>Abrir Overlay YoloBox</span>
+          </button>
+        </div>
       </div>
     </div>
 
     <!-- 1. INSERTS EN VIVO PARA EL OVERLAY DE YOLOBOX -->
-    <div class="rounded-2xl bg-[#0c1418] border border-white/10 p-5 space-y-4">
+    <div class="rounded-2xl bg-[#0c1a14]/90 border border-[#f5be41]/25 p-5 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-sm font-extrabold uppercase tracking-wider text-[#f5c249]">
-          1. Inserts Gráficos en Vivo (LOGOCVG.png Blanco Sutil + Animación Entrada/Salida)
+        <h2 class="text-sm font-extrabold uppercase tracking-wider text-[#f5be41]">
+          ✦ 1. Inserts Navideños en Vivo (Entrada y Salida Animada)
         </h2>
-        <span class="text-[11px] font-mono-num text-slate-400">
-          URL Overlay: <code id="urlOverlayTexto" class="text-emerald-300"></code>
+        <span class="text-[11px] font-mono-num text-emerald-200/80">
+          URL Overlay: <code id="urlOverlayTexto" class="text-[#fde68a]"></code>
         </span>
       </div>
 
@@ -222,15 +338,15 @@
         <button
           type="button"
           onclick="toggleInsert('lowerThird')"
-          class="py-2.5 px-3 rounded-xl bg-[#166534] hover:bg-[#15803d] text-white text-xs font-extrabold uppercase tracking-wider transition cursor-pointer"
+          class="py-2.5 px-3 rounded-xl bg-[#15633a] hover:bg-[#1a7a47] border border-emerald-400/30 text-white text-xs font-extrabold uppercase tracking-wider transition cursor-pointer"
         >
-          ● Lower-Third Artista
+          ♪ Lower-Third Artista
         </button>
 
         <button
           type="button"
           onclick="toggleInsert('encendido')"
-          class="py-2.5 px-3 rounded-xl bg-[#d92638]/25 hover:bg-[#d92638]/40 border border-[#d92638]/50 text-rose-200 text-xs font-extrabold uppercase tracking-wider transition cursor-pointer"
+          class="py-2.5 px-3 rounded-xl bg-[#9e1928] hover:bg-[#b81e30] border border-[#f5be41]/50 text-[#fef08a] text-xs font-extrabold uppercase tracking-wider transition cursor-pointer"
         >
           ✦ Insert Encendido
         </button>
@@ -238,7 +354,7 @@
         <button
           type="button"
           onclick="toggleInsert('bug')"
-          class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-extrabold uppercase tracking-wider transition cursor-pointer"
+          class="py-2.5 px-3 rounded-xl bg-[#2a1d08] hover:bg-[#3b290c] border border-[#f5be41]/45 text-[#fde68a] text-xs font-extrabold uppercase tracking-wider transition cursor-pointer"
         >
           ⚑ EN VIVO · CVG
         </button>
@@ -246,7 +362,7 @@
         <button
           type="button"
           onclick="ocultarTodosLosInserts()"
-          class="py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 text-xs font-bold uppercase tracking-wider transition cursor-pointer"
+          class="py-2.5 px-3 rounded-xl bg-[#1c1013] hover:bg-[#2b171c] border border-rose-400/25 text-rose-200 text-xs font-bold uppercase tracking-wider transition cursor-pointer"
         >
           ✕ Ocultar Todo
         </button>
@@ -255,11 +371,11 @@
       <!-- Artistas del Póster para Lanzar Lower-Third al Instante -->
       <div>
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-300">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-100/90">
             Disparar Artista en Lower-Third (Toca un artista para ponerlo al aire):
           </span>
-          <label class="inline-flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer">
-            <input type="checkbox" id="chkAutoHideLt" onchange="guardarYEnviar()" class="rounded accent-[#f5c249]" />
+          <label class="inline-flex items-center gap-1.5 text-[11px] text-[#fde68a] cursor-pointer">
+            <input type="checkbox" id="chkAutoHideLt" onchange="guardarYEnviar()" class="rounded accent-[#f5be41]" />
             <span>Auto-ocultar lower-third a los 12s</span>
           </label>
         </div>
@@ -270,12 +386,12 @@
 
     <!-- 2. CONMUTADOR DE SEÑAL PRINCIPAL / RESPALDO + ESTADO -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <div class="rounded-2xl bg-[#0c1418] border border-white/10 p-4 space-y-3">
+      <div class="rounded-2xl bg-[#0c1a14]/90 border border-[#f5be41]/25 p-4 space-y-3">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-[#f5c249]">
-            2. Señal de Streaming (YouTube + Respaldo)
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#f5be41]">
+            ✦ 2. Señal de Streaming (YouTube + Respaldo)
           </span>
-          <span id="slotActualBadge" class="px-2.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-500/30 text-[11px] font-mono-num font-bold">
+          <span id="slotActualBadge" class="px-2.5 py-0.5 rounded bg-[#143d2b] text-emerald-200 border border-emerald-400/35 text-[11px] font-mono-num font-bold">
             ACTIVO: PRINCIPAL
           </span>
         </div>
@@ -284,7 +400,7 @@
           <button
             type="button"
             onclick="cambiarSlotEnVivo('primary')"
-            class="py-3 px-3 rounded-xl bg-[#d92638] hover:bg-[#ef4444] text-white text-xs font-extrabold uppercase tracking-wider transition cursor-pointer flex items-center justify-center gap-1.5"
+            class="py-3 px-3 rounded-xl bg-[#9e1928] hover:bg-[#b81e30] border border-[#f5be41]/30 text-white text-xs font-extrabold uppercase tracking-wider transition cursor-pointer flex items-center justify-center gap-1.5"
           >
             <i class="fa-brands fa-youtube text-sm"></i>
             <span>Enlace Principal</span>
@@ -293,70 +409,70 @@
           <button
             type="button"
             onclick="cambiarSlotEnVivo('backup')"
-            class="py-3 px-3 rounded-xl bg-[#166534] hover:bg-[#15803d] text-white text-xs font-extrabold uppercase tracking-wider transition cursor-pointer flex items-center justify-center gap-1.5"
+            class="py-3 px-3 rounded-xl bg-[#15633a] hover:bg-[#1a7a47] border border-emerald-400/30 text-white text-xs font-extrabold uppercase tracking-wider transition cursor-pointer flex items-center justify-center gap-1.5"
           >
             <i class="fa-solid fa-shield-halved text-sm"></i>
             <span>Ir a Respaldo</span>
           </button>
         </div>
 
-        <label class="flex items-center gap-2 text-xs text-slate-300 pt-1 cursor-pointer">
-          <input type="checkbox" id="chkAutoFailover" checked onchange="guardarYEnviar()" class="rounded accent-[#f5c249]" />
+        <label class="flex items-center gap-2 text-xs text-emerald-100/85 pt-1 cursor-pointer">
+          <input type="checkbox" id="chkAutoFailover" checked onchange="guardarYEnviar()" class="rounded accent-[#f5be41]" />
           <span>Cambiar automáticamente a respaldo si falla el reproductor de video directo</span>
         </label>
       </div>
 
-      <div class="rounded-2xl bg-[#0c1418] border border-white/10 p-4 space-y-3">
-        <span class="block text-xs font-extrabold uppercase tracking-wider text-[#f5c249]">
-          3. Estado de Emisión
+      <div class="rounded-2xl bg-[#0c1a14]/90 border border-[#f5be41]/25 p-4 space-y-3">
+        <span class="block text-xs font-extrabold uppercase tracking-wider text-[#f5be41]">
+          ✦ 3. Estado de Emisión
         </span>
 
         <div class="grid grid-cols-3 gap-2">
           <button
             type="button"
             onclick="setEstadoEmision('EN_VIVO')"
-            class="py-2.5 px-2 rounded-xl bg-rose-600/20 hover:bg-rose-600/35 border border-rose-500/40 text-rose-200 text-xs font-extrabold uppercase cursor-pointer"
+            class="py-2.5 px-2 rounded-xl bg-[#9e1928]/55 hover:bg-[#9e1928]/80 border border-[#f5be41]/40 text-white text-xs font-extrabold uppercase cursor-pointer"
           >
-            ● En Vivo · CVG
+            ● EN VIVO · CVG
           </button>
           <button
             type="button"
             onclick="setEstadoEmision('PAUSA')"
-            class="py-2.5 px-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 text-xs font-extrabold uppercase cursor-pointer"
+            class="py-2.5 px-2 rounded-xl bg-[#4a3209]/70 hover:bg-[#61420c]/85 border border-[#f5be41]/40 text-[#fde68a] text-xs font-extrabold uppercase cursor-pointer"
           >
             ❚❚ Pausa
           </button>
           <button
             type="button"
             onclick="setEstadoEmision('PROXIMAMENTE')"
-            class="py-2.5 px-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-400/40 text-emerald-200 text-xs font-extrabold uppercase cursor-pointer"
+            class="py-2.5 px-2 rounded-xl bg-[#143d2b]/80 hover:bg-[#1a5239] border border-emerald-400/40 text-emerald-200 text-xs font-extrabold uppercase cursor-pointer"
           >
             ✦ Previo
           </button>
         </div>
 
-        <p class="text-[11px] text-slate-400">
+        <p class="text-[11px] text-emerald-100/75">
           Sincroniza al instante tanto <strong>streaming.html</strong> como la capa de <strong>Overlay YoloBox</strong>.
         </p>
       </div>
     </div>
 
     <!-- 4. CONFIGURACIÓN DE ENLACES Y AVISOS -->
-    <form onsubmit="guardarYEnviar(event)" class="rounded-2xl bg-[#0c1418] border border-white/10 p-5 space-y-4">
-      <h2 class="text-sm font-extrabold uppercase tracking-wider text-white">
-        4. Enlaces y Textos en Vivo
+    <form onsubmit="guardarYEnviar(event)" class="rounded-2xl bg-[#0c1a14]/90 border border-[#f5be41]/25 p-5 space-y-4">
+      <h2 class="text-sm font-extrabold uppercase tracking-wider text-[#fde68a]">
+        ✦ 4. Enlaces y Textos Navideños en Vivo
       </h2>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label class="block text-[11px] font-bold uppercase tracking-wider text-[#f5c249] mb-1.5">
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-[#f5be41] mb-1.5">
             Enlace Principal (YouTube Live / URL / Embed)
           </label>
           <input
             type="text"
             id="inpPrimaryUrl"
             placeholder="https://www.youtube.com/watch?v=... o ID"
-            class="w-full bg-black/60 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#f5c249]"
+            class="w-full bg-[#07120e] border border-[#f5be41]/30 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#f5be41]"
           />
         </div>
 
@@ -368,41 +484,41 @@
             type="text"
             id="inpBackupUrl"
             placeholder="https://... (cualquier otro enlace si se cae el principal)"
-            class="w-full bg-black/60 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400"
+            class="w-full bg-[#07120e] border border-emerald-400/30 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400"
           />
         </div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-emerald-200 mb-1.5">
             Título del Evento
           </label>
           <input
             type="text"
             id="inpTitulo"
-            class="w-full bg-black/60 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#f5c249]"
+            class="w-full bg-[#07120e] border border-[#f5be41]/30 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#f5be41]"
           />
         </div>
 
         <div>
-          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-emerald-200 mb-1.5">
             Cintillo de Aviso en Streaming y Overlay
           </label>
           <input
             type="text"
             id="inpAviso"
-            placeholder="Ej: ¡Cuenta regresiva para el Encendido de Luces CVG!"
-            class="w-full bg-black/60 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#f5c249]"
+            placeholder="Ej: ¡Gran Encendido de Luces Navideñas en Plaza Las Banderas CVG!"
+            class="w-full bg-[#07120e] border border-[#f5be41]/30 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#f5be41]"
           />
         </div>
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-        <span id="logControl" class="text-xs font-mono-num text-slate-400">Listo para enviar cambios.</span>
+        <span id="logControl" class="text-xs font-mono-num text-[#fde68a]">✦ Listo para enviar cambios navideños.</span>
         <button
           type="submit"
-          class="px-6 py-2.5 rounded-xl bg-[#f5c249] hover:bg-[#fbbf24] text-black text-xs font-extrabold uppercase tracking-wider transition cursor-pointer"
+          class="px-6 py-2.5 rounded-xl bg-[#f5be41] hover:bg-[#fcd34d] text-[#1c1104] text-xs font-extrabold uppercase tracking-wider transition cursor-pointer"
         >
           <i class="fa-solid fa-paper-plane mr-1.5"></i>
           <span>Aplicar Cambios</span>
@@ -462,19 +578,21 @@
       window.open(getOverlayUrl(), "YoloBoxNavidadOverlay", "width=1280,height=720");
     }
 
+    // Animación real de entrada y salida para cada insert del overlay
     function setAnimatedInsertVisibility(el, shouldShow, enterClass, exitClass, key) {
       if (!el) return;
       clearTimeout(exitTimers[key]);
 
+      const wasHidden = el.classList.contains("hidden");
+      const wasExiting = el.dataset.exiting === "1";
+
       if (shouldShow) {
         delete el.dataset.exiting;
-        el.classList.remove("hidden", exitClass);
-        void el.offsetWidth;
-        el.classList.remove(enterClass);
+        el.classList.remove("hidden", exitClass, enterClass);
         void el.offsetWidth;
         el.classList.add(enterClass);
       } else {
-        if (el.classList.contains("hidden")) return;
+        if (wasHidden && !wasExiting) return;
         el.dataset.exiting = "1";
         el.classList.remove(enterClass, exitClass);
         void el.offsetWidth;
@@ -485,7 +603,7 @@
             el.classList.remove(exitClass);
             delete el.dataset.exiting;
           }
-        }, 330);
+        }, 370);
       }
     }
 
@@ -500,11 +618,11 @@
             onclick="lanzarArtistaEnVivo('${nombre.replace(/'/g, "\\'")}')"
             class="py-2 px-3 rounded-xl text-xs font-extrabold text-left truncate transition cursor-pointer border ${
               activo
-                ? "bg-[#f5c249] text-black border-[#f5c249]"
-                : "bg-black/50 hover:bg-white/10 text-white border-white/10"
+                ? "bg-[#f5be41] text-[#1c1104] border-[#fde68a]"
+                : "bg-[#07120e] hover:bg-[#132a20] text-white border-[#f5be41]/25"
             }"
           >
-            ♪ ${nombre}
+            ✦ ${nombre}
           </button>
         `;
       }).join("");
@@ -521,33 +639,33 @@
       const liveDot = document.getElementById("ovLiveDot");
       if (cfg.estado === "EN_VIVO") {
         liveTag.textContent = cfg.activeSlot === "backup" ? "EN VIVO · RESPALDO" : "EN VIVO";
-        liveDot.className = "w-2.5 h-2.5 rounded-full bg-[#ef4444] animate-ping";
+        liveDot.className = "w-2.5 h-2.5 rounded-full bg-[#fde047] animate-ping";
       } else {
         liveTag.textContent = cfg.estado === "PAUSA" ? "INTERMEDIO" : "PRÓXIMAMENTE";
-        liveDot.className = "w-2.5 h-2.5 rounded-full bg-[#f5c249]";
+        liveDot.className = "w-2.5 h-2.5 rounded-full bg-[#f5be41]";
       }
 
       setAnimatedInsertVisibility(
         document.getElementById("ovBugBox"),
         inserts.bug !== false,
-        "anim-enter-top",
-        "anim-exit-top",
+        "fx-in-left",
+        "fx-out-left",
         "bug"
       );
 
       setAnimatedInsertVisibility(
         document.getElementById("ovVenueBadge"),
         inserts.venue !== false,
-        "anim-enter-top",
-        "anim-exit-top",
+        "fx-in-right",
+        "fx-out-right",
         "venue"
       );
 
       setAnimatedInsertVisibility(
         document.getElementById("ovEncendidoBanner"),
         Boolean(inserts.encendido),
-        "anim-enter-top",
-        "anim-exit-top",
+        "fx-in-top",
+        "fx-out-top",
         "encendido"
       );
 
@@ -556,8 +674,8 @@
       setAnimatedInsertVisibility(
         document.getElementById("ovLowerThird"),
         Boolean(inserts.lowerThird),
-        "anim-enter-up",
-        "anim-exit-down",
+        "fx-in-bottom",
+        "fx-out-bottom",
         "lowerThird"
       );
 
@@ -568,8 +686,8 @@
       setAnimatedInsertVisibility(
         document.getElementById("ovAvisoBox"),
         tieneAviso,
-        "anim-enter-up",
-        "anim-exit-down",
+        "fx-in-right",
+        "fx-out-right",
         "aviso"
       );
     }
@@ -591,8 +709,8 @@
       const badge = document.getElementById("slotActualBadge");
       badge.textContent = cfg.activeSlot === "backup" ? "ACTIVO: RESPALDO" : "ACTIVO: PRINCIPAL";
       badge.className = cfg.activeSlot === "backup"
-        ? "px-2.5 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-500/30 text-[11px] font-mono-num font-bold"
-        : "px-2.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-500/30 text-[11px] font-mono-num font-bold";
+        ? "px-2.5 py-0.5 rounded bg-[#4a3209] text-[#fde68a] border border-[#f5be41]/40 text-[11px] font-mono-num font-bold"
+        : "px-2.5 py-0.5 rounded bg-[#143d2b] text-emerald-200 border border-emerald-400/35 text-[11px] font-mono-num font-bold";
 
       renderizarBotonesArtistas();
     }
@@ -625,7 +743,7 @@
         mqttClient.publish(TOPIC_STATE, JSON.stringify({ ...cfg, ts: Date.now() }), { qos: 0, retain: true });
         const logEl = document.getElementById("logControl");
         if (logEl) {
-          logEl.textContent = `Enviado en vivo · ${new Date().toLocaleTimeString()}`;
+          logEl.textContent = `✦ Enviado en vivo · ${new Date().toLocaleTimeString()}`;
         }
       }
     }
@@ -700,7 +818,7 @@
       mqttClient.on("connect", () => {
         if (pill) {
           pill.textContent = "MQTT Conectado";
-          pill.className = "px-3 py-1.5 rounded-full bg-emerald-950/80 border border-emerald-400/40 text-emerald-300 text-xs font-bold font-mono-num";
+          pill.className = "px-3 py-1.5 rounded-full bg-[#143d2b] border border-emerald-400/45 text-emerald-200 text-xs font-bold font-mono-num";
         }
         mqttClient.subscribe(TOPIC_CMD);
         mqttClient.subscribe(TOPIC_STATE);
@@ -709,7 +827,7 @@
       mqttClient.on("reconnect", () => {
         if (pill) {
           pill.textContent = "Reconectando...";
-          pill.className = "px-3 py-1.5 rounded-full bg-amber-950/80 border border-amber-400/40 text-amber-200 text-xs font-bold font-mono-num";
+          pill.className = "px-3 py-1.5 rounded-full bg-[#4a3209] border border-[#f5be41]/45 text-[#fde68a] text-xs font-bold font-mono-num";
         }
       });
 
