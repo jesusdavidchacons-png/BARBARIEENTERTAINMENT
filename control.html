@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Overlay Control — Encendido de Navidad CVG</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: #070b0e;
+      color: #f8fafc;
+    }
+    .font-netflix { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.06em; }
+    .font-mono-num { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="min-h-full p-4 sm:p-6">
+  <div class="max-w-4xl mx-auto space-y-5">
+
+    <!-- Encabezado -->
+    <div class="rounded-2xl bg-gradient-to-r from-[#132a1e] via-[#0c1614] to-[#261116] border border-[#f5c249]/30 p-5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <img src="./poster.png" alt="Poster" class="h-14 w-10 rounded object-cover border border-[#f5c249]/50" />
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#f5c249]">
+            Consola de Transmisión · Puerto Ordaz
+          </span>
+          <h1 class="font-netflix text-2xl sm:text-3xl text-white leading-none">
+            OVERLAY CONTROL · ENCENDIDO DE NAVIDAD CVG
+          </h1>
+          <p class="text-xs text-slate-300 mt-0.5">
+            Venezuela Renace Fest · Jueves 03 Dic · 7:00 PM · Plaza Las Banderas CVG
+          </p>
+        </div>
+      </div>
+
+      <div id="mqttStatusPill" class="px-3 py-1.5 rounded-full bg-amber-950/80 border border-amber-400/40 text-amber-200 text-xs font-bold font-mono-num">
+        Conectando MQTT...
+      </div>
+    </div>
+
+    <!-- Conmutador Rápido Principal / Respaldo + Estado -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="rounded-2xl bg-[#0c1418] border border-white/10 p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#f5c249]">
+            1. Conmutador de Señal en Vivo
+          </span>
+          <span id="slotActualBadge" class="px-2.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-500/30 text-[11px] font-mono-num font-bold">
+            ACTIVO: PRINCIPAL
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            onclick="cambiarSlotEnVivo('primary')"
+            class="py-3 px-3 rounded-xl bg-[#d92638] hover:bg-[#ef4444] text-white text-xs font-extrabold uppercase tracking-wider transition cursor-pointer flex items-center justify-center gap-1.5"
+          >
+            <i class="fa-brands fa-youtube text-sm"></i>
+            <span>Enlace Principal</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="cambiarSlotEnVivo('backup')"
+            class="py-3 px-3 rounded-xl bg-[#166534] hover:bg-[#15803d] text-white text-xs font-extrabold uppercase tracking-wider transition cursor-pointer flex items-center justify-center gap-1.5"
+          >
+            <i class="fa-solid fa-shield-halved text-sm"></i>
+            <span>Ir a Respaldo</span>
+          </button>
+        </div>
+
+        <label class="flex items-center gap-2 text-xs text-slate-300 pt-1 cursor-pointer">
+          <input type="checkbox" id="chkAutoFailover" checked onchange="guardarYEnviar()" class="rounded accent-[#f5c249]" />
+          <span>Cambiar automáticamente a respaldo si falla el reproductor de video directo</span>
+        </label>
+      </div>
+
+      <div class="rounded-2xl bg-[#0c1418] border border-white/10 p-4 space-y-3">
+        <span class="block text-xs font-extrabold uppercase tracking-wider text-[#f5c249]">
+          2. Estado de Emisión
+        </span>
+
+        <div class="grid grid-cols-3 gap-2">
+          <button
+            type="button"
+            onclick="setEstadoEmision('EN_VIVO')"
+            class="py-2.5 px-2 rounded-xl bg-rose-600/20 hover:bg-rose-600/35 border border-rose-500/40 text-rose-200 text-xs font-extrabold uppercase cursor-pointer"
+          >
+            ● En Vivo
+          </button>
+          <button
+            type="button"
+            onclick="setEstadoEmision('PAUSA')"
+            class="py-2.5 px-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 text-xs font-extrabold uppercase cursor-pointer"
+          >
+            ❚❚ Pausa
+          </button>
+          <button
+            type="button"
+            onclick="setEstadoEmision('PROXIMAMENTE')"
+            class="py-2.5 px-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-400/40 text-emerald-200 text-xs font-extrabold uppercase cursor-pointer"
+          >
+            ✦ Previo
+          </button>
+        </div>
+
+        <p class="text-[11px] text-slate-400">
+          Al cambiar de señal o estado, <strong>streaming.html</strong> se actualiza al instante.
+        </p>
+      </div>
+    </div>
+
+    <!-- Configuración de Enlaces Principal y Respaldo -->
+    <form onsubmit="guardarYEnviar(event)" class="rounded-2xl bg-[#0c1418] border border-white/10 p-5 space-y-4">
+      <h2 class="text-sm font-extrabold uppercase tracking-wider text-white">
+        3. Enlaces de Transmisión (YouTube + Cualquier Respaldo)
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-[#f5c249] mb-1.5">
+            Enlace Principal (YouTube Live / URL / Embed)
+          </label>
+          <input
+            type="text"
+            id="inpPrimaryUrl"
+            placeholder="https://www.youtube.com/watch?v=... o ID"
+            class="w-full bg-black/60 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#f5c249]"
+          />
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-emerald-300 mb-1.5">
+            Enlace de Respaldo (Otro YouTube, .m3u8, .mp4 o URL)
+          </label>
+          <input
+            type="text"
+            id="inpBackupUrl"
+            placeholder="https://... (cualquier otro enlace si se cae el principal)"
+            class="w-full bg-black/60 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400"
+          />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+            Título del Evento
+          </label>
+          <input
+            type="text"
+            id="inpTitulo"
+            class="w-full bg-black/60 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#f5c249]"
+          />
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+            Cintillo de Aviso en Pantalla (opcional)
+          </label>
+          <input
+            type="text"
+            id="inpAviso"
+            placeholder="Ej: ¡Gran Encendido de Luces Navideñas en Plaza Las Banderas CVG!"
+            class="w-full bg-black/60 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#f5c249]"
+          />
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <span id="logControl" class="text-xs font-mono-num text-slate-400">Listo para enviar cambios.</span>
+        <button
+          type="submit"
+          class="px-6 py-2.5 rounded-xl bg-[#f5c249] hover:bg-[#fbbf24] text-black text-xs font-extrabold uppercase tracking-wider transition cursor-pointer"
+        >
+          <i class="fa-solid fa-paper-plane mr-1.5"></i>
+          <span>Aplicar al Streaming</span>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const CANAL_EVENTO = "navidad-cvg-pzo-2026";
+    const TOPIC_CMD = `venezuelarenace/${CANAL_EVENTO}/stream/cmd`;
+    const TOPIC_STATE = `venezuelarenace/${CANAL_EVENTO}/stream/state`;
+    const STORAGE_KEY = `navidad_cvg_stream_cfg_${CANAL_EVENTO}`;
+
+    let cfg = {
+      primaryUrl: "",
+      backupUrl: "",
+      activeSlot: "primary",
+      autoFailover: true,
+      estado: "EN_VIVO",
+      titulo: "Encendido de Navidad CVG — Venezuela Renace Fest",
+      lugar: "Plaza Las Banderas CVG · Av. Guayana, Sector Alta Vista, Puerto Ordaz, Estado Bolívar",
+      aviso: ""
+    };
+
+    let mqttClient = null;
+
+    function cargarInputsDesdeCfg() {
+      document.getElementById("inpPrimaryUrl").value = cfg.primaryUrl || "";
+      document.getElementById("inpBackupUrl").value = cfg.backupUrl || "";
+      document.getElementById("inpTitulo").value = cfg.titulo || "";
+      document.getElementById("inpAviso").value = cfg.aviso || "";
+      document.getElementById("chkAutoFailover").checked = cfg.autoFailover !== false;
+
+      const badge = document.getElementById("slotActualBadge");
+      badge.textContent = cfg.activeSlot === "backup" ? "ACTIVO: RESPALDO" : "ACTIVO: PRINCIPAL";
+      badge.className = cfg.activeSlot === "backup"
+        ? "px-2.5 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-500/30 text-[11px] font-mono-num font-bold"
+        : "px-2.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-500/30 text-[11px] font-mono-num font-bold";
+    }
+
+    function leerInputsHaciaCfg() {
+      cfg.primaryUrl = document.getElementById("inpPrimaryUrl").value.trim();
+      cfg.backupUrl = document.getElementById("inpBackupUrl").value.trim();
+      cfg.titulo = document.getElementById("inpTitulo").value.trim() || "Encendido de Navidad CVG — Venezuela Renace Fest";
+      cfg.aviso = document.getElementById("inpAviso").value.trim();
+      cfg.autoFailover = document.getElementById("chkAutoFailover").checked;
+    }
+
+    function persistirYPublicar(payloadAction = "SET_CONFIG", extra = {}) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
+      } catch (e) {}
+
+      cargarInputsDesdeCfg();
+
+      if (mqttClient && mqttClient.connected) {
+        const msg = {
+          action: payloadAction,
+          config: { ...cfg },
+          ...extra,
+          ts: Date.now()
+        };
+        mqttClient.publish(TOPIC_CMD, JSON.stringify(msg), { qos: 0 });
+        mqttClient.publish(TOPIC_STATE, JSON.stringify({ ...cfg, ts: Date.now() }), { qos: 0, retain: true });
+        document.getElementById("logControl").textContent = `Enviado en vivo (${cfg.activeSlot.toUpperCase()}) · ${new Date().toLocaleTimeString()}`;
+      } else {
+        document.getElementById("logControl").textContent = "Guardado localmente (esperando red MQTT).";
+      }
+    }
+
+    function guardarYEnviar(e) {
+      if (e) e.preventDefault();
+      leerInputsHaciaCfg();
+      persistirYPublicar("SET_CONFIG");
+    }
+
+    function cambiarSlotEnVivo(slot) {
+      leerInputsHaciaCfg();
+      cfg.activeSlot = slot === "backup" ? "backup" : "primary";
+      persistirYPublicar("SWITCH_SLOT", { slot: cfg.activeSlot });
+    }
+
+    function setEstadoEmision(nuevoEstado) {
+      leerInputsHaciaCfg();
+      cfg.estado = nuevoEstado;
+      persistirYPublicar("SET_CONFIG");
+    }
+
+    function iniciarMqttControl() {
+      const pill = document.getElementById("mqttStatusPill");
+      if (typeof mqtt === "undefined") {
+        pill.textContent = "Modo Local";
+        return;
+      }
+
+      const clientId = `nav_cvg_ctrl_${Math.random().toString(16).slice(2, 8)}`;
+      mqttClient = mqtt.connect("wss://broker.emqx.io:8084/mqtt", {
+        clientId,
+        clean: true,
+        reconnectPeriod: 2000,
+        keepalive: 25
+      });
+
+      mqttClient.on("connect", () => {
+        pill.textContent = "MQTT Conectado";
+        pill.className = "px-3 py-1.5 rounded-full bg-emerald-950/80 border border-emerald-400/40 text-emerald-300 text-xs font-bold font-mono-num";
+        mqttClient.subscribe(TOPIC_STATE);
+      });
+
+      mqttClient.on("reconnect", () => {
+        pill.textContent = "Reconectando...";
+        pill.className = "px-3 py-1.5 rounded-full bg-amber-950/80 border border-amber-400/40 text-amber-200 text-xs font-bold font-mono-num";
+      });
+
+      mqttClient.on("message", (topic, message) => {
+        if (topic !== TOPIC_STATE) return;
+        try {
+          const data = JSON.parse(message.toString());
+          if (data && data.activeSlot) {
+            cfg = { ...cfg, ...data };
+            cargarInputsDesdeCfg();
+          }
+        } catch (e) {}
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) cfg = { ...cfg, ...JSON.parse(raw) };
+      } catch (e) {}
+      cargarInputsDesdeCfg();
+      iniciarMqttControl();
+    });
+  </script>
+</body>
+</html>
