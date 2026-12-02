@@ -21,7 +21,25 @@
     .font-gala { font-family: 'Cinzel', serif; }
     .font-mono-num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
 
-    /* LOGOCVG.png en blanco puro y pequeño */
+    /* Estilo MTV Navideño para el lower-third de artistas */
+    .mtv-xmas-card {
+      background: linear-gradient(125deg, rgba(12, 16, 22, 0.96) 0%, rgba(16, 46, 32, 0.96) 56%, rgba(88, 16, 26, 0.95) 100%);
+      border: 2px solid rgba(245, 190, 65, 0.72);
+      box-shadow: 8px 8px 0px rgba(217, 38, 56, 0.75), 0 18px 42px rgba(0, 0, 0, 0.85);
+    }
+
+    .mtv-artista-titulo {
+      font-family: 'Bebas Neue', sans-serif;
+      transform: skewX(-7deg);
+      letter-spacing: 0.05em;
+      text-shadow: 3px 3px 0px rgba(158, 25, 40, 0.9), 0 0 18px rgba(245, 190, 65, 0.25);
+    }
+
+    .mtv-tag-pill {
+      transform: skewX(-8deg);
+    }
+
+    /* LOGOCVG.png en blanco puro y sutil */
     .logo-cvg-blanco {
       -webkit-filter: brightness(0) invert(1) drop-shadow(0 0 6px rgba(255, 255, 255, 0.35));
       filter: brightness(0) invert(1) drop-shadow(0 0 6px rgba(255, 255, 255, 0.35));
@@ -149,15 +167,15 @@
     @keyframes enterFromBottom {
       0% {
         opacity: 0;
-        transform: translateY(38px) scale(0.95);
+        transform: translateY(42px) skewX(-3deg) scale(0.95);
       }
       70% {
         opacity: 1;
-        transform: translateY(-5px) scale(1.01);
+        transform: translateY(-6px) skewX(0deg) scale(1.01);
       }
       100% {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateY(0) skewX(0deg) scale(1);
       }
     }
 
@@ -168,7 +186,7 @@
       }
       100% {
         opacity: 0;
-        transform: translateY(32px) scale(0.95);
+        transform: translateY(34px) scale(0.95);
       }
     }
 
@@ -219,14 +237,14 @@
       </div>
     </div>
 
-    <!-- Insert Especial: Encendido de Luces Navideñas -->
+    <!-- Insert Especial: Solo "ENCENDIDO DE NAVIDAD" -->
     <div id="ovEncendidoBanner" class="hidden fixed top-24 left-0 right-0 flex justify-center px-4">
       <div class="rounded-2xl overflow-hidden bg-gradient-to-r from-[#8f1523]/95 via-[#0e3524]/95 to-[#8f1523]/95 border-2 border-[#f5be41] shadow-[0_18px_45px_rgba(245,190,65,0.28)]">
         <div class="guirnalda-luces h-1.5 w-full"></div>
         <div class="px-7 py-2.5 flex items-center gap-3">
           <span class="estrella-navidad text-lg">✦</span>
-          <span class="font-netflix text-2xl sm:text-3xl text-[#fef08a] tracking-wider">
-            ENCENDIDO DE NAVIDAD CVG · PUERTO ORDAZ
+          <span class="font-netflix text-2xl sm:text-4xl text-[#fef08a] tracking-wider">
+            ENCENDIDO DE NAVIDAD
           </span>
           <img src="./LOGOCVG.png" alt="CVG" class="h-5 w-auto object-contain logo-cvg-blanco shrink-0" />
           <span class="estrella-navidad text-lg" style="animation-delay:0.6s;">✦</span>
@@ -234,30 +252,33 @@
       </div>
     </div>
 
-    <!-- Insert Inferior Izquierdo: Lower-Third Navideño del Artista en Vivo -->
-    <div id="ovLowerThird" class="hidden absolute bottom-10 left-8 max-w-xl rounded-2xl overflow-hidden bg-gradient-to-r from-[#092117]/96 via-[#0c2d1f]/96 to-[#4a1018]/95 border border-[#f5be41]/60 shadow-[0_20px_50px_rgba(0,0,0,0.85)]">
-      <div class="guirnalda-luces h-1.5 w-full"></div>
+    <!-- Insert Inferior Izquierdo: Lower-Third MTV Navideño sin sólidos blancos -->
+    <div id="ovLowerThird" class="hidden absolute bottom-10 left-8 max-w-xl rounded-2xl overflow-visible mtv-xmas-card">
+      <div class="rounded-t-2xl overflow-hidden">
+        <div class="guirnalda-luces h-1.5 w-full"></div>
+      </div>
       <div class="px-5 py-3.5 flex items-center gap-4">
-        <div class="px-3 py-2 rounded-xl bg-[#7f1320]/80 border border-[#f5be41]/40 shrink-0 flex flex-col items-center justify-center gap-1">
+        <div class="px-3 py-2 rounded-xl bg-[#7f1320]/85 border border-[#f5be41]/50 shrink-0 flex flex-col items-center justify-center gap-1">
           <div class="flex items-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-[#fde047] animate-pulse"></span>
             <span class="text-[9px] font-extrabold uppercase tracking-wider text-[#fde68a]">EN VIVO</span>
           </div>
           <img src="./LOGOCVG.png" alt="CVG" class="h-5 w-auto object-contain logo-cvg-blanco" />
         </div>
-        <div class="min-w-0">
+
+        <div class="min-w-0 flex-1">
           <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-[#9e1928] text-[#fef08a] text-[10px] font-extrabold uppercase tracking-wider">
-              Navidad CVG · 03 Dic
+            <span class="mtv-tag-pill inline-block px-2.5 py-0.5 rounded bg-[#d92638] text-[#fef08a] text-[10px] font-extrabold uppercase tracking-wider">
+              MTV XMAS · 03 DIC
             </span>
             <span class="text-[11px] font-bold uppercase tracking-widest text-[#f5be41] truncate">
               Venezuela Renace Fest
             </span>
           </div>
-          <h2 id="ovArtistaNombre" class="font-netflix text-3xl sm:text-4xl text-white leading-none mt-1 truncate">
+          <h2 id="ovArtistaNombre" class="mtv-artista-titulo text-4xl sm:text-5xl text-white leading-none mt-1 truncate">
             ALEJANDRO PALACIO
           </h2>
-          <p id="ovArtistaSub" class="text-xs text-emerald-200/90 font-medium truncate">
+          <p id="ovArtistaSub" class="text-xs text-[#fde68a]/90 font-semibold truncate mt-0.5">
             ✦ Encendido de Navidad · Plaza Las Banderas, Puerto Ordaz
           </p>
         </div>
@@ -327,7 +348,7 @@
     <div class="rounded-2xl bg-[#0c1a14]/90 border border-[#f5be41]/25 p-5 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="text-sm font-extrabold uppercase tracking-wider text-[#f5be41]">
-          ✦ 1. Inserts Navideños en Vivo (Entrada y Salida Animada)
+          ✦ 1. Inserts Navideños en Vivo (MTV Xmas + Entrada/Salida Animada)
         </h2>
         <span class="text-[11px] font-mono-num text-emerald-200/80">
           URL Overlay: <code id="urlOverlayTexto" class="text-[#fde68a]"></code>
@@ -348,7 +369,7 @@
           onclick="toggleInsert('encendido')"
           class="py-2.5 px-3 rounded-xl bg-[#9e1928] hover:bg-[#b81e30] border border-[#f5be41]/50 text-[#fef08a] text-xs font-extrabold uppercase tracking-wider transition cursor-pointer"
         >
-          ✦ Insert Encendido
+          ✦ Encendido de Navidad
         </button>
 
         <button
@@ -578,7 +599,6 @@
       window.open(getOverlayUrl(), "YoloBoxNavidadOverlay", "width=1280,height=720");
     }
 
-    // Animación real de entrada y salida para cada insert del overlay
     function setAnimatedInsertVisibility(el, shouldShow, enterClass, exitClass, key) {
       if (!el) return;
       clearTimeout(exitTimers[key]);
