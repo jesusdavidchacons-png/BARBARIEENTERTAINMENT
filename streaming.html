@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EN VIVO — Encendido de Navidad CVG · Venezuela Renace Fest</title>
+
+  <meta name="description" content="Transmisión oficial del Encendido de Navidad CVG en Puerto Ordaz — Venezuela Renace Fest." />
+  <meta property="og:image" content="./poster.png" />
+  <link rel="icon" type="image/png" href="./poster.png" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-navidad: #070b0e;
+      --panel-pino: #0c1714;
+      --oro-navidad: #f5c249;
+      --rojo-festivo: #d92638;
+      --verde-pino: #166534;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-navidad);
+      background-image:
+        radial-gradient(ellipse 80% 42% at 50% 0%, rgba(245, 194, 73, 0.14), transparent 68%),
+        radial-gradient(ellipse 60% 35% at 15% 18%, rgba(217, 38, 56, 0.11), transparent 65%),
+        radial-gradient(ellipse 60% 35% at 85% 18%, rgba(22, 101, 52, 0.18), transparent 65%);
+      color: #f8fafc;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-netflix {
+      font-family: 'Bebas Neue', 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: 0.06em;
+    }
+
+    .font-gala {
+      font-family: 'Cinzel', serif;
+    }
+
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .guirnalda-top {
+      background: repeating-linear-gradient(
+        90deg,
+        #d92638 0px,
+        #d92638 24px,
+        #f5c249 24px,
+        #f5c249 48px,
+        #16a34a 48px,
+        #16a34a 72px
+      );
+    }
+
+    .netflix-card {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .netflix-card:hover {
+      transform: translateY(-4px) scale(1.015);
+      border-color: rgba(245, 194, 73, 0.55);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.65);
+    }
+
+    @keyframes snowFall {
+      0% { transform: translateY(-10vh) translateX(0); opacity: 0; }
+      15% { opacity: 0.65; }
+      85% { opacity: 0.65; }
+      100% { transform: translateY(105vh) translateX(18px); opacity: 0; }
+    }
+    .copo-nieve {
+      position: fixed;
+      top: -10vh;
+      pointer-events: none;
+      z-index: 5;
+      color: rgba(255, 250, 235, 0.45);
+      animation: snowFall linear infinite;
+    }
+  </style>
+</head>
+<body class="min-h-full flex flex-col selection:bg-[#f5c249] selection:text-black">
+
+  <!-- Luces / Copos sutiles de Navidad -->
+  <div id="nieveNavidad" aria-hidden="true"></div>
+
+  <!-- Cintillo festivo superior -->
+  <div class="guirnalda-top h-1.5 w-full shrink-0"></div>
+
+  <!-- Cintillo de aviso remoto (desde Overlay Control) -->
+  <div id="bannerAviso" class="hidden bg-[#f5c249] text-black text-center py-1.5 px-4 text-xs sm:text-sm font-extrabold uppercase tracking-wider z-30">
+    <span id="textoBannerAviso"></span>
+  </div>
+
+  <!-- ================= CABECERA ESTILO STREAMING NAVIDEÑO ================= -->
+  <header class="sticky top-0 z-30 bg-[#070b0e]/90 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <img src="./poster.png" alt="Venezuela Renace Fest" class="h-10 w-7 rounded object-cover border border-[#f5c249]/40 shrink-0" />
+        <div class="min-w-0">
+          <span class="block text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#f5c249] truncate">
+            Encendido de Navidad CVG &middot; 03 Dic · 7:00 PM
+          </span>
+          <h1 class="font-netflix text-xl sm:text-2xl text-white leading-none truncate">
+            VENEZUELA RENACE FEST
+          </h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div id="pillSenal" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#d92638]/20 border border-[#d92638]/50">
+          <span id="puntoSenal" class="w-2 h-2 rounded-full bg-[#ef4444] animate-ping"></span>
+          <span id="textoSenal" class="text-[11px] font-extrabold uppercase tracking-wider text-rose-200">EN VIVO</span>
+        </div>
+
+        <button
+          type="button"
+          id="btnAlternarRespaldo"
+          onclick="alternarFuenteManual()"
+          class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] font-bold uppercase tracking-wider text-[#f5c249] transition cursor-pointer"
+          title="Cambiar entre señal principal y enlace de respaldo"
+        >
+          <i class="fa-solid fa-shuffle mr-1"></i>
+          <span id="labelFuenteActiva">Canal Principal</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO PRINCIPAL ESTILO NETFLIX + REPRODUCTOR ================= -->
+  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-8 flex-1">
+
+    <!-- Reproductor en Vivo -->
+    <section class="rounded-2xl overflow-hidden bg-[#0c1418] border border-[#f5c249]/25 shadow-[0_24px_70px_rgba(0,0,0,0.8)]">
+      <div class="relative w-full aspect-video bg-black">
+        <iframe
+          id="playerIframe"
+          class="hidden absolute inset-0 w-full h-full border-0"
+          src=""
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+
+        <video
+          id="playerVideo"
+          class="hidden absolute inset-0 w-full h-full object-contain bg-black"
+          controls
+          playsinline
+          autoplay
+        ></video>
+
+        <div id="playerCustomBox" class="hidden absolute inset-0 w-full h-full bg-black"></div>
+
+        <!-- Estado de espera / pausa / respaldo -->
+        <div id="estadoCortina" class="hidden absolute inset-0 z-10 bg-black/90 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center space-y-3">
+          <span class="px-3 py-1 rounded-full bg-[#166534]/50 border border-emerald-400/40 text-emerald-200 text-xs font-bold uppercase tracking-widest">
+            Navidad en Guayana &middot; 3 de Diciembre
+          </span>
+          <h2 id="tituloCortina" class="font-gala text-xl sm:text-2xl font-bold text-white uppercase">
+            Encendido de Navidad CVG · 7:00 PM
+          </h2>
+          <p id="subtituloCortina" class="text-xs sm:text-sm text-slate-300 max-w-md">
+            Plaza Las Banderas CVG · Av. Guayana, Sector Alta Vista, Puerto Ordaz
+          </p>
+        </div>
+      </div>
+
+      <!-- Barra inferior del reproductor -->
+      <div class="px-4 py-3.5 bg-[#091014] border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 id="tituloEventoLive" class="font-bold text-sm sm:text-base text-white">
+            Encendido de Navidad CVG &mdash; Venezuela Renace Fest
+          </h2>
+          <p id="lugarEventoLive" class="text-xs text-slate-400">
+            Plaza Las Banderas CVG · Av. Guayana, Sector Alta Vista, Puerto Ordaz, Estado Bolívar
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 text-[11px] font-mono-num">
+          <span id="estadoConexionMqtt" class="px-2.5 py-1 rounded bg-emerald-950/80 border border-emerald-500/30 text-emerald-300">
+            Control: Conectando...
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cartel estilo Netflix Navideño con POSTER.PNG -->
+    <section class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center bg-gradient-to-r from-[#12241c] via-[#0d1816] to-[#1f1014] border border-white/10 rounded-2xl p-5 sm:p-7 shadow-xl">
+      <div class="md:col-span-4 flex justify-center">
+        <div class="w-52 sm:w-60 aspect-[9/16] rounded-xl overflow-hidden border-2 border-[#f5c249]/50 shadow-2xl bg-black">
+          <img src="./poster.png" alt="Cartel Oficial Venezuela Renace Fest" class="w-full h-full object-cover" />
+        </div>
+      </div>
+
+      <div class="md:col-span-8 space-y-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded bg-[#d92638] text-white text-[10px] font-extrabold uppercase tracking-wider">
+            Especial Navideño
+          </span>
+          <span class="px-2.5 py-0.5 rounded bg-[#166534] text-emerald-200 text-[10px] font-bold uppercase tracking-wider">
+            Jueves 03 Dic · 7:00 PM
+          </span>
+          <span class="px-2.5 py-0.5 rounded bg-[#f5c249]/15 text-[#f5c249] text-[10px] font-bold uppercase tracking-wider">
+            Puerto Ordaz · Guayana
+          </span>
+        </div>
+
+        <h2 class="font-netflix text-3xl sm:text-5xl text-white leading-none">
+          ENCENDIDO DE NAVIDAD CVG &middot; VENEZUELA RENACE FEST
+        </h2>
+
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          Celebremos juntos la llegada de la Navidad en las empresas de Guayana desde <strong>Plaza Las Banderas CVG</strong> (Av. Guayana, Sector Alta Vista, Puerto Ordaz, Estado Bolívar) con música en vivo y el gran encendido navideño.
+        </p>
+
+        <div class="flex flex-wrap gap-2.5 pt-1">
+          <button
+            type="button"
+            onclick="activarFuente('primary')"
+            class="px-5 py-2.5 rounded-lg bg-[#d92638] hover:bg-[#ef4444] text-white text-xs font-extrabold uppercase tracking-wider transition cursor-pointer flex items-center gap-2"
+          >
+            <i class="fa-solid fa-play"></i>
+            <span>Ver Señal Principal</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="activarFuente('backup')"
+            class="px-4 py-2.5 rounded-lg bg-[#166534] hover:bg-[#15803d] text-white text-xs font-bold uppercase tracking-wider border border-emerald-400/30 transition cursor-pointer flex items-center gap-2"
+          >
+            <i class="fa-solid fa-tower-broadcast"></i>
+            <span>Señal de Respaldo</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catálogo estilo Netflix de Presentaciones en Vivo (Artistas del Póster) -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-[#f5c249]">
+            Cartelera en Vivo
+          </span>
+          <h3 class="font-netflix text-2xl sm:text-3xl text-white leading-none mt-0.5">
+            ARTISTAS INVITADOS · PUERTO ORDAZ
+          </h3>
+        </div>
+        <span class="text-xs text-slate-400 hidden sm:inline">Plaza Las Banderas CVG · 03 Dic</span>
+      </div>
+
+      <div id="gridArtistas" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5"></div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 py-6 px-4 text-center text-xs text-slate-400 mt-8">
+    <p class="font-semibold text-slate-200">Encendido de Navidad CVG &middot; Venezuela Renace Fest</p>
+    <p class="text-[11px] text-slate-500 mt-1">Plaza Las Banderas CVG · Av. Guayana, Sector Alta Vista, Puerto Ordaz, Estado Bolívar</p>
+  </footer>
+
+  <script>
+    const CANAL_EVENTO = "navidad-cvg-pzo-2026";
+    const TOPIC_CMD = `venezuelarenace/${CANAL_EVENTO}/stream/cmd`;
+    const TOPIC_STATE = `venezuelarenace/${CANAL_EVENTO}/stream/state`;
+    const STORAGE_KEY = `navidad_cvg_stream_cfg_${CANAL_EVENTO}`;
+
+    const ARTISTAS_CARTEL = [
+      { nombre: "Alejandro Palacio", rol: "Show en Vivo", acento: "border-[#f5c249]/30 text-[#f5c249]" },
+      { nombre: "Los Cadillac's", rol: "Show en Vivo", acento: "border-[#d92638]/40 text-rose-300" },
+      { nombre: "Omar Acedo", rol: "Show en Vivo", acento: "border-emerald-500/35 text-emerald-300" },
+      { nombre: "Omar Enrique", rol: "Show en Vivo", acento: "border-[#f5c249]/30 text-[#f5c249]" },
+      { nombre: "Xuxo", rol: "Show en Vivo", acento: "border-[#d92638]/40 text-rose-300" },
+      { nombre: "Gustavo Elis", rol: "Show en Vivo", acento: "border-emerald-500/35 text-emerald-300" },
+      { nombre: "La Melodía Perfecta", rol: "Show en Vivo", acento: "border-[#f5c249]/30 text-[#f5c249]" },
+      { nombre: "Angel Alí", rol: "Show en Vivo", acento: "border-emerald-500/35 text-emerald-300" }
+    ];
+
+    let configStream = {
+      primaryUrl: "",
+      backupUrl: "",
+      activeSlot: "primary", // "primary" | "backup"
+      autoFailover: true,
+      estado: "EN_VIVO", // "EN_VIVO" | "PROXIMAMENTE" | "PAUSA"
+      titulo: "Encendido de Navidad CVG — Venezuela Renace Fest",
+      lugar: "Plaza Las Banderas CVG · Av. Guayana, Sector Alta Vista, Puerto Ordaz, Estado Bolívar",
+      aviso: ""
+    };
+
+    let mqttClient = null;
+    let failoverTimer = null;
+    let ultimaFirmaRender = "";
+
+    function crearNieveNavidad() {
+      const box = document.getElementById("nieveNavidad");
+      if (!box) return;
+      const copos = ["❄", "✦", "❅"];
+      for (let i = 0; i < 18; i++) {
+        const span = document.createElement("span");
+        span.className = "copo-nieve";
+        span.textContent = copos[i % copos.length];
+        span.style.left = `${(i * 5.6) % 100}%`;
+        span.style.fontSize = `${10 + (i % 3) * 4}px`;
+        span.style.animationDuration = `${9 + (i % 6) * 2.2}s`;
+        span.style.animationDelay = `${-(i * 1.3)}s`;
+        box.appendChild(span);
+      }
+    }
+
+    function renderizarArtistas() {
+      const grid = document.getElementById("gridArtistas");
+      grid.innerHTML = ARTISTAS_CARTEL.map((a, idx) => `
+        <div class="netflix-card rounded-xl overflow-hidden bg-[#0d1614] border ${a.acento.split(" ")[0]} flex flex-col justify-between">
+          <div class="relative aspect-[16/10] bg-gradient-to-br from-[#163828] via-[#101c19] to-[#2c1116] p-3.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-mono-num font-bold text-white/60">#${String(idx + 1).padStart(2, "0")}</span>
+              <span class="px-2 py-0.5 rounded bg-black/50 text-[9px] font-bold uppercase tracking-wider ${a.acento.split(" ")[1]}">
+                ${a.rol}
+              </span>
+            </div>
+            <div>
+              <p class="font-netflix text-xl sm:text-2xl text-white leading-none">${a.nombre}</p>
+            </div>
+          </div>
+          <div class="px-3.5 py-2 bg-[#080d0c] border-t border-white/5 flex items-center justify-between text-[10px] text-slate-400">
+            <span>Puerto Ordaz · CVG</span>
+            <i class="fa-solid fa-sparkles text-[#f5c249]"></i>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function detectarTipoEnlace(raw) {
+      const val = (raw || "").trim();
+      if (!val) return { kind: "none", src: "" };
+
+      if (val.includes("<iframe")) {
+        const match = val.match(/src=["']([^"']+)["']/i);
+        return { kind: "iframe", src: match ? match[1] : "" };
+      }
+
+      if (val.includes("yololiv") || val.includes("yolocast") || val.includes("<script") || val.includes("<div")) {
+        return { kind: "custom", html: val };
+      }
+
+      const ytMatch = val.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|live\/|shorts\/))([^?&"'>\s]+)/i);
+      if (ytMatch || /^[a-zA-Z0-9_-]{8,}$/.test(val)) {
+        const id = ytMatch ? ytMatch[1] : val;
+        return { kind: "iframe", src: `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&modestbranding=1` };
+      }
+
+      if (/\.m3u8(\?.*)?$/i.test(val) || /\.mp4(\?.*)?$/i.test(val)) {
+        return { kind: "video", src: val };
+      }
+
+      return { kind: "iframe", src: val };
+    }
+
+    function aplicarReproductorActual() {
+      const urlElegida = configStream.activeSlot === "backup"
+        ? (configStream.backupUrl || configStream.primaryUrl)
+        : (configStream.primaryUrl || configStream.backupUrl);
+
+      const firma = `${configStream.activeSlot}|${urlElegida}|${configStream.estado}|${configStream.titulo}|${configStream.lugar}|${configStream.aviso}`;
+      if (firma === ultimaFirmaRender) return;
+      ultimaFirmaRender = firma;
+
+      document.getElementById("tituloEventoLive").textContent = configStream.titulo || "Encendido de Navidad CVG — Venezuela Renace Fest";
+      document.getElementById("lugarEventoLive").textContent = configStream.lugar || "Plaza Las Banderas CVG · Av. Guayana, Sector Alta Vista, Puerto Ordaz, Estado Bolívar";
+
+      const banner = document.getElementById("bannerAviso");
+      if (configStream.aviso && configStream.aviso.trim()) {
+        document.getElementById("textoBannerAviso").textContent = configStream.aviso.trim();
+        banner.classList.remove("hidden");
+      } else {
+        banner.classList.add("hidden");
+      }
+
+      const pillSenal = document.getElementById("pillSenal");
+      const puntoSenal = document.getElementById("puntoSenal");
+      const textoSenal = document.getElementById("textoSenal");
+      const cortina = document.getElementById("estadoCortina");
+
+      if (configStream.estado === "EN_VIVO") {
+        pillSenal.className = "inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#d92638]/20 border border-[#d92638]/50";
+        puntoSenal.className = "w-2 h-2 rounded-full bg-[#ef4444] animate-ping";
+        textoSenal.className = "text-[11px] font-extrabold uppercase tracking-wider text-rose-200";
+        textoSenal.textContent = configStream.activeSlot === "backup" ? "EN VIVO · RESPALDO" : "EN VIVO";
+      } else {
+        pillSenal.className = "inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f5c249]/15 border border-[#f5c249]/40";
+        puntoSenal.className = "w-2 h-2 rounded-full bg-[#f5c249]";
+        textoSenal.className = "text-[11px] font-extrabold uppercase tracking-wider text-[#f5c249]";
+        textoSenal.textContent = configStream.estado === "PAUSA" ? "INTERMEDIO" : "PRÓXIMAMENTE";
+      }
+
+      document.getElementById("labelFuenteActiva").textContent =
+        configStream.activeSlot === "backup" ? "Canal Respaldo" : "Canal Principal";
+
+      const iframeEl = document.getElementById("playerIframe");
+      const videoEl = document.getElementById("playerVideo");
+      const customEl = document.getElementById("customBox") || document.getElementById("playerCustomBox");
+
+      iframeEl.classList.add("hidden");
+      videoEl.classList.add("hidden");
+      customEl.classList.add("hidden");
+      iframeEl.src = "";
+      videoEl.pause();
+      videoEl.removeAttribute("src");
+      customEl.innerHTML = "";
+
+      const parsed = detectarTipoEnlace(urlElegida);
+
+      if (configStream.estado !== "EN_VIVO" || parsed.kind === "none") {
+        cortina.classList.remove("hidden");
+        document.getElementById("tituloCortina").textContent =
+          configStream.estado === "PAUSA" ? "Pausa Navideña · Ya Regresamos" : "Encendido de Navidad CVG · 7:00 PM";
+        document.getElementById("subtituloCortina").textContent =
+          configStream.lugar || "Plaza Las Banderas CVG · Puerto Ordaz";
+        return;
+      }
+
+      cortina.classList.add("hidden");
+
+      if (parsed.kind === "iframe") {
+        iframeEl.src = parsed.src;
+        iframeEl.classList.remove("hidden");
+      } else if (parsed.kind === "video") {
+        videoEl.src = parsed.src;
+        videoEl.classList.remove("hidden");
+        videoEl.play().catch(() => {});
+      } else if (parsed.kind === "custom") {
+        customEl.classList.remove("hidden");
+        const temp = document.createElement("div");
+        temp.innerHTML = parsed.html;
+        const scripts = Array.from(temp.querySelectorAll("script"));
+        scripts.forEach(s => s.remove());
+        customEl.innerHTML = temp.innerHTML;
+        scripts.forEach(oldScript => {
+          const ns = document.createElement("script");
+          Array.from(oldScript.attributes).forEach(a => ns.setAttribute(a.name, a.value));
+          ns.textContent = oldScript.textContent || "";
+          customEl.appendChild(ns);
+        });
+      }
+
+      programarFailoverAutomatico();
+      publicarEstado();
+    }
+
+    function activarFuente(slot) {
+      configStream.activeSlot = slot === "backup" ? "backup" : "primary";
+      guardarLocal();
+      aplicarReproductorActual();
+    }
+
+    function alternarFuenteManual() {
+      const siguiente = configStream.activeSlot === "primary" ? "backup" : "primary";
+      if (siguiente === "backup" && !configStream.backupUrl) {
+        alert("Aún no has configurado un enlace de respaldo en el Overlay Control.");
+        return;
+      }
+      activarFuente(siguiente);
+    }
+
+    function programarFailoverAutomatico() {
+      clearTimeout(failoverTimer);
+      if (!configStream.autoFailover) return;
+      if (configStream.activeSlot === "primary" && configStream.backupUrl && configStream.primaryUrl) {
+        failoverTimer = setTimeout(() => {
+          const iframeEl = document.getElementById("playerIframe");
+          const videoEl = document.getElementById("playerVideo");
+          const videoFallo = !videoEl.classList.contains("hidden") && (videoEl.error || videoEl.readyState === 0);
+          if (videoFallo) {
+            activarFuente("backup");
+          }
+        }, 9000);
+      }
+    }
+
+    function guardarLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(configStream));
+      } catch (e) {}
+    }
+
+    function cargarLocalYQuery() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          configStream = { ...configStream, ...JSON.parse(raw) };
+        }
+      } catch (e) {}
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("stream")) configStream.primaryUrl = params.get("stream");
+      if (params.get("backup")) configStream.backupUrl = params.get("backup");
+      if (params.get("slot") === "backup" || params.get("slot") === "primary") {
+        configStream.activeSlot = params.get("slot");
+      }
+    }
+
+    function publicarEstado() {
+      if (!mqttClient || !mqttClient.connected) return;
+      try {
+        mqttClient.publish(TOPIC_STATE, JSON.stringify({
+          ...configStream,
+          ts: Date.now()
+        }), { qos: 0, retain: true });
+      } catch (e) {}
+    }
+
+    function iniciarMqttStream() {
+      const badge = document.getElementById("estadoConexionMqtt");
+      if (typeof mqtt === "undefined") {
+        badge.textContent = "Control: Modo Local";
+        return;
+      }
+
+      const clientId = `nav_cvg_view_${Math.random().toString(16).slice(2, 8)}`;
+      mqttClient = mqtt.connect("wss://broker.emqx.io:8084/mqtt", {
+        clientId,
+        clean: true,
+        reconnectPeriod: 2000,
+        keepalive: 25
+      });
+
+      mqttClient.on("connect", () => {
+        badge.textContent = "Control: En Línea";
+        badge.className = "px-2.5 py-1 rounded bg-emerald-950/80 border border-emerald-500/40 text-emerald-300";
+        mqttClient.subscribe(TOPIC_CMD);
+        mqttClient.subscribe(TOPIC_STATE);
+        publicarEstado();
+      });
+
+      mqttClient.on("reconnect", () => {
+        badge.textContent = "Control: Reconectando...";
+        badge.className = "px-2.5 py-1 rounded bg-amber-950/80 border border-amber-500/40 text-amber-300";
+      });
+
+      mqttClient.on("message", (topic, message) => {
+        let data = null;
+        try { data = JSON.parse(message.toString()); } catch (e) { return; }
+        if (!data) return;
+
+        if (topic === TOPIC_CMD) {
+          if (data.action === "SET_CONFIG" && data.config) {
+            configStream = { ...configStream, ...data.config };
+            guardarLocal();
+            aplicarReproductorActual();
+          } else if (data.action === "SWITCH_SLOT" && data.slot) {
+            activarFuente(data.slot);
+          } else if (data.action === "SYNC_REQUEST") {
+            publicarEstado();
+          }
+        } else if (topic === TOPIC_STATE && data.ts) {
+          configStream = { ...configStream, ...data };
+          guardarLocal();
+          aplicarReproductorActual();
+        }
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      crearNieveNavidad();
+      renderizarArtistas();
+      cargarLocalYQuery();
+      aplicarReproductorActual();
+      iniciarMqttStream();
+    });
+  </script>
+</body>
+</html>
