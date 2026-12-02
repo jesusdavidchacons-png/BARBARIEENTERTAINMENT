@@ -3,52 +3,208 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Overlay Control — Encendido de Navidad CVG</title>
+  <title>Overlay &amp; Control — Encendido de Navidad CVG</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    body {
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      background: #070b0e;
-      color: #f8fafc;
-    }
     .font-netflix { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.06em; }
-    .font-mono-num { font-family: 'JetBrains Mono', monospace; }
+    .font-gala { font-family: 'Cinzel', serif; }
+    .font-mono-num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+
+    /* ESTILO CUANDO SE ABRE EN MODO OVERLAY PURO PARA YOLOBOX (?mode=overlay) */
+    body.overlay-mode {
+      background: transparent !important;
+      overflow: hidden !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    .guirnalda-pleca {
+      background: linear-gradient(90deg, #d92638 0%, #f5c249 50%, #16a34a 100%);
+    }
+
+    @keyframes slideUpPleca {
+      0% { opacity: 0; transform: translateY(22px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .pleca-anim {
+      animation: slideUpPleca 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
   </style>
 </head>
-<body class="min-h-full p-4 sm:p-6">
-  <div class="max-w-4xl mx-auto space-y-5">
+<body class="min-h-full bg-[#070b0e] text-slate-100" style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif;">
 
-    <!-- Encabezado -->
+  <!-- =========================================================================
+       CAPA OVERLAY TRANSPARENTE PARA YOLOBOX (VISIBLE EN ?mode=overlay)
+       ========================================================================= -->
+  <div id="yoloboxOverlayStage" class="hidden fixed inset-0 pointer-events-none select-none overflow-hidden">
+    <!-- Insert Superior Izquierdo: Bug / Tally Navideño -->
+    <div id="ovBugBox" class="absolute top-7 left-8 flex items-center gap-3 px-4 py-2 rounded-lg bg-[#070d0b]/90 border border-[#f5c249]/45 shadow-2xl pleca-anim">
+      <span id="ovLiveDot" class="w-2.5 h-2.5 rounded-full bg-[#ef4444] animate-ping"></span>
+      <span id="ovLiveTag" class="font-netflix text-xl text-white leading-none">EN VIVO</span>
+      <span class="text-white/25">|</span>
+      <span class="font-netflix text-xl text-[#f5c249] leading-none">NAVIDAD CVG · 03 DIC</span>
+    </div>
+
+    <!-- Insert Superior Derecho: Destino Puerto Ordaz -->
+    <div id="ovVenueBadge" class="absolute top-7 right-8 px-4 py-2 rounded-lg bg-[#0d2219]/90 border border-emerald-400/35 shadow-2xl text-right pleca-anim">
+      <span class="block text-[10px] font-extrabold uppercase tracking-[0.2em] text-emerald-300">
+        Venezuela Renace Fest
+      </span>
+      <span class="font-netflix text-lg text-white leading-none">
+        PLAZA LAS BANDERAS · PUERTO ORDAZ
+      </span>
+    </div>
+
+    <!-- Insert Especial: Encendido de Luces Navideñas -->
+    <div id="ovEncendidoBanner" class="hidden absolute top-24 left-1/2 -translate-x-1/2 px-6 py-2 rounded-full bg-gradient-to-r from-[#d92638] via-[#b91c1c] to-[#166534] border-2 border-[#f5c249] shadow-2xl pleca-anim">
+      <span class="font-netflix text-2xl sm:text-3xl text-[#fef08a] tracking-wider">
+        ✦ GRAN ENCENDIDO DE NAVIDAD CVG · PUERTO ORDAZ ✦
+      </span>
+    </div>
+
+    <!-- Insert Inferior Izquierdo: Lower-Third del Artista en Vivo -->
+    <div id="ovLowerThird" class="hidden absolute bottom-10 left-8 max-w-xl rounded-xl overflow-hidden bg-[#070d0b]/95 border border-[#f5c249]/50 shadow-[0_18px_45px_rgba(0,0,0,0.85)] pleca-anim">
+      <div class="guirnalda-pleca h-1.5 w-full"></div>
+      <div class="px-5 py-3.5 flex items-center gap-4">
+        <img src="./poster.png" alt="Poster" class="h-14 w-10 rounded object-cover border border-[#f5c249]/50 shrink-0" />
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-[#d92638] text-white text-[10px] font-extrabold uppercase tracking-wider">
+              En Escena
+            </span>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-[#f5c249] truncate">
+              Encendido de Navidad CVG
+            </span>
+          </div>
+          <h2 id="ovArtistaNombre" class="font-netflix text-3xl sm:text-4xl text-white leading-none mt-1 truncate">
+            ALEJANDRO PALACIO
+          </h2>
+          <p id="ovArtistaSub" class="text-xs text-emerald-200/90 font-semibold truncate">
+            Venezuela Renace Fest · Plaza Las Banderas CVG, Puerto Ordaz
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Insert Inferior Derecho: Cintillo de Aviso Dinámico -->
+    <div id="ovAvisoBox" class="hidden absolute bottom-10 right-8 max-w-md px-4 py-3 rounded-xl bg-[#070d0b]/92 border border-white/15 shadow-2xl pleca-anim">
+      <span class="block text-[10px] font-extrabold uppercase tracking-widest text-[#f5c249] mb-0.5">
+        Aviso en Vivo
+      </span>
+      <p id="ovAvisoTexto" class="text-xs sm:text-sm font-bold text-white leading-snug"></p>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       CONSOLA DE OPERACIÓN (OCULTA CUANDO SE ABRE EN ?mode=overlay)
+       ========================================================================= -->
+  <div id="controlConsole" class="max-w-5xl mx-auto p-4 sm:p-6 space-y-5">
+
+    <!-- Cabecera -->
     <div class="rounded-2xl bg-gradient-to-r from-[#132a1e] via-[#0c1614] to-[#261116] border border-[#f5c249]/30 p-5 flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-3.5">
         <img src="./poster.png" alt="Poster" class="h-14 w-10 rounded object-cover border border-[#f5c249]/50" />
         <div>
           <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#f5c249]">
-            Consola de Transmisión · Puerto Ordaz
+            YoloBox Overlay + Streaming Control · Puerto Ordaz
           </span>
           <h1 class="font-netflix text-2xl sm:text-3xl text-white leading-none">
-            OVERLAY CONTROL · ENCENDIDO DE NAVIDAD CVG
+            ENCENDIDO DE NAVIDAD CVG &middot; VENEZUELA RENACE FEST
           </h1>
           <p class="text-xs text-slate-300 mt-0.5">
-            Venezuela Renace Fest · Jueves 03 Dic · 7:00 PM · Plaza Las Banderas CVG
+            Jueves 03 Dic · 7:00 PM · Plaza Las Banderas CVG, Av. Guayana, Alta Vista
           </p>
         </div>
       </div>
 
-      <div id="mqttStatusPill" class="px-3 py-1.5 rounded-full bg-amber-950/80 border border-amber-400/40 text-amber-200 text-xs font-bold font-mono-num">
-        Conectando MQTT...
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <span id="mqttStatusPill" class="px-3 py-1.5 rounded-full bg-amber-950/80 border border-amber-400/40 text-amber-200 text-xs font-bold font-mono-num">
+          Conectando MQTT...
+        </span>
+        <button
+          type="button"
+          onclick="abrirVentanaOverlayYoloBox()"
+          class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold uppercase tracking-wider transition cursor-pointer flex items-center gap-1.5"
+        >
+          <i class="fa-solid fa-window-restore"></i>
+          <span>Abrir Overlay YoloBox</span>
+        </button>
       </div>
     </div>
 
-    <!-- Conmutador Rápido Principal / Respaldo + Estado -->
+    <!-- 1. INSERTS EN VIVO PARA EL OVERLAY DE YOLOBOX -->
+    <div class="rounded-2xl bg-[#0c1418] border border-white/10 p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-sm font-extrabold uppercase tracking-wider text-[#f5c249]">
+          1. Inserts Gráficos en Vivo (Para Fuente de Overlay en YoloBox)
+        </h2>
+        <span class="text-[11px] font-mono-num text-slate-400">
+          URL Overlay: <code id="urlOverlayTexto" class="text-emerald-300"></code>
+        </span>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button
+          type="button"
+          id="btnToggleLowerThird"
+          onclick="toggleInsert('lowerThird')"
+          class="py-2.5 px-3 rounded-xl bg-[#166534] hover:bg-[#15803d] text-white text-xs font-extrabold uppercase tracking-wider transition cursor-pointer"
+        >
+          ● Lower-Third Artista
+        </button>
+
+        <button
+          type="button"
+          id="btnToggleEncendido"
+          onclick="toggleInsert('encendido')"
+          class="py-2.5 px-3 rounded-xl bg-[#d92638]/25 hover:bg-[#d92638]/40 border border-[#d92638]/50 text-rose-200 text-xs font-extrabold uppercase tracking-wider transition cursor-pointer"
+        >
+          ✦ Insert Encendido
+        </button>
+
+        <button
+          type="button"
+          id="btnToggleBug"
+          onclick="toggleInsert('bug')"
+          class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-extrabold uppercase tracking-wider transition cursor-pointer"
+        >
+          ⚑ Bug / Tally CVG
+        </button>
+
+        <button
+          type="button"
+          onclick="ocultarTodosLosInserts()"
+          class="py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 text-xs font-bold uppercase tracking-wider transition cursor-pointer"
+        >
+          ✕ Limpiar Pantalla
+        </button>
+      </div>
+
+      <!-- Artistas del Póster para Lanzar Lower-Third al Instante -->
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-300">
+            Disparar Artista en Lower-Third (Toca un artista para ponerlo al aire):
+          </span>
+          <label class="inline-flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer">
+            <input type="checkbox" id="chkAutoHideLt" onchange="guardarYEnviar()" class="rounded accent-[#f5c249]" />
+            <span>Auto-ocultar lower-third a los 12s</span>
+          </label>
+        </div>
+
+        <div id="botonesArtistasControl" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+      </div>
+    </div>
+
+    <!-- 2. CONMUTADOR DE SEÑAL PRINCIPAL / RESPALDO + ESTADO -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <div class="rounded-2xl bg-[#0c1418] border border-white/10 p-4 space-y-3">
         <div class="flex items-center justify-between">
           <span class="text-xs font-extrabold uppercase tracking-wider text-[#f5c249]">
-            1. Conmutador de Señal en Vivo
+            2. Señal de Streaming (YouTube + Respaldo)
           </span>
           <span id="slotActualBadge" class="px-2.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-500/30 text-[11px] font-mono-num font-bold">
             ACTIVO: PRINCIPAL
@@ -83,7 +239,7 @@
 
       <div class="rounded-2xl bg-[#0c1418] border border-white/10 p-4 space-y-3">
         <span class="block text-xs font-extrabold uppercase tracking-wider text-[#f5c249]">
-          2. Estado de Emisión
+          3. Estado de Emisión
         </span>
 
         <div class="grid grid-cols-3 gap-2">
@@ -111,15 +267,15 @@
         </div>
 
         <p class="text-[11px] text-slate-400">
-          Al cambiar de señal o estado, <strong>streaming.html</strong> se actualiza al instante.
+          Sincroniza al instante tanto <strong>streaming.html</strong> como la capa de <strong>Overlay YoloBox</strong>.
         </p>
       </div>
     </div>
 
-    <!-- Configuración de Enlaces Principal y Respaldo -->
+    <!-- 4. CONFIGURACIÓN DE ENLACES Y AVISOS -->
     <form onsubmit="guardarYEnviar(event)" class="rounded-2xl bg-[#0c1418] border border-white/10 p-5 space-y-4">
       <h2 class="text-sm font-extrabold uppercase tracking-wider text-white">
-        3. Enlaces de Transmisión (YouTube + Cualquier Respaldo)
+        4. Enlaces y Textos en Vivo
       </h2>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -162,12 +318,12 @@
 
         <div>
           <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-            Cintillo de Aviso en Pantalla (opcional)
+            Cintillo de Aviso en Streaming y Overlay
           </label>
           <input
             type="text"
             id="inpAviso"
-            placeholder="Ej: ¡Gran Encendido de Luces Navideñas en Plaza Las Banderas CVG!"
+            placeholder="Ej: ¡Cuenta regresiva para el Encendido de Luces CVG!"
             class="w-full bg-black/60 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#f5c249]"
           />
         </div>
@@ -180,7 +336,7 @@
           class="px-6 py-2.5 rounded-xl bg-[#f5c249] hover:bg-[#fbbf24] text-black text-xs font-extrabold uppercase tracking-wider transition cursor-pointer"
         >
           <i class="fa-solid fa-paper-plane mr-1.5"></i>
-          <span>Aplicar al Streaming</span>
+          <span>Aplicar Cambios</span>
         </button>
       </div>
     </form>
@@ -192,6 +348,19 @@
     const TOPIC_STATE = `venezuelarenace/${CANAL_EVENTO}/stream/state`;
     const STORAGE_KEY = `navidad_cvg_stream_cfg_${CANAL_EVENTO}`;
 
+    const ARTISTAS_SHOW = [
+      "Alejandro Palacio",
+      "Los Cadillac's",
+      "Omar Acedo",
+      "Omar Enrique",
+      "Xuxo",
+      "Gustavo Elis",
+      "La Melodía Perfecta",
+      "Angel Alí"
+    ];
+
+    const isOverlayView = new URLSearchParams(window.location.search).get("mode") === "overlay";
+
     let cfg = {
       primaryUrl: "",
       backupUrl: "",
@@ -200,31 +369,116 @@
       estado: "EN_VIVO",
       titulo: "Encendido de Navidad CVG — Venezuela Renace Fest",
       lugar: "Plaza Las Banderas CVG · Av. Guayana, Sector Alta Vista, Puerto Ordaz, Estado Bolívar",
-      aviso: ""
+      aviso: "",
+      artistaActivo: "Alejandro Palacio",
+      autoHideLt: false,
+      inserts: {
+        bug: true,
+        lowerThird: true,
+        encendido: false
+      }
     };
 
     let mqttClient = null;
+    let hideLtTimer = null;
+
+    function getOverlayUrl() {
+      const base = `${window.location.origin}${window.location.pathname}`;
+      return `${base}?mode=overlay`;
+    }
+
+    function abrirVentanaOverlayYoloBox() {
+      window.open(getOverlayUrl(), "YoloBoxNavidadOverlay", "width=1280,height=720");
+    }
+
+    function renderizarBotonesArtistas() {
+      const box = document.getElementById("botonesArtistasControl");
+      if (!box) return;
+      box.innerHTML = ARTISTAS_SHOW.map(nombre => {
+        const activo = cfg.artistaActivo === nombre && cfg.inserts?.lowerThird;
+        return `
+          <button
+            type="button"
+            onclick="lanzarArtistaEnVivo('${nombre.replace(/'/g, "\\'")}')"
+            class="py-2 px-3 rounded-xl text-xs font-extrabold text-left truncate transition cursor-pointer border ${
+              activo
+                ? "bg-[#f5c249] text-black border-[#f5c249]"
+                : "bg-black/50 hover:bg-white/10 text-white border-white/10"
+            }"
+          >
+            ♪ ${nombre}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderizarOverlayVisual() {
+      const stage = document.getElementById("yoloboxOverlayStage");
+      if (!stage) return;
+      stage.classList.remove("hidden");
+
+      const inserts = cfg.inserts || { bug: true, lowerThird: false, encendido: false };
+
+      const bugBox = document.getElementById("ovBugBox");
+      bugBox.classList.toggle("hidden", inserts.bug === false);
+
+      const liveTag = document.getElementById("ovLiveTag");
+      const liveDot = document.getElementById("ovLiveDot");
+      if (cfg.estado === "EN_VIVO") {
+        liveTag.textContent = cfg.activeSlot === "backup" ? "EN VIVO · RESPALDO" : "EN VIVO";
+        liveDot.className = "w-2.5 h-2.5 rounded-full bg-[#ef4444] animate-ping";
+      } else {
+        liveTag.textContent = cfg.estado === "PAUSA" ? "INTERMEDIO" : "PRÓXIMAMENTE";
+        liveDot.className = "w-2.5 h-2.5 rounded-full bg-[#f5c249]";
+      }
+
+      const encBanner = document.getElementById("ovEncendidoBanner");
+      encBanner.classList.toggle("hidden", !inserts.encendido);
+
+      const ltBox = document.getElementById("ovLowerThird");
+      ltBox.classList.toggle("hidden", !inserts.lowerThird);
+      document.getElementById("ovArtistaNombre").textContent = (cfg.artistaActivo || "Alejandro Palacio").toUpperCase();
+
+      const avisoBox = document.getElementById("ovAvisoBox");
+      if (cfg.aviso && cfg.aviso.trim()) {
+        document.getElementById("ovAvisoTexto").textContent = cfg.aviso.trim();
+        avisoBox.classList.remove("hidden");
+      } else {
+        avisoBox.classList.add("hidden");
+      }
+    }
 
     function cargarInputsDesdeCfg() {
+      if (isOverlayView) {
+        renderizarOverlayVisual();
+        return;
+      }
+
+      document.getElementById("urlOverlayTexto").textContent = getOverlayUrl();
       document.getElementById("inpPrimaryUrl").value = cfg.primaryUrl || "";
       document.getElementById("inpBackupUrl").value = cfg.backupUrl || "";
       document.getElementById("inpTitulo").value = cfg.titulo || "";
       document.getElementById("inpAviso").value = cfg.aviso || "";
       document.getElementById("chkAutoFailover").checked = cfg.autoFailover !== false;
+      document.getElementById("chkAutoHideLt").checked = Boolean(cfg.autoHideLt);
 
       const badge = document.getElementById("slotActualBadge");
       badge.textContent = cfg.activeSlot === "backup" ? "ACTIVO: RESPALDO" : "ACTIVO: PRINCIPAL";
       badge.className = cfg.activeSlot === "backup"
         ? "px-2.5 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-500/30 text-[11px] font-mono-num font-bold"
         : "px-2.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-500/30 text-[11px] font-mono-num font-bold";
+
+      renderizarBotonesArtistas();
     }
 
     function leerInputsHaciaCfg() {
+      if (isOverlayView) return;
       cfg.primaryUrl = document.getElementById("inpPrimaryUrl").value.trim();
       cfg.backupUrl = document.getElementById("inpBackupUrl").value.trim();
       cfg.titulo = document.getElementById("inpTitulo").value.trim() || "Encendido de Navidad CVG — Venezuela Renace Fest";
       cfg.aviso = document.getElementById("inpAviso").value.trim();
       cfg.autoFailover = document.getElementById("chkAutoFailover").checked;
+      cfg.autoHideLt = document.getElementById("chkAutoHideLt").checked;
     }
 
     function persistirYPublicar(payloadAction = "SET_CONFIG", extra = {}) {
@@ -243,10 +497,45 @@
         };
         mqttClient.publish(TOPIC_CMD, JSON.stringify(msg), { qos: 0 });
         mqttClient.publish(TOPIC_STATE, JSON.stringify({ ...cfg, ts: Date.now() }), { qos: 0, retain: true });
-        document.getElementById("logControl").textContent = `Enviado en vivo (${cfg.activeSlot.toUpperCase()}) · ${new Date().toLocaleTimeString()}`;
-      } else {
-        document.getElementById("logControl").textContent = "Guardado localmente (esperando red MQTT).";
+        const logEl = document.getElementById("logControl");
+        if (logEl) {
+          logEl.textContent = `Enviado en vivo · ${new Date().toLocaleTimeString()}`;
+        }
       }
+    }
+
+    function programarAutoOcultarLt() {
+      clearTimeout(hideLtTimer);
+      if (cfg.autoHideLt && cfg.inserts?.lowerThird) {
+        hideLtTimer = setTimeout(() => {
+          cfg.inserts.lowerThird = false;
+          persistirYPublicar("SET_CONFIG");
+        }, 12000);
+      }
+    }
+
+    function lanzarArtistaEnVivo(nombreArtista) {
+      leerInputsHaciaCfg();
+      cfg.artistaActivo = nombreArtista;
+      cfg.inserts = { ...(cfg.inserts || {}), lowerThird: true };
+      persistirYPublicar("SET_CONFIG");
+      programarAutoOcultarLt();
+    }
+
+    function toggleInsert(key) {
+      leerInputsHaciaCfg();
+      cfg.inserts = { ...(cfg.inserts || {}), [key]: !cfg.inserts?.[key] };
+      persistirYPublicar("SET_CONFIG");
+      if (key === "lowerThird" && cfg.inserts.lowerThird) {
+        programarAutoOcultarLt();
+      }
+    }
+
+    function ocultarTodosLosInserts() {
+      leerInputsHaciaCfg();
+      cfg.inserts = { bug: false, lowerThird: false, encendido: false };
+      cfg.aviso = "";
+      persistirYPublicar("SET_CONFIG");
     }
 
     function guardarYEnviar(e) {
@@ -270,11 +559,11 @@
     function iniciarMqttControl() {
       const pill = document.getElementById("mqttStatusPill");
       if (typeof mqtt === "undefined") {
-        pill.textContent = "Modo Local";
+        if (pill) pill.textContent = "Modo Local";
         return;
       }
 
-      const clientId = `nav_cvg_ctrl_${Math.random().toString(16).slice(2, 8)}`;
+      const clientId = `nav_cvg_${isOverlayView ? "ov" : "ctrl"}_${Math.random().toString(16).slice(2, 8)}`;
       mqttClient = mqtt.connect("wss://broker.emqx.io:8084/mqtt", {
         clientId,
         clean: true,
@@ -283,34 +572,60 @@
       });
 
       mqttClient.on("connect", () => {
-        pill.textContent = "MQTT Conectado";
-        pill.className = "px-3 py-1.5 rounded-full bg-emerald-950/80 border border-emerald-400/40 text-emerald-300 text-xs font-bold font-mono-num";
+        if (pill) {
+          pill.textContent = "MQTT Conectado";
+          pill.className = "px-3 py-1.5 rounded-full bg-emerald-950/80 border border-emerald-400/40 text-emerald-300 text-xs font-bold font-mono-num";
+        }
+        mqttClient.subscribe(TOPIC_CMD);
         mqttClient.subscribe(TOPIC_STATE);
       });
 
       mqttClient.on("reconnect", () => {
-        pill.textContent = "Reconectando...";
-        pill.className = "px-3 py-1.5 rounded-full bg-amber-950/80 border border-amber-400/40 text-amber-200 text-xs font-bold font-mono-num";
+        if (pill) {
+          pill.textContent = "Reconectando...";
+          pill.className = "px-3 py-1.5 rounded-full bg-amber-950/80 border border-amber-400/40 text-amber-200 text-xs font-bold font-mono-num";
+        }
       });
 
       mqttClient.on("message", (topic, message) => {
-        if (topic !== TOPIC_STATE) return;
-        try {
-          const data = JSON.parse(message.toString());
-          if (data && data.activeSlot) {
-            cfg = { ...cfg, ...data };
-            cargarInputsDesdeCfg();
-          }
-        } catch (e) {}
+        let data = null;
+        try { data = JSON.parse(message.toString()); } catch (e) { return; }
+        if (!data) return;
+
+        const incomingCfg = data.config || (data.ts ? data : null);
+        if (incomingCfg) {
+          cfg = {
+            ...cfg,
+            ...incomingCfg,
+            inserts: { ...(cfg.inserts || {}), ...(incomingCfg.inserts || {}) }
+          };
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg)); } catch (e) {}
+          cargarInputsDesdeCfg();
+        }
       });
     }
 
     document.addEventListener("DOMContentLoaded", () => {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) cfg = { ...cfg, ...JSON.parse(raw) };
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          cfg = {
+            ...cfg,
+            ...parsed,
+            inserts: { ...(cfg.inserts || {}), ...(parsed.inserts || {}) }
+          };
+        }
       } catch (e) {}
-      cargarInputsDesdeCfg();
+
+      if (isOverlayView) {
+        document.body.classList.add("overlay-mode");
+        document.getElementById("controlConsole").classList.add("hidden");
+        renderizarOverlayVisual();
+      } else {
+        cargarInputsDesdeCfg();
+      }
+
       iniciarMqttControl();
     });
   </script>
