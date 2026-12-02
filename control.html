@@ -13,7 +13,13 @@
     .font-gala { font-family: 'Cinzel', serif; }
     .font-mono-num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
 
-    /* ESTILO CUANDO SE ABRE EN MODO OVERLAY PURO PARA YOLOBOX (?mode=overlay) */
+    /* Logo CVG en blanco total y sutil para overlays en GitHub */
+    .logo-cvg-blanco-sutil {
+      -webkit-filter: brightness(0) invert(1);
+      filter: brightness(0) invert(1);
+      opacity: 0.82;
+    }
+
     body.overlay-mode {
       background: transparent !important;
       overflow: hidden !important;
@@ -25,12 +31,65 @@
       background: linear-gradient(90deg, #d92638 0%, #f5c249 50%, #16a34a 100%);
     }
 
-    @keyframes slideUpPleca {
-      0% { opacity: 0; transform: translateY(22px); }
-      100% { opacity: 1; transform: translateY(0); }
+    /* Animaciones de entrada y salida para inserts del overlay */
+    @keyframes plecaEnterUp {
+      0% {
+        opacity: 0;
+        transform: translateY(24px) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
-    .pleca-anim {
-      animation: slideUpPleca 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+
+    @keyframes plecaExitDown {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+      }
+    }
+
+    @keyframes plecaEnterTop {
+      0% {
+        opacity: 0;
+        transform: translateY(-18px) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes plecaExitTop {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-14px) scale(0.98);
+      }
+    }
+
+    .anim-enter-up {
+      animation: plecaEnterUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .anim-exit-down {
+      animation: plecaExitDown 0.34s cubic-bezier(0.4, 0, 1, 1) forwards;
+    }
+
+    .anim-enter-top {
+      animation: plecaEnterTop 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .anim-exit-top {
+      animation: plecaExitTop 0.32s cubic-bezier(0.4, 0, 1, 1) forwards;
     }
   </style>
 </head>
@@ -40,49 +99,57 @@
        CAPA OVERLAY TRANSPARENTE PARA YOLOBOX (VISIBLE EN ?mode=overlay)
        ========================================================================= -->
   <div id="yoloboxOverlayStage" class="hidden fixed inset-0 pointer-events-none select-none overflow-hidden">
-    <!-- Insert Superior Izquierdo: Bug / Tally Navideño -->
-    <div id="ovBugBox" class="absolute top-7 left-8 flex items-center gap-3 px-4 py-2 rounded-lg bg-[#070d0b]/90 border border-[#f5c249]/45 shadow-2xl pleca-anim">
+    <!-- Insert Superior Izquierdo: Bug / Tally EN VIVO · CVG con LOGOCVG.png blanco sutil -->
+    <div id="ovBugBox" class="hidden absolute top-7 left-8 flex items-center gap-3 px-4 py-2 rounded-lg bg-[#070d0b]/88 border border-white/15 shadow-2xl">
       <span id="ovLiveDot" class="w-2.5 h-2.5 rounded-full bg-[#ef4444] animate-ping"></span>
       <span id="ovLiveTag" class="font-netflix text-xl text-white leading-none">EN VIVO</span>
       <span class="text-white/25">|</span>
-      <span class="font-netflix text-xl text-[#f5c249] leading-none">NAVIDAD CVG · 03 DIC</span>
+      <img src="./LOGOCVG.png" alt="CVG" class="h-5 w-auto object-contain logo-cvg-blanco-sutil" />
     </div>
 
-    <!-- Insert Superior Derecho: Destino Puerto Ordaz -->
-    <div id="ovVenueBadge" class="absolute top-7 right-8 px-4 py-2 rounded-lg bg-[#0d2219]/90 border border-emerald-400/35 shadow-2xl text-right pleca-anim">
-      <span class="block text-[10px] font-extrabold uppercase tracking-[0.2em] text-emerald-300">
-        Venezuela Renace Fest
-      </span>
-      <span class="font-netflix text-lg text-white leading-none">
-        PLAZA LAS BANDERAS · PUERTO ORDAZ
-      </span>
+    <!-- Insert Superior Derecho: Destino Puerto Ordaz con LOGOCVG.png blanco sutil -->
+    <div id="ovVenueBadge" class="hidden absolute top-7 right-8 px-4 py-2 rounded-lg bg-[#0d2219]/88 border border-white/15 shadow-2xl flex items-center gap-3">
+      <div class="text-right">
+        <span class="block text-[10px] font-extrabold uppercase tracking-[0.2em] text-emerald-300/90">
+          Venezuela Renace Fest
+        </span>
+        <span class="font-netflix text-lg text-white/95 leading-none">
+          PLAZA LAS BANDERAS · PUERTO ORDAZ
+        </span>
+      </div>
+      <img src="./LOGOCVG.png" alt="CVG" class="h-6 w-auto object-contain logo-cvg-blanco-sutil shrink-0" />
     </div>
 
     <!-- Insert Especial: Encendido de Luces Navideñas -->
-    <div id="ovEncendidoBanner" class="hidden absolute top-24 left-1/2 -translate-x-1/2 px-6 py-2 rounded-full bg-gradient-to-r from-[#d92638] via-[#b91c1c] to-[#166534] border-2 border-[#f5c249] shadow-2xl pleca-anim">
-      <span class="font-netflix text-2xl sm:text-3xl text-[#fef08a] tracking-wider">
-        ✦ GRAN ENCENDIDO DE NAVIDAD CVG · PUERTO ORDAZ ✦
-      </span>
+    <div id="ovEncendidoBanner" class="hidden fixed top-24 left-0 right-0 flex justify-center px-4">
+      <div class="px-6 py-2 rounded-full bg-gradient-to-r from-[#d92638] via-[#b91c1c] to-[#166534] border border-[#f5c249]/80 shadow-2xl flex items-center gap-3">
+        <img src="./LOGOCVG.png" alt="CVG" class="h-5 w-auto object-contain logo-cvg-blanco-sutil" />
+        <span class="font-netflix text-2xl sm:text-3xl text-[#fef08a] tracking-wider">
+          GRAN ENCENDIDO DE NAVIDAD · PUERTO ORDAZ
+        </span>
+      </div>
     </div>
 
     <!-- Insert Inferior Izquierdo: Lower-Third del Artista en Vivo -->
-    <div id="ovLowerThird" class="hidden absolute bottom-10 left-8 max-w-xl rounded-xl overflow-hidden bg-[#070d0b]/95 border border-[#f5c249]/50 shadow-[0_18px_45px_rgba(0,0,0,0.85)] pleca-anim">
-      <div class="guirnalda-pleca h-1.5 w-full"></div>
+    <div id="ovLowerThird" class="hidden absolute bottom-10 left-8 max-w-xl rounded-xl overflow-hidden bg-[#070d0b]/92 border border-white/15 shadow-[0_18px_45px_rgba(0,0,0,0.85)]">
+      <div class="guirnalda-pleca h-1 w-full opacity-85"></div>
       <div class="px-5 py-3.5 flex items-center gap-4">
-        <img src="./poster.png" alt="Poster" class="h-14 w-10 rounded object-cover border border-[#f5c249]/50 shrink-0" />
+        <div class="px-2.5 py-2 rounded-lg bg-white/[0.04] border border-white/10 shrink-0 flex items-center justify-center">
+          <img src="./LOGOCVG.png" alt="CVG" class="h-8 w-auto object-contain logo-cvg-blanco-sutil" />
+        </div>
         <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-[#d92638] text-white text-[10px] font-extrabold uppercase tracking-wider">
-              En Escena
+            <span class="px-2 py-0.5 rounded bg-[#d92638]/90 text-white text-[10px] font-extrabold uppercase tracking-wider">
+              En Vivo · CVG
             </span>
-            <span class="text-[11px] font-bold uppercase tracking-widest text-[#f5c249] truncate">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-[#f5c249]/90 truncate">
               Encendido de Navidad CVG
             </span>
           </div>
           <h2 id="ovArtistaNombre" class="font-netflix text-3xl sm:text-4xl text-white leading-none mt-1 truncate">
             ALEJANDRO PALACIO
           </h2>
-          <p id="ovArtistaSub" class="text-xs text-emerald-200/90 font-semibold truncate">
+          <p id="ovArtistaSub" class="text-xs text-slate-300/90 font-medium truncate">
             Venezuela Renace Fest · Plaza Las Banderas CVG, Puerto Ordaz
           </p>
         </div>
@@ -90,10 +157,13 @@
     </div>
 
     <!-- Insert Inferior Derecho: Cintillo de Aviso Dinámico -->
-    <div id="ovAvisoBox" class="hidden absolute bottom-10 right-8 max-w-md px-4 py-3 rounded-xl bg-[#070d0b]/92 border border-white/15 shadow-2xl pleca-anim">
-      <span class="block text-[10px] font-extrabold uppercase tracking-widest text-[#f5c249] mb-0.5">
-        Aviso en Vivo
-      </span>
+    <div id="ovAvisoBox" class="hidden absolute bottom-10 right-8 max-w-md px-4 py-3 rounded-xl bg-[#070d0b]/90 border border-white/15 shadow-2xl">
+      <div class="flex items-center justify-between gap-2 mb-0.5">
+        <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#f5c249]">
+          Aviso · CVG
+        </span>
+        <img src="./LOGOCVG.png" alt="CVG" class="h-3.5 w-auto object-contain logo-cvg-blanco-sutil" />
+      </div>
       <p id="ovAvisoTexto" class="text-xs sm:text-sm font-bold text-white leading-snug"></p>
     </div>
   </div>
@@ -106,16 +176,18 @@
     <!-- Cabecera -->
     <div class="rounded-2xl bg-gradient-to-r from-[#132a1e] via-[#0c1614] to-[#261116] border border-[#f5c249]/30 p-5 flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-3.5">
-        <img src="./poster.png" alt="Poster" class="h-14 w-10 rounded object-cover border border-[#f5c249]/50" />
+        <div class="px-3 py-2 rounded-xl bg-white/[0.05] border border-white/15 flex items-center justify-center shrink-0">
+          <img src="./LOGOCVG.png" alt="CVG" class="h-9 w-auto object-contain logo-cvg-blanco-sutil" />
+        </div>
         <div>
           <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#f5c249]">
-            YoloBox Overlay + Streaming Control · Puerto Ordaz
+            EN VIVO · CVG · YoloBox Overlay + Streaming Control
           </span>
           <h1 class="font-netflix text-2xl sm:text-3xl text-white leading-none">
             ENCENDIDO DE NAVIDAD CVG &middot; VENEZUELA RENACE FEST
           </h1>
           <p class="text-xs text-slate-300 mt-0.5">
-            Jueves 03 Dic · 7:00 PM · Plaza Las Banderas CVG, Av. Guayana, Alta Vista
+            Jueves 03 Dic · 7:00 PM · Plaza Las Banderas CVG, Av. Guayana, Alta Vista, Puerto Ordaz
           </p>
         </div>
       </div>
@@ -139,7 +211,7 @@
     <div class="rounded-2xl bg-[#0c1418] border border-white/10 p-5 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="text-sm font-extrabold uppercase tracking-wider text-[#f5c249]">
-          1. Inserts Gráficos en Vivo (Para Fuente de Overlay en YoloBox)
+          1. Inserts Gráficos en Vivo (LOGOCVG.png Blanco Sutil + Animación Entrada/Salida)
         </h2>
         <span class="text-[11px] font-mono-num text-slate-400">
           URL Overlay: <code id="urlOverlayTexto" class="text-emerald-300"></code>
@@ -149,7 +221,6 @@
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
         <button
           type="button"
-          id="btnToggleLowerThird"
           onclick="toggleInsert('lowerThird')"
           class="py-2.5 px-3 rounded-xl bg-[#166534] hover:bg-[#15803d] text-white text-xs font-extrabold uppercase tracking-wider transition cursor-pointer"
         >
@@ -158,7 +229,6 @@
 
         <button
           type="button"
-          id="btnToggleEncendido"
           onclick="toggleInsert('encendido')"
           class="py-2.5 px-3 rounded-xl bg-[#d92638]/25 hover:bg-[#d92638]/40 border border-[#d92638]/50 text-rose-200 text-xs font-extrabold uppercase tracking-wider transition cursor-pointer"
         >
@@ -167,11 +237,10 @@
 
         <button
           type="button"
-          id="btnToggleBug"
           onclick="toggleInsert('bug')"
           class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-extrabold uppercase tracking-wider transition cursor-pointer"
         >
-          ⚑ Bug / Tally CVG
+          ⚑ EN VIVO · CVG
         </button>
 
         <button
@@ -179,7 +248,7 @@
           onclick="ocultarTodosLosInserts()"
           class="py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 text-xs font-bold uppercase tracking-wider transition cursor-pointer"
         >
-          ✕ Limpiar Pantalla
+          ✕ Ocultar Todo
         </button>
       </div>
 
@@ -248,7 +317,7 @@
             onclick="setEstadoEmision('EN_VIVO')"
             class="py-2.5 px-2 rounded-xl bg-rose-600/20 hover:bg-rose-600/35 border border-rose-500/40 text-rose-200 text-xs font-extrabold uppercase cursor-pointer"
           >
-            ● En Vivo
+            ● En Vivo · CVG
           </button>
           <button
             type="button"
@@ -374,13 +443,15 @@
       autoHideLt: false,
       inserts: {
         bug: true,
-        lowerThird: true,
+        venue: true,
+        lowerThird: false,
         encendido: false
       }
     };
 
     let mqttClient = null;
     let hideLtTimer = null;
+    const exitTimers = {};
 
     function getOverlayUrl() {
       const base = `${window.location.origin}${window.location.pathname}`;
@@ -389,6 +460,33 @@
 
     function abrirVentanaOverlayYoloBox() {
       window.open(getOverlayUrl(), "YoloBoxNavidadOverlay", "width=1280,height=720");
+    }
+
+    function setAnimatedInsertVisibility(el, shouldShow, enterClass, exitClass, key) {
+      if (!el) return;
+      clearTimeout(exitTimers[key]);
+
+      if (shouldShow) {
+        delete el.dataset.exiting;
+        el.classList.remove("hidden", exitClass);
+        void el.offsetWidth;
+        el.classList.remove(enterClass);
+        void el.offsetWidth;
+        el.classList.add(enterClass);
+      } else {
+        if (el.classList.contains("hidden")) return;
+        el.dataset.exiting = "1";
+        el.classList.remove(enterClass, exitClass);
+        void el.offsetWidth;
+        el.classList.add(exitClass);
+        exitTimers[key] = setTimeout(() => {
+          if (el.dataset.exiting === "1") {
+            el.classList.add("hidden");
+            el.classList.remove(exitClass);
+            delete el.dataset.exiting;
+          }
+        }, 330);
+      }
     }
 
     function renderizarBotonesArtistas() {
@@ -417,10 +515,7 @@
       if (!stage) return;
       stage.classList.remove("hidden");
 
-      const inserts = cfg.inserts || { bug: true, lowerThird: false, encendido: false };
-
-      const bugBox = document.getElementById("ovBugBox");
-      bugBox.classList.toggle("hidden", inserts.bug === false);
+      const inserts = cfg.inserts || { bug: true, venue: true, lowerThird: false, encendido: false };
 
       const liveTag = document.getElementById("ovLiveTag");
       const liveDot = document.getElementById("ovLiveDot");
@@ -432,20 +527,51 @@
         liveDot.className = "w-2.5 h-2.5 rounded-full bg-[#f5c249]";
       }
 
-      const encBanner = document.getElementById("ovEncendidoBanner");
-      encBanner.classList.toggle("hidden", !inserts.encendido);
+      setAnimatedInsertVisibility(
+        document.getElementById("ovBugBox"),
+        inserts.bug !== false,
+        "anim-enter-top",
+        "anim-exit-top",
+        "bug"
+      );
 
-      const ltBox = document.getElementById("ovLowerThird");
-      ltBox.classList.toggle("hidden", !inserts.lowerThird);
-      document.getElementById("ovArtistaNombre").textContent = (cfg.artistaActivo || "Alejandro Palacio").toUpperCase();
+      setAnimatedInsertVisibility(
+        document.getElementById("ovVenueBadge"),
+        inserts.venue !== false,
+        "anim-enter-top",
+        "anim-exit-top",
+        "venue"
+      );
 
-      const avisoBox = document.getElementById("ovAvisoBox");
-      if (cfg.aviso && cfg.aviso.trim()) {
+      setAnimatedInsertVisibility(
+        document.getElementById("ovEncendidoBanner"),
+        Boolean(inserts.encendido),
+        "anim-enter-top",
+        "anim-exit-top",
+        "encendido"
+      );
+
+      const nombreUpper = (cfg.artistaActivo || "Alejandro Palacio").toUpperCase();
+      document.getElementById("ovArtistaNombre").textContent = nombreUpper;
+      setAnimatedInsertVisibility(
+        document.getElementById("ovLowerThird"),
+        Boolean(inserts.lowerThird),
+        "anim-enter-up",
+        "anim-exit-down",
+        "lowerThird"
+      );
+
+      const tieneAviso = Boolean(cfg.aviso && cfg.aviso.trim());
+      if (tieneAviso) {
         document.getElementById("ovAvisoTexto").textContent = cfg.aviso.trim();
-        avisoBox.classList.remove("hidden");
-      } else {
-        avisoBox.classList.add("hidden");
       }
+      setAnimatedInsertVisibility(
+        document.getElementById("ovAvisoBox"),
+        tieneAviso,
+        "anim-enter-up",
+        "anim-exit-down",
+        "aviso"
+      );
     }
 
     function cargarInputsDesdeCfg() {
@@ -533,7 +659,7 @@
 
     function ocultarTodosLosInserts() {
       leerInputsHaciaCfg();
-      cfg.inserts = { bug: false, lowerThird: false, encendido: false };
+      cfg.inserts = { bug: false, venue: false, lowerThird: false, encendido: false };
       cfg.aviso = "";
       persistirYPublicar("SET_CONFIG");
     }
