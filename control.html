@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Overlay &amp; Control — Encendido de Navidad CVG</title>
+  <title>Overlay &amp; Control — Tradicional Encendido Navideño 2026</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
@@ -21,22 +21,17 @@
     .font-gala { font-family: 'Cinzel', serif; }
     .font-mono-num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
 
-    /* Estilo MTV Navideño para el lower-third de artistas */
-    .mtv-xmas-card {
-      background: linear-gradient(125deg, rgba(12, 16, 22, 0.96) 0%, rgba(16, 46, 32, 0.96) 56%, rgba(88, 16, 26, 0.95) 100%);
+    /* Estilo festivo navideño sin sólidos blancos */
+    .xmas-lower-card {
+      background: linear-gradient(125deg, rgba(10, 18, 15, 0.96) 0%, rgba(15, 48, 34, 0.96) 56%, rgba(110, 18, 30, 0.95) 100%);
       border: 2px solid rgba(245, 190, 65, 0.72);
-      box-shadow: 8px 8px 0px rgba(217, 38, 56, 0.75), 0 18px 42px rgba(0, 0, 0, 0.85);
+      box-shadow: 7px 7px 0px rgba(158, 25, 40, 0.75), 0 18px 42px rgba(0, 0, 0, 0.85);
     }
 
-    .mtv-artista-titulo {
+    .xmas-artista-titulo {
       font-family: 'Bebas Neue', sans-serif;
-      transform: skewX(-7deg);
       letter-spacing: 0.05em;
-      text-shadow: 3px 3px 0px rgba(158, 25, 40, 0.9), 0 0 18px rgba(245, 190, 65, 0.25);
-    }
-
-    .mtv-tag-pill {
-      transform: skewX(-8deg);
+      text-shadow: 2px 3px 0px rgba(120, 14, 26, 0.95), 0 0 18px rgba(245, 190, 65, 0.25);
     }
 
     /* LOGOCVG.png en blanco puro y sutil */
@@ -87,218 +82,163 @@
 
     /* ===================== ANIMACIONES DE ENTRADA Y SALIDA ===================== */
     @keyframes enterFromLeft {
-      0% {
-        opacity: 0;
-        transform: translateX(-48px) scale(0.95);
-      }
-      70% {
-        opacity: 1;
-        transform: translateX(6px) scale(1.01);
-      }
-      100% {
-        opacity: 1;
-        transform: translateX(0) scale(1);
-      }
+      0% { opacity: 0; transform: translateX(-44px) scale(0.95); }
+      70% { opacity: 1; transform: translateX(5px) scale(1.01); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
     }
 
     @keyframes exitToLeft {
-      0% {
-        opacity: 1;
-        transform: translateX(0) scale(1);
-      }
-      100% {
-        opacity: 0;
-        transform: translateX(-42px) scale(0.95);
-      }
+      0% { opacity: 1; transform: translateX(0) scale(1); }
+      100% { opacity: 0; transform: translateX(-40px) scale(0.95); }
     }
 
     @keyframes enterFromRight {
-      0% {
-        opacity: 0;
-        transform: translateX(48px) scale(0.95);
-      }
-      70% {
-        opacity: 1;
-        transform: translateX(-6px) scale(1.01);
-      }
-      100% {
-        opacity: 1;
-        transform: translateX(0) scale(1);
-      }
+      0% { opacity: 0; transform: translateX(44px) scale(0.95); }
+      70% { opacity: 1; transform: translateX(-5px) scale(1.01); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
     }
 
     @keyframes exitToRight {
-      0% {
-        opacity: 1;
-        transform: translateX(0) scale(1);
-      }
-      100% {
-        opacity: 0;
-        transform: translateX(42px) scale(0.95);
-      }
+      0% { opacity: 1; transform: translateX(0) scale(1); }
+      100% { opacity: 0; transform: translateX(40px) scale(0.95); }
     }
 
     @keyframes enterFromTop {
-      0% {
-        opacity: 0;
-        transform: translateY(-34px) scale(0.94);
-      }
-      72% {
-        opacity: 1;
-        transform: translateY(5px) scale(1.01);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      0% { opacity: 0; transform: translateY(-30px) scale(0.94); }
+      72% { opacity: 1; transform: translateY(4px) scale(1.01); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     @keyframes exitToTop {
-      0% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-      100% {
-        opacity: 0;
-        transform: translateY(-28px) scale(0.95);
-      }
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-26px) scale(0.95); }
     }
 
     @keyframes enterFromBottom {
-      0% {
-        opacity: 0;
-        transform: translateY(42px) skewX(-3deg) scale(0.95);
-      }
-      70% {
-        opacity: 1;
-        transform: translateY(-6px) skewX(0deg) scale(1.01);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) skewX(0deg) scale(1);
-      }
+      0% { opacity: 0; transform: translateY(36px) scale(0.95); }
+      70% { opacity: 1; transform: translateY(-5px) scale(1.01); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     @keyframes exitToBottom {
-      0% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-      100% {
-        opacity: 0;
-        transform: translateY(34px) scale(0.95);
-      }
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(30px) scale(0.95); }
     }
 
-    .fx-in-left { animation: enterFromLeft 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .fx-out-left { animation: exitToLeft 0.38s cubic-bezier(0.4, 0, 1, 1) forwards; }
+    .fx-in-left { animation: enterFromLeft 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .fx-out-left { animation: exitToLeft 0.36s cubic-bezier(0.4, 0, 1, 1) forwards; }
 
-    .fx-in-right { animation: enterFromRight 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .fx-out-right { animation: exitToRight 0.38s cubic-bezier(0.4, 0, 1, 1) forwards; }
+    .fx-in-right { animation: enterFromRight 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .fx-out-right { animation: exitToRight 0.36s cubic-bezier(0.4, 0, 1, 1) forwards; }
 
-    .fx-in-top { animation: enterFromTop 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .fx-out-top { animation: exitToTop 0.36s cubic-bezier(0.4, 0, 1, 1) forwards; }
+    .fx-in-top { animation: enterFromTop 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .fx-out-top { animation: exitToTop 0.34s cubic-bezier(0.4, 0, 1, 1) forwards; }
 
-    .fx-in-bottom { animation: enterFromBottom 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .fx-out-bottom { animation: exitToBottom 0.38s cubic-bezier(0.4, 0, 1, 1) forwards; }
+    .fx-in-bottom { animation: enterFromBottom 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .fx-out-bottom { animation: exitToBottom 0.36s cubic-bezier(0.4, 0, 1, 1) forwards; }
   </style>
 </head>
 <body class="min-h-full text-slate-100" style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: radial-gradient(circle at 15% 10%, rgba(158, 25, 40, 0.24), transparent 45%), radial-gradient(circle at 85% 15%, rgba(22, 101, 52, 0.28), transparent 45%), #07120e;">
 
   <!-- =========================================================================
-       CAPA OVERLAY TRANSPARENTE PARA YOLOBOX (VISIBLE EN ?mode=overlay)
+       PLANTILLA DE OVERLAYS (SE MUESTRA A PANTALLA COMPLETA EN ?mode=overlay
+       Y TAMBIÉN DENTRO DEL MONITOR DE VISTA PREVIA EN LA CONSOLA)
        ========================================================================= -->
-  <div id="yoloboxOverlayStage" class="hidden fixed inset-0 pointer-events-none select-none overflow-hidden">
+  <template id="tplOverlayLayers">
+    <div class="relative w-full h-full pointer-events-none select-none overflow-hidden">
 
-    <!-- Insert Superior Izquierdo: EN VIVO + pequeño LOGOCVG.png en blanco -->
-    <div id="ovBugBox" class="hidden absolute top-7 left-8 rounded-xl overflow-hidden bg-gradient-to-r from-[#7f1320]/95 via-[#0b261b]/95 to-[#081912]/95 border border-[#f5be41]/60 shadow-[0_14px_35px_rgba(0,0,0,0.65)]">
-      <div class="guirnalda-luces h-1 w-full"></div>
-      <div class="px-4 py-2 flex items-center gap-2.5">
-        <span id="ovLiveDot" class="w-2.5 h-2.5 rounded-full bg-[#fde047] animate-ping"></span>
-        <span id="ovLiveTag" class="font-netflix text-xl text-white leading-none tracking-wider">EN VIVO</span>
-        <img src="./LOGOCVG.png" alt="CVG" class="h-4 w-auto object-contain logo-cvg-blanco shrink-0" />
-        <span class="estrella-navidad text-xs">✦</span>
-      </div>
-    </div>
-
-    <!-- Insert Superior Derecho: Destino Puerto Ordaz Navideño -->
-    <div id="ovVenueBadge" class="hidden absolute top-7 right-8 rounded-xl overflow-hidden bg-gradient-to-r from-[#0b281c]/95 to-[#581119]/95 border border-[#f5be41]/45 shadow-[0_14px_35px_rgba(0,0,0,0.65)]">
-      <div class="guirnalda-luces h-1 w-full"></div>
-      <div class="px-4 py-2 flex items-center gap-3 text-right">
-        <div>
-          <span class="block text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#fde68a]">
-            ✦ Venezuela Renace Fest ✦
-          </span>
-          <span class="font-netflix text-lg text-white leading-none">
-            PLAZA LAS BANDERAS · PUERTO ORDAZ
-          </span>
-        </div>
-        <img src="./LOGOCVG.png" alt="CVG" class="h-5 w-auto object-contain logo-cvg-blanco shrink-0" />
-      </div>
-    </div>
-
-    <!-- Insert Especial: Solo "ENCENDIDO DE NAVIDAD" -->
-    <div id="ovEncendidoBanner" class="hidden fixed top-24 left-0 right-0 flex justify-center px-4">
-      <div class="rounded-2xl overflow-hidden bg-gradient-to-r from-[#8f1523]/95 via-[#0e3524]/95 to-[#8f1523]/95 border-2 border-[#f5be41] shadow-[0_18px_45px_rgba(245,190,65,0.28)]">
-        <div class="guirnalda-luces h-1.5 w-full"></div>
-        <div class="px-7 py-2.5 flex items-center gap-3">
-          <span class="estrella-navidad text-lg">✦</span>
-          <span class="font-netflix text-2xl sm:text-4xl text-[#fef08a] tracking-wider">
-            ENCENDIDO DE NAVIDAD
-          </span>
-          <img src="./LOGOCVG.png" alt="CVG" class="h-5 w-auto object-contain logo-cvg-blanco shrink-0" />
-          <span class="estrella-navidad text-lg" style="animation-delay:0.6s;">✦</span>
+      <!-- Insert Superior Izquierdo: EN VIVO + pequeño LOGOCVG.png en blanco -->
+      <div data-ov="bug" class="hidden absolute top-4 left-5 rounded-xl overflow-hidden bg-gradient-to-r from-[#7f1320]/95 via-[#0b261b]/95 to-[#081912]/95 border border-[#f5be41]/60 shadow-2xl">
+        <div class="guirnalda-luces h-1 w-full"></div>
+        <div class="px-3.5 py-1.5 flex items-center gap-2">
+          <span data-ov-dot class="w-2 h-2 rounded-full bg-[#fde047] animate-ping"></span>
+          <span data-ov-tag class="font-netflix text-lg text-white leading-none tracking-wider">EN VIVO</span>
+          <img src="./LOGOCVG.png" alt="CVG" class="h-4 w-auto object-contain logo-cvg-blanco shrink-0" />
+          <span class="estrella-navidad text-xs">✦</span>
         </div>
       </div>
-    </div>
 
-    <!-- Insert Inferior Izquierdo: Lower-Third MTV Navideño sin sólidos blancos -->
-    <div id="ovLowerThird" class="hidden absolute bottom-10 left-8 max-w-xl rounded-2xl overflow-visible mtv-xmas-card">
-      <div class="rounded-t-2xl overflow-hidden">
-        <div class="guirnalda-luces h-1.5 w-full"></div>
-      </div>
-      <div class="px-5 py-3.5 flex items-center gap-4">
-        <div class="px-3 py-2 rounded-xl bg-[#7f1320]/85 border border-[#f5be41]/50 shrink-0 flex flex-col items-center justify-center gap-1">
-          <div class="flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-[#fde047] animate-pulse"></span>
-            <span class="text-[9px] font-extrabold uppercase tracking-wider text-[#fde68a]">EN VIVO</span>
-          </div>
-          <img src="./LOGOCVG.png" alt="CVG" class="h-5 w-auto object-contain logo-cvg-blanco" />
-        </div>
-
-        <div class="min-w-0 flex-1">
-          <div class="flex items-center gap-2">
-            <span class="mtv-tag-pill inline-block px-2.5 py-0.5 rounded bg-[#d92638] text-[#fef08a] text-[10px] font-extrabold uppercase tracking-wider">
-              MTV XMAS · 03 DIC
+      <!-- Insert Superior Derecho: Parque La Navidad, Puerto Ordaz -->
+      <div data-ov="venue" class="hidden absolute top-4 right-5 rounded-xl overflow-hidden bg-gradient-to-r from-[#0b281c]/95 to-[#581119]/95 border border-[#f5be41]/45 shadow-2xl">
+        <div class="guirnalda-luces h-1 w-full"></div>
+        <div class="px-3.5 py-1.5 flex items-center gap-2.5 text-right">
+          <div>
+            <span class="block text-[9px] font-extrabold uppercase tracking-[0.18em] text-[#fde68a]">
+              ✦ Venezuela Renace Fest · 03 Dic ✦
             </span>
-            <span class="text-[11px] font-bold uppercase tracking-widest text-[#f5be41] truncate">
-              Venezuela Renace Fest
+            <span class="font-netflix text-base text-white leading-none">
+              PARQUE LA NAVIDAD · PUERTO ORDAZ
             </span>
           </div>
-          <h2 id="ovArtistaNombre" class="mtv-artista-titulo text-4xl sm:text-5xl text-white leading-none mt-1 truncate">
-            ALEJANDRO PALACIO
-          </h2>
-          <p id="ovArtistaSub" class="text-xs text-[#fde68a]/90 font-semibold truncate mt-0.5">
-            ✦ Encendido de Navidad · Plaza Las Banderas, Puerto Ordaz
-          </p>
+          <img src="./LOGOCVG.png" alt="CVG" class="h-4 w-auto object-contain logo-cvg-blanco shrink-0" />
         </div>
       </div>
-    </div>
 
-    <!-- Insert Inferior Derecho: Cintillo de Aviso Navideño -->
-    <div id="ovAvisoBox" class="hidden absolute bottom-10 right-8 max-w-md rounded-2xl overflow-hidden bg-gradient-to-r from-[#132a1f]/95 to-[#5a121b]/95 border border-[#f5be41]/50 shadow-2xl">
-      <div class="guirnalda-luces h-1 w-full"></div>
-      <div class="px-4 py-3">
-        <div class="flex items-center justify-between gap-2 mb-1">
-          <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#fde68a]">
-            ✦ Aviso · Navidad CVG
-          </span>
-          <img src="./LOGOCVG.png" alt="CVG" class="h-3.5 w-auto object-contain logo-cvg-blanco" />
+      <!-- Insert Especial: Solo "ENCENDIDO DE NAVIDAD" -->
+      <div data-ov="encendido" class="hidden absolute top-16 left-0 right-0 flex justify-center px-4">
+        <div class="rounded-2xl overflow-hidden bg-gradient-to-r from-[#8f1523]/95 via-[#0e3524]/95 to-[#8f1523]/95 border-2 border-[#f5be41] shadow-2xl">
+          <div class="guirnalda-luces h-1 w-full"></div>
+          <div class="px-6 py-2 flex items-center gap-2.5">
+            <span class="estrella-navidad text-base">✦</span>
+            <span class="font-netflix text-2xl sm:text-3xl text-[#fef08a] tracking-wider">
+              ENCENDIDO DE NAVIDAD
+            </span>
+            <img src="./LOGOCVG.png" alt="CVG" class="h-4 w-auto object-contain logo-cvg-blanco shrink-0" />
+            <span class="estrella-navidad text-base" style="animation-delay:0.6s;">✦</span>
+          </div>
         </div>
-        <p id="ovAvisoTexto" class="text-xs sm:text-sm font-bold text-white leading-snug"></p>
       </div>
+
+      <!-- Insert Inferior Izquierdo: Lower-Third del Artista -->
+      <div data-ov="lowerThird" class="hidden absolute bottom-5 left-5 max-w-lg rounded-2xl overflow-hidden xmas-lower-card">
+        <div class="guirnalda-luces h-1 w-full"></div>
+        <div class="px-4 py-2.5 flex items-center gap-3.5">
+          <div class="px-2.5 py-1.5 rounded-xl bg-[#7f1320]/85 border border-[#f5be41]/50 shrink-0 flex flex-col items-center justify-center gap-1">
+            <div class="flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#fde047] animate-pulse"></span>
+              <span class="text-[8px] font-extrabold uppercase tracking-wider text-[#fde68a]">EN VIVO</span>
+            </div>
+            <img src="./LOGOCVG.png" alt="CVG" class="h-4 w-auto object-contain logo-cvg-blanco" />
+          </div>
+
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-[#d92638] text-[#fef08a] text-[9px] font-extrabold uppercase tracking-wider">
+                03 Dic · 4:00 p.m.
+              </span>
+              <span class="text-[10px] font-bold uppercase tracking-widest text-[#f5be41] truncate">
+                Tradicional Encendido Navideño 2026
+              </span>
+            </div>
+            <h2 data-ov-artista class="xmas-artista-titulo text-2xl sm:text-4xl text-white leading-none mt-1 truncate">
+              ARMANDO MARTÍNEZ
+            </h2>
+            <p class="text-[11px] text-[#fde68a]/90 font-semibold truncate mt-0.5">
+              ✦ Parque La Navidad, Puerto Ordaz · CVG
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Insert Inferior Derecho: Cintillo de Aviso -->
+      <div data-ov="aviso" class="hidden absolute bottom-5 right-5 max-w-sm rounded-xl overflow-hidden bg-gradient-to-r from-[#132a1f]/95 to-[#5a121b]/95 border border-[#f5be41]/50 shadow-2xl">
+        <div class="guirnalda-luces h-1 w-full"></div>
+        <div class="px-3.5 py-2.5">
+          <div class="flex items-center justify-between gap-2 mb-0.5">
+            <span class="text-[9px] font-extrabold uppercase tracking-widest text-[#fde68a]">
+              ✦ Aviso · Encendido Navideño
+            </span>
+            <img src="./LOGOCVG.png" alt="CVG" class="h-3 w-auto object-contain logo-cvg-blanco" />
+          </div>
+          <p data-ov-aviso class="text-xs font-bold text-white leading-snug"></p>
+        </div>
+      </div>
+
     </div>
-  </div>
+  </template>
+
+  <!-- Capa Overlay Pura para YoloBox (?mode=overlay) -->
+  <div id="yoloboxOverlayStage" class="hidden fixed inset-0 pointer-events-none select-none overflow-hidden"></div>
 
   <!-- =========================================================================
        CONSOLA DE OPERACIÓN (OCULTA CUANDO SE ABRE EN ?mode=overlay)
@@ -317,13 +257,13 @@
           </div>
           <div>
             <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#f5be41]">
-              ✦ Encendido de Navidad CVG · YoloBox Overlay + Streaming Control ✦
+              ✦ Tradicional Encendido Navideño 2026 · CVG &amp; Venezuela Renace Fest ✦
             </span>
             <h1 class="font-netflix text-2xl sm:text-3xl text-white leading-none">
-              VENEZUELA RENACE FEST &middot; PUERTO ORDAZ
+              PARQUE LA NAVIDAD &middot; PUERTO ORDAZ
             </h1>
             <p class="text-xs text-emerald-100/80 mt-0.5">
-              Jueves 03 Dic · 7:00 PM · Plaza Las Banderas CVG, Av. Guayana, Alta Vista
+              Jueves 03 de diciembre de 2026 · A partir de las 4:00 p.m.
             </p>
           </div>
         </div>
@@ -344,11 +284,11 @@
       </div>
     </div>
 
-    <!-- 1. INSERTS EN VIVO PARA EL OVERLAY DE YOLOBOX -->
+    <!-- 1. INSERTS EN VIVO + PANTALLA DE VISTA PREVIA AHÍ MISMO -->
     <div class="rounded-2xl bg-[#0c1a14]/90 border border-[#f5be41]/25 p-5 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="text-sm font-extrabold uppercase tracking-wider text-[#f5be41]">
-          ✦ 1. Inserts Navideños en Vivo (MTV Xmas + Entrada/Salida Animada)
+          ✦ 1. Inserts Navideños en Vivo (Entrada y Salida Animada)
         </h2>
         <span class="text-[11px] font-mono-num text-emerald-200/80">
           URL Overlay: <code id="urlOverlayTexto" class="text-[#fde68a]"></code>
@@ -389,11 +329,11 @@
         </button>
       </div>
 
-      <!-- Artistas del Póster para Lanzar Lower-Third al Instante -->
+      <!-- Artistas del Póster Oficial -->
       <div>
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
           <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-100/90">
-            Disparar Artista en Lower-Third (Toca un artista para ponerlo al aire):
+            Disparar Artista en Lower-Third (Cartelera Oficial):
           </span>
           <label class="inline-flex items-center gap-1.5 text-[11px] text-[#fde68a] cursor-pointer">
             <input type="checkbox" id="chkAutoHideLt" onchange="guardarYEnviar()" class="rounded accent-[#f5be41]" />
@@ -402,6 +342,22 @@
         </div>
 
         <div id="botonesArtistasControl" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+      </div>
+
+      <!-- Pantalla de Vista Previa del Overlay ahí mismo -->
+      <div class="pt-2 space-y-2">
+        <div class="flex items-center justify-between text-[11px] text-emerald-200/80">
+          <span class="font-bold uppercase tracking-wider text-[#fde68a]">
+            ✦ Monitor en Vivo · Vista de Entrada y Salida de Overlays
+          </span>
+          <span class="font-mono-num text-slate-400">Parque La Navidad · Puerto Ordaz</span>
+        </div>
+
+        <div
+          id="inlinePreviewMonitor"
+          class="relative w-full aspect-video rounded-xl overflow-hidden border border-[#f5be41]/35 bg-[#060d0a]"
+          style="background-image: radial-gradient(circle at 50% 45%, rgba(22, 101, 52, 0.25), rgba(6, 12, 10, 0.96) 72%), repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 2px, transparent 2px, transparent 16px);"
+        ></div>
       </div>
     </div>
 
@@ -529,7 +485,7 @@
           <input
             type="text"
             id="inpAviso"
-            placeholder="Ej: ¡Gran Encendido de Luces Navideñas en Plaza Las Banderas CVG!"
+            placeholder="Ej: ¡Gran Encendido de Luces Navideñas en Parque La Navidad, Puerto Ordaz!"
             class="w-full bg-[#07120e] border border-[#f5be41]/30 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#f5be41]"
           />
         </div>
@@ -555,14 +511,18 @@
     const STORAGE_KEY = `navidad_cvg_stream_cfg_${CANAL_EVENTO}`;
 
     const ARTISTAS_SHOW = [
-      "Alejandro Palacio",
-      "Los Cadillac's",
-      "Omar Acedo",
+      "Armando Martínez",
+      "Los Cadillacs",
       "Omar Enrique",
       "Xuxo",
-      "Gustavo Elis",
+      "Alejandro Palacio",
+      "Billo's Caracas Boys",
+      "Pimpum Party",
       "La Melodía Perfecta",
-      "Angel Alí"
+      "Angel Alí",
+      "El Tren Gaitero",
+      "Eko Caribe",
+      "La Mega Banda de Venalum"
     ];
 
     const isOverlayView = new URLSearchParams(window.location.search).get("mode") === "overlay";
@@ -573,10 +533,10 @@
       activeSlot: "primary",
       autoFailover: true,
       estado: "EN_VIVO",
-      titulo: "Encendido de Navidad CVG — Venezuela Renace Fest",
-      lugar: "Plaza Las Banderas CVG · Av. Guayana, Sector Alta Vista, Puerto Ordaz, Estado Bolívar",
+      titulo: "Tradicional Encendido Navideño 2026 — CVG · Venezuela Renace Fest",
+      lugar: "Parque La Navidad, Puerto Ordaz · Jueves 03 de diciembre de 2026 · A partir de las 4:00 p.m.",
       aviso: "",
-      artistaActivo: "Alejandro Palacio",
+      artistaActivo: "Armando Martínez",
       autoHideLt: false,
       inserts: {
         bug: true,
@@ -599,9 +559,23 @@
       window.open(getOverlayUrl(), "YoloBoxNavidadOverlay", "width=1280,height=720");
     }
 
-    function setAnimatedInsertVisibility(el, shouldShow, enterClass, exitClass, key) {
+    function montarContenedoresOverlay() {
+      const tpl = document.getElementById("tplOverlayLayers");
+      if (!tpl) return;
+
+      const fullStage = document.getElementById("yoloboxOverlayStage");
+      const inlineMonitor = document.getElementById("inlinePreviewMonitor");
+
+      if (isOverlayView && fullStage && !fullStage.children.length) {
+        fullStage.appendChild(tpl.content.cloneNode(true));
+      } else if (!isOverlayView && inlineMonitor && !inlineMonitor.children.length) {
+        inlineMonitor.appendChild(tpl.content.cloneNode(true));
+      }
+    }
+
+    function setAnimatedInsertVisibility(el, shouldShow, enterClass, exitClass, timerKey) {
       if (!el) return;
-      clearTimeout(exitTimers[key]);
+      clearTimeout(exitTimers[timerKey]);
 
       const wasHidden = el.classList.contains("hidden");
       const wasExiting = el.dataset.exiting === "1";
@@ -617,13 +591,92 @@
         el.classList.remove(enterClass, exitClass);
         void el.offsetWidth;
         el.classList.add(exitClass);
-        exitTimers[key] = setTimeout(() => {
+        exitTimers[timerKey] = setTimeout(() => {
           if (el.dataset.exiting === "1") {
             el.classList.add("hidden");
             el.classList.remove(exitClass);
             delete el.dataset.exiting;
           }
-        }, 370);
+        }, 350);
+      }
+    }
+
+    function actualizarContenedorOverlay(rootEl, prefix) {
+      if (!rootEl) return;
+      const inserts = cfg.inserts || { bug: true, venue: true, lowerThird: false, encendido: false };
+
+      const liveTag = rootEl.querySelector("[data-ov-tag]");
+      const liveDot = rootEl.querySelector("[data-ov-dot]");
+      if (liveTag && liveDot) {
+        if (cfg.estado === "EN_VIVO") {
+          liveTag.textContent = cfg.activeSlot === "backup" ? "EN VIVO · RESPALDO" : "EN VIVO";
+          liveDot.className = "w-2 h-2 rounded-full bg-[#fde047] animate-ping";
+        } else {
+          liveTag.textContent = cfg.estado === "PAUSA" ? "INTERMEDIO" : "PRÓXIMAMENTE";
+          liveDot.className = "w-2 h-2 rounded-full bg-[#f5be41]";
+        }
+      }
+
+      setAnimatedInsertVisibility(
+        rootEl.querySelector('[data-ov="bug"]'),
+        inserts.bug !== false,
+        "fx-in-left",
+        "fx-out-left",
+        `${prefix}_bug`
+      );
+
+      setAnimatedInsertVisibility(
+        rootEl.querySelector('[data-ov="venue"]'),
+        inserts.venue !== false,
+        "fx-in-right",
+        "fx-out-right",
+        `${prefix}_venue`
+      );
+
+      setAnimatedInsertVisibility(
+        rootEl.querySelector('[data-ov="encendido"]'),
+        Boolean(inserts.encendido),
+        "fx-in-top",
+        "fx-out-top",
+        `${prefix}_encendido`
+      );
+
+      const artistaEl = rootEl.querySelector("[data-ov-artista]");
+      if (artistaEl) {
+        artistaEl.textContent = (cfg.artistaActivo || "Armando Martínez").toUpperCase();
+      }
+      setAnimatedInsertVisibility(
+        rootEl.querySelector('[data-ov="lowerThird"]'),
+        Boolean(inserts.lowerThird),
+        "fx-in-bottom",
+        "fx-out-bottom",
+        `${prefix}_lt`
+      );
+
+      const tieneAviso = Boolean(cfg.aviso && cfg.aviso.trim());
+      const avisoTextEl = rootEl.querySelector("[data-ov-aviso]");
+      if (tieneAviso && avisoTextEl) {
+        avisoTextEl.textContent = cfg.aviso.trim();
+      }
+      setAnimatedInsertVisibility(
+        rootEl.querySelector('[data-ov="aviso"]'),
+        tieneAviso,
+        "fx-in-right",
+        "fx-out-right",
+        `${prefix}_aviso`
+      );
+    }
+
+    function renderizarOverlayVisual() {
+      if (isOverlayView) {
+        const fullStage = document.getElementById("yoloboxOverlayStage");
+        if (fullStage) {
+          fullStage.classList.remove("hidden");
+          actualizarContenedorOverlay(fullStage, "full");
+        }
+      } else {
+        const inlineMonitor = document.getElementById("inlinePreviewMonitor");
+        actualizarContenedorOverlay(inlineMonitor, "inline");
       }
     }
 
@@ -648,75 +701,9 @@
       }).join("");
     }
 
-    function renderizarOverlayVisual() {
-      const stage = document.getElementById("yoloboxOverlayStage");
-      if (!stage) return;
-      stage.classList.remove("hidden");
-
-      const inserts = cfg.inserts || { bug: true, venue: true, lowerThird: false, encendido: false };
-
-      const liveTag = document.getElementById("ovLiveTag");
-      const liveDot = document.getElementById("ovLiveDot");
-      if (cfg.estado === "EN_VIVO") {
-        liveTag.textContent = cfg.activeSlot === "backup" ? "EN VIVO · RESPALDO" : "EN VIVO";
-        liveDot.className = "w-2.5 h-2.5 rounded-full bg-[#fde047] animate-ping";
-      } else {
-        liveTag.textContent = cfg.estado === "PAUSA" ? "INTERMEDIO" : "PRÓXIMAMENTE";
-        liveDot.className = "w-2.5 h-2.5 rounded-full bg-[#f5be41]";
-      }
-
-      setAnimatedInsertVisibility(
-        document.getElementById("ovBugBox"),
-        inserts.bug !== false,
-        "fx-in-left",
-        "fx-out-left",
-        "bug"
-      );
-
-      setAnimatedInsertVisibility(
-        document.getElementById("ovVenueBadge"),
-        inserts.venue !== false,
-        "fx-in-right",
-        "fx-out-right",
-        "venue"
-      );
-
-      setAnimatedInsertVisibility(
-        document.getElementById("ovEncendidoBanner"),
-        Boolean(inserts.encendido),
-        "fx-in-top",
-        "fx-out-top",
-        "encendido"
-      );
-
-      const nombreUpper = (cfg.artistaActivo || "Alejandro Palacio").toUpperCase();
-      document.getElementById("ovArtistaNombre").textContent = nombreUpper;
-      setAnimatedInsertVisibility(
-        document.getElementById("ovLowerThird"),
-        Boolean(inserts.lowerThird),
-        "fx-in-bottom",
-        "fx-out-bottom",
-        "lowerThird"
-      );
-
-      const tieneAviso = Boolean(cfg.aviso && cfg.aviso.trim());
-      if (tieneAviso) {
-        document.getElementById("ovAvisoTexto").textContent = cfg.aviso.trim();
-      }
-      setAnimatedInsertVisibility(
-        document.getElementById("ovAvisoBox"),
-        tieneAviso,
-        "fx-in-right",
-        "fx-out-right",
-        "aviso"
-      );
-    }
-
     function cargarInputsDesdeCfg() {
-      if (isOverlayView) {
-        renderizarOverlayVisual();
-        return;
-      }
+      renderizarOverlayVisual();
+      if (isOverlayView) return;
 
       document.getElementById("urlOverlayTexto").textContent = getOverlayUrl();
       document.getElementById("inpPrimaryUrl").value = cfg.primaryUrl || "";
@@ -739,7 +726,7 @@
       if (isOverlayView) return;
       cfg.primaryUrl = document.getElementById("inpPrimaryUrl").value.trim();
       cfg.backupUrl = document.getElementById("inpBackupUrl").value.trim();
-      cfg.titulo = document.getElementById("inpTitulo").value.trim() || "Encendido de Navidad CVG — Venezuela Renace Fest";
+      cfg.titulo = document.getElementById("inpTitulo").value.trim() || "Tradicional Encendido Navideño 2026 — CVG · Venezuela Renace Fest";
       cfg.aviso = document.getElementById("inpAviso").value.trim();
       cfg.autoFailover = document.getElementById("chkAutoFailover").checked;
       cfg.autoHideLt = document.getElementById("chkAutoHideLt").checked;
@@ -882,6 +869,8 @@
         }
       } catch (e) {}
 
+      montarContenedoresOverlay();
+
       if (isOverlayView) {
         document.body.classList.add("overlay-mode");
         document.getElementById("controlConsole").classList.add("hidden");
@@ -895,3 +884,4 @@
   </script>
 </body>
 </html>
+```[cite: 3]
