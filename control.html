@@ -140,10 +140,6 @@
 </head>
 <body class="min-h-full text-slate-100" style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: radial-gradient(circle at 15% 10%, rgba(158, 25, 40, 0.24), transparent 45%), radial-gradient(circle at 85% 15%, rgba(22, 101, 52, 0.28), transparent 45%), #07120e;">
 
-  <!-- =========================================================================
-       PLANTILLA DE OVERLAYS (SE MUESTRA A PANTALLA COMPLETA EN ?mode=overlay
-       Y TAMBIÉN DENTRO DEL MONITOR DE VISTA PREVIA EN LA CONSOLA)
-       ========================================================================= -->
   <template id="tplOverlayLayers">
     <div class="relative w-full h-full pointer-events-none select-none overflow-hidden">
 
@@ -237,12 +233,8 @@
     </div>
   </template>
 
-  <!-- Capa Overlay Pura para YoloBox (?mode=overlay) -->
   <div id="yoloboxOverlayStage" class="hidden fixed inset-0 pointer-events-none select-none overflow-hidden"></div>
 
-  <!-- =========================================================================
-       CONSOLA DE OPERACIÓN (OCULTA CUANDO SE ABRE EN ?mode=overlay)
-       ========================================================================= -->
   <div id="controlConsole" class="max-w-5xl mx-auto p-4 sm:p-6 space-y-5">
 
     <!-- Cabecera Navideña -->
@@ -448,6 +440,7 @@
           <input
             type="text"
             id="inpPrimaryUrl"
+            oninput="marcarCampoEditado('primaryUrl')"
             placeholder="https://www.youtube.com/watch?v=... o ID"
             class="w-full bg-[#07120e] border border-[#f5be41]/30 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#f5be41]"
           />
@@ -460,6 +453,7 @@
           <input
             type="text"
             id="inpBackupUrl"
+            oninput="marcarCampoEditado('backupUrl')"
             placeholder="https://... (cualquier otro enlace si se cae el principal)"
             class="w-full bg-[#07120e] border border-emerald-400/30 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400"
           />
@@ -474,6 +468,7 @@
           <input
             type="text"
             id="inpTitulo"
+            oninput="marcarCampoEditado('titulo')"
             class="w-full bg-[#07120e] border border-[#f5be41]/30 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#f5be41]"
           />
         </div>
@@ -485,6 +480,7 @@
           <input
             type="text"
             id="inpAviso"
+            oninput="marcarCampoEditado('aviso')"
             placeholder="Ej: ¡Gran Encendido de Luces Navideñas en Parque La Navidad, Puerto Ordaz!"
             class="w-full bg-[#07120e] border border-[#f5be41]/30 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#f5be41]"
           />
@@ -549,26 +545,31 @@
 
     let mqttClient = null;
     let hideLtTimer = null;
-    let ultimoPayloadJson = "";
+    let ultimoEstadoPublicadoJson = "";
     const exitTimers = {};
-    const estadoVisibleAnterior = {};
+    const estadoVisualInsert = {};
+    const camposEnEdicion = new Set();
+
+    function marcarCampoEditado(campo) {
+      camposEnEdicion.add(campo);
+    }
 
     function normalizarCfg(rawObj) {
       return {
-        primaryUrl: typeof rawObj?.primaryUrl === "string" ? rawObj.primaryUrl : "",
-        backupUrl: typeof rawObj?.backupUrl === "string" ? rawObj.backupUrl : "",
+        primaryUrl: typeof rawObj?.primaryUrl === "string" ? rawObj.primaryUrl.trim() : "",
+        backupUrl: typeof rawObj?.backupUrl === "string" ? rawObj.backupUrl.trim() : "",
         activeSlot: rawObj?.activeSlot === "backup" ? "backup" : "primary",
         autoFailover: rawObj?.autoFailover !== false,
         estado: ["EN_VIVO", "PAUSA", "PROXIMAMENTE"].includes(rawObj?.estado) ? rawObj.estado : "EN_VIVO",
         titulo: typeof rawObj?.titulo === "string" && rawObj.titulo.trim()
-          ? rawObj.titulo
+          ? rawObj.titulo.trim()
           : "Tradicional Encendido Navideño 2026 — CVG · Venezuela Renace Fest",
         lugar: typeof rawObj?.lugar === "string" && rawObj.lugar.trim()
-          ? rawObj.lugar
+          ? rawObj.lugar.trim()
           : "Parque La Navidad, Puerto Ordaz · Jueves 03 de diciembre de 2026 · A partir de las 4:00 p.m.",
-        aviso: typeof rawObj?.aviso === "string" ? rawObj.aviso : "",
+        aviso: typeof rawObj?.aviso === "string" ? rawObj.aviso.trim() : "",
         artistaActivo: typeof rawObj?.artistaActivo === "string" && rawObj.artistaActivo.trim()
-          ? rawObj.artistaActivo
+          ? rawObj.artistaActivo.trim()
           : "Armando Martínez",
         autoHideLt: Boolean(rawObj?.autoHideLt),
         inserts: {
@@ -603,139 +604,144 @@
       }
     }
 
-    function setAnimatedInsertVisibility(el, shouldShow, enterClass, exitClass, stateKey, forceInitial = false) {
+    function aplicarVisibilidadInsert(el, shouldShow, enterClass, exitClass, stateKey, animarEnCargaInicial = false) {
       if (!el) return;
-      const prev = estadoVisibleAnterior[stateKey];
+      const actual = estadoVisualInsert[stateKey];
 
-      if (prev === undefined) {
-        estadoVisibleAnterior[stateKey] = shouldShow;
+      if (actual === undefined) {
         if (shouldShow) {
-          el.classList.remove("hidden", exitClass);
-          if (forceInitial) {
+          estadoVisualInsert[stateKey] = "visible";
+          el.classList.remove("hidden", exitClass, enterClass);
+          if (animarEnCargaInicial) {
             void el.offsetWidth;
             el.classList.add(enterClass);
           }
         } else {
+          estadoVisualInsert[stateKey] = "hidden";
           el.classList.add("hidden");
+          el.classList.remove(enterClass, exitClass);
         }
         return;
       }
-
-      if (prev === shouldShow) {
-        if (shouldShow && el.dataset.exiting === "1") {
-          clearTimeout(exitTimers[stateKey]);
-          delete el.dataset.exiting;
-          el.classList.remove("hidden", exitClass, enterClass);
-          void el.offsetWidth;
-          el.classList.add(enterClass);
-        }
-        return;
-      }
-
-      estadoVisibleAnterior[stateKey] = shouldShow;
-      clearTimeout(exitTimers[stateKey]);
 
       if (shouldShow) {
-        delete el.dataset.exiting;
+        if (actual === "visible") return;
+        clearTimeout(exitTimers[stateKey]);
+        estadoVisualInsert[stateKey] = "visible";
         el.classList.remove("hidden", exitClass, enterClass);
         void el.offsetWidth;
         el.classList.add(enterClass);
       } else {
-        el.dataset.exiting = "1";
+        if (actual === "hidden" || actual === "exiting") return;
+        clearTimeout(exitTimers[stateKey]);
+        estadoVisualInsert[stateKey] = "exiting";
         el.classList.remove(enterClass, exitClass);
         void el.offsetWidth;
         el.classList.add(exitClass);
+
         exitTimers[stateKey] = setTimeout(() => {
-          if (el.dataset.exiting === "1") {
+          if (estadoVisualInsert[stateKey] === "exiting") {
             el.classList.add("hidden");
-            el.classList.remove(exitClass);
-            delete el.dataset.exiting;
+            el.classList.remove(exitClass, enterClass);
+            estadoVisualInsert[stateKey] = "hidden";
           }
-        }, 350);
+        }, 360);
       }
     }
 
-    function actualizarContenedorOverlay(rootEl, prefix, forceInitial = false) {
+    function actualizarContenedorOverlay(rootEl, prefix, animarEnCargaInicial = false) {
       if (!rootEl) return;
       const inserts = cfg.inserts;
 
       const liveTag = rootEl.querySelector("[data-ov-tag]");
       const liveDot = rootEl.querySelector("[data-ov-dot]");
       if (liveTag && liveDot) {
-        if (cfg.estado === "EN_VIVO") {
-          liveTag.textContent = cfg.activeSlot === "backup" ? "EN VIVO · RESPALDO" : "EN VIVO";
-          liveDot.className = "w-2 h-2 rounded-full bg-[#fde047] animate-ping";
-        } else {
-          liveTag.textContent = cfg.estado === "PAUSA" ? "INTERMEDIO" : "PRÓXIMAMENTE";
-          liveDot.className = "w-2 h-2 rounded-full bg-[#f5be41]";
+        const textoDeseado = cfg.estado === "EN_VIVO"
+          ? (cfg.activeSlot === "backup" ? "EN VIVO · RESPALDO" : "EN VIVO")
+          : (cfg.estado === "PAUSA" ? "INTERMEDIO" : "PRÓXIMAMENTE");
+
+        if (liveTag.textContent !== textoDeseado) {
+          liveTag.textContent = textoDeseado;
+        }
+
+        const dotClassDeseada = cfg.estado === "EN_VIVO"
+          ? "w-2 h-2 rounded-full bg-[#fde047] animate-ping"
+          : "w-2 h-2 rounded-full bg-[#f5be41]";
+
+        if (liveDot.className !== dotClassDeseada) {
+          liveDot.className = dotClassDeseada;
         }
       }
 
-      setAnimatedInsertVisibility(
+      aplicarVisibilidadInsert(
         rootEl.querySelector('[data-ov="bug"]'),
         inserts.bug,
         "fx-in-left",
         "fx-out-left",
         `${prefix}_bug`,
-        forceInitial
+        animarEnCargaInicial
       );
 
-      setAnimatedInsertVisibility(
+      aplicarVisibilidadInsert(
         rootEl.querySelector('[data-ov="venue"]'),
         inserts.venue,
         "fx-in-right",
         "fx-out-right",
         `${prefix}_venue`,
-        forceInitial
+        animarEnCargaInicial
       );
 
-      setAnimatedInsertVisibility(
+      aplicarVisibilidadInsert(
         rootEl.querySelector('[data-ov="encendido"]'),
         inserts.encendido,
         "fx-in-top",
         "fx-out-top",
         `${prefix}_encendido`,
-        forceInitial
+        animarEnCargaInicial
       );
 
       const artistaEl = rootEl.querySelector("[data-ov-artista]");
-      if (artistaEl) {
-        artistaEl.textContent = cfg.artistaActivo.toUpperCase();
+      const artistaUpper = cfg.artistaActivo.toUpperCase();
+      if (artistaEl && artistaEl.textContent !== artistaUpper) {
+        artistaEl.textContent = artistaUpper;
       }
-      setAnimatedInsertVisibility(
+
+      aplicarVisibilidadInsert(
         rootEl.querySelector('[data-ov="lowerThird"]'),
         inserts.lowerThird,
         "fx-in-bottom",
         "fx-out-bottom",
         `${prefix}_lt`,
-        forceInitial
+        animarEnCargaInicial
       );
 
-      const tieneAviso = Boolean(cfg.aviso && cfg.aviso.trim());
+      const avisoLimpio = (cfg.aviso || "").trim();
+      const tieneAviso = Boolean(avisoLimpio);
       const avisoTextEl = rootEl.querySelector("[data-ov-aviso]");
-      if (tieneAviso && avisoTextEl) {
-        avisoTextEl.textContent = cfg.aviso.trim();
+      if (tieneAviso && avisoTextEl && avisoTextEl.textContent !== avisoLimpio) {
+        avisoTextEl.textContent = avisoLimpio;
       }
-      setAnimatedInsertVisibility(
+
+      aplicarVisibilidadInsert(
         rootEl.querySelector('[data-ov="aviso"]'),
         tieneAviso,
         "fx-in-right",
         "fx-out-right",
         `${prefix}_aviso`,
-        forceInitial
+        animarEnCargaInicial
       );
     }
 
-    function renderizarOverlayVisual(forceInitial = false) {
+    function renderizarOverlayVisual(animarEnCargaInicial = false) {
       if (isOverlayView) {
         const fullStage = document.getElementById("yoloboxOverlayStage");
         if (fullStage) {
           fullStage.classList.remove("hidden");
-          actualizarContenedorOverlay(fullStage, "full", forceInitial);
+          actualizarContenedorOverlay(fullStage, "full", animarEnCargaInicial);
         }
       } else {
         const inlineMonitor = document.getElementById("inlinePreviewMonitor");
-        actualizarContenedorOverlay(inlineMonitor, "inline", forceInitial);
+        actualizarContenedorOverlay(inlineMonitor, "inline", animarEnCargaInicial);
       }
     }
 
@@ -763,19 +769,20 @@
     function sincronizarInputsSinInterferir(force = false) {
       if (isOverlayView) return;
 
-      const setIfIdle = (id, val) => {
+      const setIfSafe = (id, campoKey, val) => {
         const el = document.getElementById(id);
         if (!el) return;
-        if (force || document.activeElement !== el) {
+        const bloqueado = !force && (document.activeElement === el || camposEnEdicion.has(campoKey));
+        if (!bloqueado && el.value !== val) {
           el.value = val;
         }
       };
 
       document.getElementById("urlOverlayTexto").textContent = getOverlayUrl();
-      setIfIdle("inpPrimaryUrl", cfg.primaryUrl);
-      setIfIdle("inpBackupUrl", cfg.backupUrl);
-      setIfIdle("inpTitulo", cfg.titulo);
-      setIfIdle("inpAviso", cfg.aviso);
+      setIfSafe("inpPrimaryUrl", "primaryUrl", cfg.primaryUrl);
+      setIfSafe("inpBackupUrl", "backupUrl", cfg.backupUrl);
+      setIfSafe("inpTitulo", "titulo", cfg.titulo);
+      setIfSafe("inpAviso", "aviso", cfg.aviso);
 
       const chkFailover = document.getElementById("chkAutoFailover");
       if (chkFailover && (force || document.activeElement !== chkFailover)) {
@@ -796,7 +803,7 @@
       renderizarBotonesArtistas();
     }
 
-    function leerInputsHaciaCfg() {
+    function leerInputsHaciaCfg(limpiarEdicion = false) {
       if (isOverlayView) return;
       cfg = normalizarCfg({
         ...cfg,
@@ -807,6 +814,9 @@
         autoFailover: document.getElementById("chkAutoFailover").checked,
         autoHideLt: document.getElementById("chkAutoHideLt").checked
       });
+      if (limpiarEdicion) {
+        camposEnEdicion.clear();
+      }
     }
 
     function persistirYPublicar(payloadAction = "SET_CONFIG", extra = {}) {
@@ -830,9 +840,13 @@
         };
         mqttClient.publish(TOPIC_CMD, JSON.stringify(msg), { qos: 0 });
 
-        if (snapshotJson !== ultimoPayloadJson) {
-          ultimoPayloadJson = snapshotJson;
-          mqttClient.publish(TOPIC_STATE, JSON.stringify({ sender: instanceId, ...cfg, ts: Date.now() }), { qos: 0, retain: true });
+        if (snapshotJson !== ultimoEstadoPublicadoJson) {
+          ultimoEstadoPublicadoJson = snapshotJson;
+          mqttClient.publish(
+            TOPIC_STATE,
+            JSON.stringify({ sender: instanceId, ...cfg, ts: Date.now() }),
+            { qos: 0, retain: true }
+          );
         }
 
         const logEl = document.getElementById("logControl");
@@ -846,23 +860,32 @@
       clearTimeout(hideLtTimer);
       if (cfg.autoHideLt && cfg.inserts.lowerThird) {
         hideLtTimer = setTimeout(() => {
-          cfg.inserts.lowerThird = false;
+          cfg = normalizarCfg({
+            ...cfg,
+            inserts: { ...cfg.inserts, lowerThird: false }
+          });
           persistirYPublicar("SET_CONFIG");
         }, 12000);
       }
     }
 
     function lanzarArtistaEnVivo(nombreArtista) {
-      leerInputsHaciaCfg();
-      cfg.artistaActivo = nombreArtista;
-      cfg.inserts.lowerThird = true;
+      leerInputsHaciaCfg(false);
+      cfg = normalizarCfg({
+        ...cfg,
+        artistaActivo: nombreArtista,
+        inserts: { ...cfg.inserts, lowerThird: true }
+      });
       persistirYPublicar("SET_CONFIG");
       programarAutoOcultarLt();
     }
 
     function toggleInsert(key) {
-      leerInputsHaciaCfg();
-      cfg.inserts[key] = !cfg.inserts[key];
+      leerInputsHaciaCfg(false);
+      cfg = normalizarCfg({
+        ...cfg,
+        inserts: { ...cfg.inserts, [key]: !cfg.inserts[key] }
+      });
       persistirYPublicar("SET_CONFIG");
       if (key === "lowerThird" && cfg.inserts.lowerThird) {
         programarAutoOcultarLt();
@@ -870,27 +893,37 @@
     }
 
     function ocultarTodosLosInserts() {
-      leerInputsHaciaCfg();
-      cfg.inserts = { bug: false, venue: false, lowerThird: false, encendido: false };
-      cfg.aviso = "";
+      clearTimeout(hideLtTimer);
+      leerInputsHaciaCfg(false);
+      cfg = normalizarCfg({
+        ...cfg,
+        aviso: "",
+        inserts: { bug: false, venue: false, lowerThird: false, encendido: false }
+      });
       persistirYPublicar("SET_CONFIG");
     }
 
     function guardarYEnviar(e) {
       if (e) e.preventDefault();
-      leerInputsHaciaCfg();
+      leerInputsHaciaCfg(true);
       persistirYPublicar("SET_CONFIG");
     }
 
     function cambiarSlotEnVivo(slot) {
-      leerInputsHaciaCfg();
-      cfg.activeSlot = slot === "backup" ? "backup" : "primary";
+      leerInputsHaciaCfg(false);
+      cfg = normalizarCfg({
+        ...cfg,
+        activeSlot: slot === "backup" ? "backup" : "primary"
+      });
       persistirYPublicar("SWITCH_SLOT", { slot: cfg.activeSlot });
     }
 
     function setEstadoEmision(nuevoEstado) {
-      leerInputsHaciaCfg();
-      cfg.estado = nuevoEstado;
+      leerInputsHaciaCfg(false);
+      cfg = normalizarCfg({
+        ...cfg,
+        estado: nuevoEstado
+      });
       persistirYPublicar("SET_CONFIG");
     }
 
@@ -936,10 +969,11 @@
         const normalizada = normalizarCfg(rawIncoming);
         const entranteJson = JSON.stringify(normalizada);
         const actualJson = JSON.stringify(cfg);
+
         if (entranteJson === actualJson) return;
 
         cfg = normalizada;
-        ultimoPayloadJson = entranteJson;
+        ultimoEstadoPublicadoJson = entranteJson;
 
         try { localStorage.setItem(STORAGE_KEY, entranteJson); } catch (e) {}
         renderizarOverlayVisual(false);
@@ -950,16 +984,12 @@
     document.addEventListener("DOMContentLoaded", () => {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          cfg = normalizarCfg(JSON.parse(raw));
-        } else {
-          cfg = normalizarCfg(cfg);
-        }
+        cfg = raw ? normalizarCfg(JSON.parse(raw)) : normalizarCfg(cfg);
       } catch (e) {
         cfg = normalizarCfg(cfg);
       }
 
-      ultimoPayloadJson = JSON.stringify(cfg);
+      ultimoEstadoPublicadoJson = JSON.stringify(cfg);
       montarContenedoresOverlay();
 
       if (isOverlayView) {
@@ -976,3 +1006,4 @@
   </script>
 </body>
 </html>
+```[cite: 3]
