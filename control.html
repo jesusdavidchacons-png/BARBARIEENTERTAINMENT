@@ -21,7 +21,6 @@
     .font-gala { font-family: 'Cinzel', serif; }
     .font-mono-num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
 
-    /* Estilo festivo navideño sin sólidos blancos */
     .xmas-lower-card {
       background: linear-gradient(125deg, rgba(10, 18, 15, 0.96) 0%, rgba(15, 48, 34, 0.96) 56%, rgba(110, 18, 30, 0.95) 100%);
       border: 2px solid rgba(245, 190, 65, 0.72);
@@ -34,7 +33,6 @@
       text-shadow: 2px 3px 0px rgba(120, 14, 26, 0.95), 0 0 18px rgba(245, 190, 65, 0.25);
     }
 
-    /* LOGOCVG.png en blanco puro y sutil */
     .logo-cvg-blanco {
       -webkit-filter: brightness(0) invert(1) drop-shadow(0 0 6px rgba(255, 255, 255, 0.35));
       filter: brightness(0) invert(1) drop-shadow(0 0 6px rgba(255, 255, 255, 0.35));
@@ -47,7 +45,6 @@
       padding: 0 !important;
     }
 
-    /* Guirnalda navideña con luces animadas */
     .guirnalda-luces {
       background: repeating-linear-gradient(
         90deg,
@@ -80,7 +77,6 @@
       animation: parpadeoEstrella 1.8s ease-in-out infinite;
     }
 
-    /* ===================== ANIMACIONES DE ENTRADA Y SALIDA ===================== */
     @keyframes enterFromLeft {
       0% { opacity: 0; transform: translateX(-44px) scale(0.95); }
       70% { opacity: 1; transform: translateX(5px) scale(1.01); }
@@ -143,7 +139,6 @@
   <template id="tplOverlayLayers">
     <div class="relative w-full h-full pointer-events-none select-none overflow-hidden">
 
-      <!-- Insert Superior Izquierdo: EN VIVO + pequeño LOGOCVG.png en blanco -->
       <div data-ov="bug" class="hidden absolute top-4 left-5 rounded-xl overflow-hidden bg-gradient-to-r from-[#7f1320]/95 via-[#0b261b]/95 to-[#081912]/95 border border-[#f5be41]/60 shadow-2xl">
         <div class="guirnalda-luces h-1 w-full"></div>
         <div class="px-3.5 py-1.5 flex items-center gap-2">
@@ -154,7 +149,6 @@
         </div>
       </div>
 
-      <!-- Insert Superior Derecho: Parque La Navidad, Puerto Ordaz -->
       <div data-ov="venue" class="hidden absolute top-4 right-5 rounded-xl overflow-hidden bg-gradient-to-r from-[#0b281c]/95 to-[#581119]/95 border border-[#f5be41]/45 shadow-2xl">
         <div class="guirnalda-luces h-1 w-full"></div>
         <div class="px-3.5 py-1.5 flex items-center gap-2.5 text-right">
@@ -170,7 +164,6 @@
         </div>
       </div>
 
-      <!-- Insert Especial: Solo "ENCENDIDO DE NAVIDAD" -->
       <div data-ov="encendido" class="hidden absolute top-16 left-0 right-0 flex justify-center px-4">
         <div class="rounded-2xl overflow-hidden bg-gradient-to-r from-[#8f1523]/95 via-[#0e3524]/95 to-[#8f1523]/95 border-2 border-[#f5be41] shadow-2xl">
           <div class="guirnalda-luces h-1 w-full"></div>
@@ -185,7 +178,6 @@
         </div>
       </div>
 
-      <!-- Insert Inferior Izquierdo: Lower-Third del Artista -->
       <div data-ov="lowerThird" class="hidden absolute bottom-5 left-5 max-w-lg rounded-2xl overflow-hidden xmas-lower-card">
         <div class="guirnalda-luces h-1 w-full"></div>
         <div class="px-4 py-2.5 flex items-center gap-3.5">
@@ -216,7 +208,6 @@
         </div>
       </div>
 
-      <!-- Insert Inferior Derecho: Cintillo de Aviso -->
       <div data-ov="aviso" class="hidden absolute bottom-5 right-5 max-w-sm rounded-xl overflow-hidden bg-gradient-to-r from-[#132a1f]/95 to-[#5a121b]/95 border border-[#f5be41]/50 shadow-2xl">
         <div class="guirnalda-luces h-1 w-full"></div>
         <div class="px-3.5 py-2.5">
@@ -237,7 +228,6 @@
 
   <div id="controlConsole" class="max-w-5xl mx-auto p-4 sm:p-6 space-y-5">
 
-    <!-- Cabecera Navideña -->
     <div class="rounded-2xl overflow-hidden bg-gradient-to-r from-[#123324] via-[#0c1c16] to-[#3a1017] border border-[#f5be41]/40 shadow-2xl">
       <div class="guirnalda-luces h-1.5 w-full"></div>
       <div class="p-5 flex flex-wrap items-center justify-between gap-4">
@@ -276,7 +266,6 @@
       </div>
     </div>
 
-    <!-- 1. INSERTS EN VIVO + PANTALLA DE VISTA PREVIA AHÍ MISMO -->
     <div class="rounded-2xl bg-[#0c1a14]/90 border border-[#f5be41]/25 p-5 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="text-sm font-extrabold uppercase tracking-wider text-[#f5be41]">
@@ -321,7 +310,6 @@
         </button>
       </div>
 
-      <!-- Artistas del Póster Oficial -->
       <div>
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
           <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-100/90">
@@ -336,7 +324,6 @@
         <div id="botonesArtistasControl" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
       </div>
 
-      <!-- Pantalla de Vista Previa del Overlay ahí mismo -->
       <div class="pt-2 space-y-2">
         <div class="flex items-center justify-between text-[11px] text-emerald-200/80">
           <span class="font-bold uppercase tracking-wider text-[#fde68a]">
@@ -353,7 +340,6 @@
       </div>
     </div>
 
-    <!-- 2. CONMUTADOR DE SEÑAL PRINCIPAL / RESPALDO + ESTADO -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <div class="rounded-2xl bg-[#0c1a14]/90 border border-[#f5be41]/25 p-4 space-y-3">
         <div class="flex items-center justify-between">
@@ -386,8 +372,8 @@
         </div>
 
         <label class="flex items-center gap-2 text-xs text-emerald-100/85 pt-1 cursor-pointer">
-          <input type="checkbox" id="chkAutoFailover" checked onchange="guardarYEnviar()" class="rounded accent-[#f5be41]" />
-          <span>Cambiar automáticamente a respaldo si falla el reproductor de video directo</span>
+          <input type="checkbox" id="chkAutoFailover" onchange="guardarYEnviar()" class="rounded accent-[#f5be41]" />
+          <span>Cambiar automáticamente a respaldo si falla la reproducción</span>
         </label>
       </div>
 
@@ -421,12 +407,11 @@
         </div>
 
         <p class="text-[11px] text-emerald-100/75">
-          Sincroniza al instante tanto <strong>streaming.html</strong> como la capa de <strong>Overlay YoloBox</strong>.
+          Sincroniza <strong>streaming.html</strong> y la capa de <strong>Overlay YoloBox</strong>.
         </p>
       </div>
     </div>
 
-    <!-- 4. CONFIGURACIÓN DE ENLACES Y AVISOS -->
     <form onsubmit="guardarYEnviar(event)" class="rounded-2xl bg-[#0c1a14]/90 border border-[#f5be41]/25 p-5 space-y-4">
       <h2 class="text-sm font-extrabold uppercase tracking-wider text-[#fde68a]">
         ✦ 4. Enlaces y Textos Navideños en Vivo
@@ -528,7 +513,7 @@
       primaryUrl: "",
       backupUrl: "",
       activeSlot: "primary",
-      autoFailover: true,
+      autoFailover: false,
       estado: "EN_VIVO",
       titulo: "Tradicional Encendido Navideño 2026 — CVG · Venezuela Renace Fest",
       lugar: "Parque La Navidad, Puerto Ordaz · Jueves 03 de diciembre de 2026 · A partir de las 4:00 p.m.",
@@ -559,7 +544,7 @@
         primaryUrl: typeof rawObj?.primaryUrl === "string" ? rawObj.primaryUrl.trim() : "",
         backupUrl: typeof rawObj?.backupUrl === "string" ? rawObj.backupUrl.trim() : "",
         activeSlot: rawObj?.activeSlot === "backup" ? "backup" : "primary",
-        autoFailover: rawObj?.autoFailover !== false,
+        autoFailover: Boolean(rawObj?.autoFailover),
         estado: ["EN_VIVO", "PAUSA", "PROXIMAMENTE"].includes(rawObj?.estado) ? rawObj.estado : "EN_VIVO",
         titulo: typeof rawObj?.titulo === "string" && rawObj.titulo.trim()
           ? rawObj.titulo.trim()
@@ -1006,4 +991,3 @@
   </script>
 </body>
 </html>
-```[cite: 3]
