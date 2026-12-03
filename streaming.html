@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EN VIVO — Encendido de Navidad CVG · Venezuela Renace Fest</title>
+  <title>EN VIVO — Tradicional Encendido Navideño 2026 · CVG Puerto Ordaz</title>
 
-  <meta name="description" content="Transmisión oficial del Encendido de Navidad CVG en Puerto Ordaz — Venezuela Renace Fest." />
+  <meta name="description" content="Transmisión oficial del Tradicional Encendido Navideño 2026 desde Parque La Navidad, Puerto Ordaz — CVG y Venezuela Renace Fest." />
   <meta property="og:image" content="./poster.png" />
   <link rel="icon" type="image/png" href="./poster.png" />
 
@@ -31,7 +31,7 @@
       background-color: var(--bg-navidad);
       background-image:
         radial-gradient(ellipse 80% 42% at 50% 0%, rgba(245, 194, 73, 0.14), transparent 68%),
-        radial-gradient(ellipse 60% 35% at 15% 18%, rgba(217, 38, 56, 0.11), transparent 65%),
+        radial-gradient(ellipse 60% 35% at 15% 18%, rgba(217, 38, 56, 0.13), transparent 65%),
         radial-gradient(ellipse 60% 35% at 85% 18%, rgba(22, 101, 52, 0.18), transparent 65%);
       color: #f8fafc;
       -webkit-font-smoothing: antialiased;
@@ -63,13 +63,14 @@
       );
     }
 
-    .netflix-card {
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    .festival-lineup-box {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(245, 194, 73, 0.14), transparent 62%),
+        linear-gradient(180deg, #1b0a0e 0%, #0b1713 55%, #080d0e 100%);
     }
-    .netflix-card:hover {
-      transform: translateY(-4px) scale(1.015);
-      border-color: rgba(245, 194, 73, 0.55);
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.65);
+
+    .headliner-glow {
+      text-shadow: 0 4px 24px rgba(245, 194, 73, 0.32);
     }
 
     @keyframes snowFall {
@@ -105,13 +106,13 @@
   <header class="sticky top-0 z-30 bg-[#070b0e]/90 backdrop-blur-xl border-b border-white/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
-        <img src="./poster.png" alt="Venezuela Renace Fest" class="h-10 w-7 rounded object-cover border border-[#f5c249]/40 shrink-0" />
+        <img src="./poster.png" alt="Tradicional Encendido Navideño 2026" class="h-10 w-7 rounded object-cover border border-[#f5c249]/40 shrink-0" />
         <div class="min-w-0">
           <span class="block text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#f5c249] truncate">
-            Encendido de Navidad CVG &middot; 03 Dic · 7:00 PM
+            Tradicional Encendido Navideño 2026 &middot; 03 Dic · 4:00 PM
           </span>
           <h1 class="font-netflix text-xl sm:text-2xl text-white leading-none truncate">
-            VENEZUELA RENACE FEST
+            CVG &middot; VENEZUELA RENACE FEST
           </h1>
         </div>
       </div>
@@ -136,7 +137,7 @@
     </div>
   </header>
 
-  <!-- ================= HERO PRINCIPAL ESTILO NETFLIX + REPRODUCTOR ================= -->
+  <!-- ================= HERO PRINCIPAL + REPRODUCTOR ================= -->
   <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-8 flex-1">
 
     <!-- Reproductor en Vivo -->
@@ -163,13 +164,13 @@
         <!-- Estado de espera / pausa / respaldo -->
         <div id="estadoCortina" class="hidden absolute inset-0 z-10 bg-black/90 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center space-y-3">
           <span class="px-3 py-1 rounded-full bg-[#166534]/50 border border-emerald-400/40 text-emerald-200 text-xs font-bold uppercase tracking-widest">
-            Navidad en Guayana &middot; 3 de Diciembre
+            Jueves 03 de Diciembre de 2026 &middot; A partir de las 4:00 p.m.
           </span>
           <h2 id="tituloCortina" class="font-gala text-xl sm:text-2xl font-bold text-white uppercase">
-            Encendido de Navidad CVG · 7:00 PM
+            Tradicional Encendido Navideño 2026
           </h2>
           <p id="subtituloCortina" class="text-xs sm:text-sm text-slate-300 max-w-md">
-            Plaza Las Banderas CVG · Av. Guayana, Sector Alta Vista, Puerto Ordaz
+            Parque La Navidad · Puerto Ordaz, Estado Bolívar
           </p>
         </div>
       </div>
@@ -178,10 +179,10 @@
       <div class="px-4 py-3.5 bg-[#091014] border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h2 id="tituloEventoLive" class="font-bold text-sm sm:text-base text-white">
-            Encendido de Navidad CVG &mdash; Venezuela Renace Fest
+            Tradicional Encendido Navideño 2026 &mdash; CVG · Venezuela Renace Fest
           </h2>
           <p id="lugarEventoLive" class="text-xs text-slate-400">
-            Plaza Las Banderas CVG · Av. Guayana, Sector Alta Vista, Puerto Ordaz, Estado Bolívar
+            Parque La Navidad, Puerto Ordaz · Jueves 03 de diciembre de 2026 · A partir de las 4:00 p.m.
           </p>
         </div>
 
@@ -193,33 +194,33 @@
       </div>
     </section>
 
-    <!-- Cartel estilo Netflix Navideño con POSTER.PNG -->
-    <section class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center bg-gradient-to-r from-[#12241c] via-[#0d1816] to-[#1f1014] border border-white/10 rounded-2xl p-5 sm:p-7 shadow-xl">
+    <!-- Cartel Oficial con POSTER.PNG -->
+    <section class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center bg-gradient-to-r from-[#240d12] via-[#0e1916] to-[#12241c] border border-white/10 rounded-2xl p-5 sm:p-7 shadow-xl">
       <div class="md:col-span-4 flex justify-center">
         <div class="w-52 sm:w-60 aspect-[9/16] rounded-xl overflow-hidden border-2 border-[#f5c249]/50 shadow-2xl bg-black">
-          <img src="./poster.png" alt="Cartel Oficial Venezuela Renace Fest" class="w-full h-full object-cover" />
+          <img src="./poster.png" alt="Cartel Oficial Tradicional Encendido Navideño 2026" class="w-full h-full object-cover" />
         </div>
       </div>
 
       <div class="md:col-span-8 space-y-4">
         <div class="flex flex-wrap items-center gap-2">
           <span class="px-2.5 py-0.5 rounded bg-[#d92638] text-white text-[10px] font-extrabold uppercase tracking-wider">
-            Especial Navideño
+            Corporación Venezolana de Guayana
           </span>
           <span class="px-2.5 py-0.5 rounded bg-[#166534] text-emerald-200 text-[10px] font-bold uppercase tracking-wider">
-            Jueves 03 Dic · 7:00 PM
+            Jueves 03 Dic 2026 · 4:00 p.m.
           </span>
           <span class="px-2.5 py-0.5 rounded bg-[#f5c249]/15 text-[#f5c249] text-[10px] font-bold uppercase tracking-wider">
-            Puerto Ordaz · Guayana
+            Parque La Navidad · Puerto Ordaz
           </span>
         </div>
 
         <h2 class="font-netflix text-3xl sm:text-5xl text-white leading-none">
-          ENCENDIDO DE NAVIDAD CVG &middot; VENEZUELA RENACE FEST
+          TRADICIONAL ENCENDIDO NAVIDEÑO 2026
         </h2>
 
         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-          Celebremos juntos la llegada de la Navidad en las empresas de Guayana desde <strong>Plaza Las Banderas CVG</strong> (Av. Guayana, Sector Alta Vista, Puerto Ordaz, Estado Bolívar) con música en vivo y el gran encendido navideño.
+          Te invitamos a vivir la magia del <strong>Tradicional Encendido Navideño 2026</strong> en el <strong>Parque La Navidad, Puerto Ordaz</strong>, este <strong>jueves 03 de diciembre de 2026 a partir de las 4:00 p.m.</strong> De la mano del Ministerio del Poder Popular de Desarrollo Minero Ecológico e Industrias Básicas, CVG y Venezuela Renace Fest.
         </p>
 
         <div class="flex flex-wrap gap-2.5 pt-1">
@@ -244,27 +245,59 @@
       </div>
     </section>
 
-    <!-- Catálogo estilo Netflix de Presentaciones en Vivo (Artistas del Póster) -->
-    <section class="space-y-4">
-      <div class="flex items-center justify-between">
-        <div>
-          <span class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-[#f5c249]">
-            Cartelera en Vivo
+    <!-- CARTELERA DE FESTIVAL (FORMATO AFICHE OFICIAL) -->
+    <section class="festival-lineup-box rounded-2xl border border-[#f5c249]/35 overflow-hidden shadow-2xl">
+      <div class="guirnalda-top h-1.5 w-full"></div>
+
+      <div class="px-5 py-8 sm:px-10 sm:py-10 text-center space-y-5">
+        <div class="space-y-1">
+          <span class="inline-block text-[11px] font-extrabold uppercase tracking-[0.28em] text-[#f5c249]">
+            ✦ Cartelera Oficial en Vivo ✦
           </span>
-          <h3 class="font-netflix text-2xl sm:text-3xl text-white leading-none mt-0.5">
-            ARTISTAS INVITADOS · PUERTO ORDAZ
+          <h3 class="font-gala text-lg sm:text-2xl font-bold uppercase tracking-[0.14em] text-white">
+            Con la Participación de
           </h3>
         </div>
-        <span class="text-xs text-slate-400 hidden sm:inline">Plaza Las Banderas CVG · 03 Dic</span>
-      </div>
 
-      <div id="gridArtistas" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5"></div>
+        <!-- Artista Principal (Headliner) -->
+        <div class="pt-1">
+          <p class="font-netflix text-4xl sm:text-6xl md:text-7xl text-white headliner-glow leading-none tracking-wider">
+            ARMANDO MARTÍNEZ
+          </p>
+        </div>
+
+        <!-- Filas tipográficas estilo cartelera de festival -->
+        <div class="space-y-2.5 max-w-4xl mx-auto">
+          <p class="font-netflix text-xl sm:text-3xl text-[#fde68a] tracking-wider leading-tight">
+            LOS CADILLACS <span class="text-[#d92638] mx-1.5">&bull;</span> OMAR ENRIQUE <span class="text-[#d92638] mx-1.5">&bull;</span> XUXO
+          </p>
+
+          <p class="font-netflix text-lg sm:text-2xl text-white/95 tracking-wider leading-tight">
+            ALEJANDRO PALACIO <span class="text-[#f5c249] mx-1.5">&bull;</span> BILLO'S CARACAS BOYS <span class="text-[#f5c249] mx-1.5">&bull;</span> PIMPUM PARTY
+          </p>
+
+          <p class="font-netflix text-lg sm:text-2xl text-emerald-200 tracking-wider leading-tight">
+            LA MELODÍA PERFECTA <span class="text-[#d92638] mx-1.5">&bull;</span> ANGEL ALÍ <span class="text-[#d92638] mx-1.5">&bull;</span> EL TREN GAITERO
+          </p>
+
+          <p class="font-netflix text-base sm:text-xl text-[#f5c249] tracking-widest leading-tight">
+            EKO CARIBE <span class="text-white/40 mx-1.5">&bull;</span> LA MEGA BANDA DE VENALUM
+          </p>
+        </div>
+
+        <!-- Datos de lugar, fecha y hora al pie de la cartelera -->
+        <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-300">
+          <span><i class="fa-solid fa-location-dot text-[#f5c249] mr-1.5"></i><strong>Lugar:</strong> Parque La Navidad, Puerto Ordaz</span>
+          <span><i class="fa-solid fa-calendar-day text-[#f5c249] mr-1.5"></i><strong>Fecha:</strong> Jueves 03 de diciembre de 2026</span>
+          <span><i class="fa-solid fa-clock text-[#f5c249] mr-1.5"></i><strong>Hora:</strong> A partir de las 4:00 p.m.</span>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer class="border-t border-white/10 py-6 px-4 text-center text-xs text-slate-400 mt-8">
-    <p class="font-semibold text-slate-200">Encendido de Navidad CVG &middot; Venezuela Renace Fest</p>
-    <p class="text-[11px] text-slate-500 mt-1">Plaza Las Banderas CVG · Av. Guayana, Sector Alta Vista, Puerto Ordaz, Estado Bolívar</p>
+    <p class="font-semibold text-slate-200">Tradicional Encendido Navideño 2026 &middot; Corporación Venezolana de Guayana (CVG) &middot; Venezuela Renace Fest</p>
+    <p class="text-[11px] text-slate-500 mt-1">Parque La Navidad, Puerto Ordaz &middot; Jueves 03 de diciembre de 2026 · A partir de las 4:00 p.m.</p>
   </footer>
 
   <script>
@@ -273,25 +306,14 @@
     const TOPIC_STATE = `venezuelarenace/${CANAL_EVENTO}/stream/state`;
     const STORAGE_KEY = `navidad_cvg_stream_cfg_${CANAL_EVENTO}`;
 
-    const ARTISTAS_CARTEL = [
-      { nombre: "Alejandro Palacio", rol: "Show en Vivo", acento: "border-[#f5c249]/30 text-[#f5c249]" },
-      { nombre: "Los Cadillac's", rol: "Show en Vivo", acento: "border-[#d92638]/40 text-rose-300" },
-      { nombre: "Omar Acedo", rol: "Show en Vivo", acento: "border-emerald-500/35 text-emerald-300" },
-      { nombre: "Omar Enrique", rol: "Show en Vivo", acento: "border-[#f5c249]/30 text-[#f5c249]" },
-      { nombre: "Xuxo", rol: "Show en Vivo", acento: "border-[#d92638]/40 text-rose-300" },
-      { nombre: "Gustavo Elis", rol: "Show en Vivo", acento: "border-emerald-500/35 text-emerald-300" },
-      { nombre: "La Melodía Perfecta", rol: "Show en Vivo", acento: "border-[#f5c249]/30 text-[#f5c249]" },
-      { nombre: "Angel Alí", rol: "Show en Vivo", acento: "border-emerald-500/35 text-emerald-300" }
-    ];
-
     let configStream = {
       primaryUrl: "",
       backupUrl: "",
-      activeSlot: "primary", // "primary" | "backup"
+      activeSlot: "primary",
       autoFailover: true,
-      estado: "EN_VIVO", // "EN_VIVO" | "PROXIMAMENTE" | "PAUSA"
-      titulo: "Encendido de Navidad CVG — Venezuela Renace Fest",
-      lugar: "Plaza Las Banderas CVG · Av. Guayana, Sector Alta Vista, Puerto Ordaz, Estado Bolívar",
+      estado: "EN_VIVO",
+      titulo: "Tradicional Encendido Navideño 2026 — CVG · Venezuela Renace Fest",
+      lugar: "Parque La Navidad, Puerto Ordaz · Jueves 03 de diciembre de 2026 · A partir de las 4:00 p.m.",
       aviso: ""
     };
 
@@ -313,29 +335,6 @@
         span.style.animationDelay = `${-(i * 1.3)}s`;
         box.appendChild(span);
       }
-    }
-
-    function renderizarArtistas() {
-      const grid = document.getElementById("gridArtistas");
-      grid.innerHTML = ARTISTAS_CARTEL.map((a, idx) => `
-        <div class="netflix-card rounded-xl overflow-hidden bg-[#0d1614] border ${a.acento.split(" ")[0]} flex flex-col justify-between">
-          <div class="relative aspect-[16/10] bg-gradient-to-br from-[#163828] via-[#101c19] to-[#2c1116] p-3.5 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-mono-num font-bold text-white/60">#${String(idx + 1).padStart(2, "0")}</span>
-              <span class="px-2 py-0.5 rounded bg-black/50 text-[9px] font-bold uppercase tracking-wider ${a.acento.split(" ")[1]}">
-                ${a.rol}
-              </span>
-            </div>
-            <div>
-              <p class="font-netflix text-xl sm:text-2xl text-white leading-none">${a.nombre}</p>
-            </div>
-          </div>
-          <div class="px-3.5 py-2 bg-[#080d0c] border-t border-white/5 flex items-center justify-between text-[10px] text-slate-400">
-            <span>Puerto Ordaz · CVG</span>
-            <i class="fa-solid fa-sparkles text-[#f5c249]"></i>
-          </div>
-        </div>
-      `).join("");
     }
 
     function detectarTipoEnlace(raw) {
@@ -373,8 +372,8 @@
       if (firma === ultimaFirmaRender) return;
       ultimaFirmaRender = firma;
 
-      document.getElementById("tituloEventoLive").textContent = configStream.titulo || "Encendido de Navidad CVG — Venezuela Renace Fest";
-      document.getElementById("lugarEventoLive").textContent = configStream.lugar || "Plaza Las Banderas CVG · Av. Guayana, Sector Alta Vista, Puerto Ordaz, Estado Bolívar";
+      document.getElementById("tituloEventoLive").textContent = configStream.titulo || "Tradicional Encendido Navideño 2026 — CVG · Venezuela Renace Fest";
+      document.getElementById("lugarEventoLive").textContent = configStream.lugar || "Parque La Navidad, Puerto Ordaz · Jueves 03 de diciembre de 2026 · A partir de las 4:00 p.m.";
 
       const banner = document.getElementById("bannerAviso");
       if (configStream.aviso && configStream.aviso.trim()) {
@@ -406,7 +405,7 @@
 
       const iframeEl = document.getElementById("playerIframe");
       const videoEl = document.getElementById("playerVideo");
-      const customEl = document.getElementById("customBox") || document.getElementById("playerCustomBox");
+      const customEl = document.getElementById("playerCustomBox");
 
       iframeEl.classList.add("hidden");
       videoEl.classList.add("hidden");
@@ -421,9 +420,9 @@
       if (configStream.estado !== "EN_VIVO" || parsed.kind === "none") {
         cortina.classList.remove("hidden");
         document.getElementById("tituloCortina").textContent =
-          configStream.estado === "PAUSA" ? "Pausa Navideña · Ya Regresamos" : "Encendido de Navidad CVG · 7:00 PM";
+          configStream.estado === "PAUSA" ? "Pausa Navideña · Ya Regresamos" : "Tradicional Encendido Navideño 2026";
         document.getElementById("subtituloCortina").textContent =
-          configStream.lugar || "Plaza Las Banderas CVG · Puerto Ordaz";
+          configStream.lugar || "Parque La Navidad, Puerto Ordaz · A partir de las 4:00 p.m.";
         return;
       }
 
@@ -475,7 +474,6 @@
       if (!configStream.autoFailover) return;
       if (configStream.activeSlot === "primary" && configStream.backupUrl && configStream.primaryUrl) {
         failoverTimer = setTimeout(() => {
-          const iframeEl = document.getElementById("playerIframe");
           const videoEl = document.getElementById("playerVideo");
           const videoFallo = !videoEl.classList.contains("hidden") && (videoEl.error || videoEl.readyState === 0);
           if (videoFallo) {
@@ -570,7 +568,6 @@
 
     document.addEventListener("DOMContentLoaded", () => {
       crearNieveNavidad();
-      renderizarArtistas();
       cargarLocalYQuery();
       aplicarReproductorActual();
       iniciarMqttStream();
