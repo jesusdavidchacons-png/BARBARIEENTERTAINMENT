@@ -526,6 +526,7 @@
     ];
 
     const isOverlayView = new URLSearchParams(window.location.search).get("mode") === "overlay";
+    const instanceId = `${isOverlayView ? "ov" : "ctrl"}_${Math.random().toString(16).slice(2, 8)}`;
 
     let cfg = {
       primaryUrl: "",
@@ -548,7 +549,36 @@
 
     let mqttClient = null;
     let hideLtTimer = null;
+    let ultimoPayloadJson = "";
     const exitTimers = {};
+    const estadoVisibleAnterior = {};
+
+    function normalizarCfg(rawObj) {
+      return {
+        primaryUrl: typeof rawObj?.primaryUrl === "string" ? rawObj.primaryUrl : "",
+        backupUrl: typeof rawObj?.backupUrl === "string" ? rawObj.backupUrl : "",
+        activeSlot: rawObj?.activeSlot === "backup" ? "backup" : "primary",
+        autoFailover: rawObj?.autoFailover !== false,
+        estado: ["EN_VIVO", "PAUSA", "PROXIMAMENTE"].includes(rawObj?.estado) ? rawObj.estado : "EN_VIVO",
+        titulo: typeof rawObj?.titulo === "string" && rawObj.titulo.trim()
+          ? rawObj.titulo
+          : "Tradicional Encendido Navideño 2026 — CVG · Venezuela Renace Fest",
+        lugar: typeof rawObj?.lugar === "string" && rawObj.lugar.trim()
+          ? rawObj.lugar
+          : "Parque La Navidad, Puerto Ordaz · Jueves 03 de diciembre de 2026 · A partir de las 4:00 p.m.",
+        aviso: typeof rawObj?.aviso === "string" ? rawObj.aviso : "",
+        artistaActivo: typeof rawObj?.artistaActivo === "string" && rawObj.artistaActivo.trim()
+          ? rawObj.artistaActivo
+          : "Armando Martínez",
+        autoHideLt: Boolean(rawObj?.autoHideLt),
+        inserts: {
+          bug: rawObj?.inserts?.bug !== false,
+          venue: rawObj?.inserts?.venue !== false,
+          lowerThird: Boolean(rawObj?.inserts?.lowerThird),
+          encendido: Boolean(rawObj?.inserts?.encendido)
+        }
+      };
+    }
 
     function getOverlayUrl() {
       const base = `${window.location.origin}${window.location.pathname}`;
@@ -573,12 +603,37 @@
       }
     }
 
-    function setAnimatedInsertVisibility(el, shouldShow, enterClass, exitClass, timerKey) {
+    function setAnimatedInsertVisibility(el, shouldShow, enterClass, exitClass, stateKey, forceInitial = false) {
       if (!el) return;
-      clearTimeout(exitTimers[timerKey]);
+      const prev = estadoVisibleAnterior[stateKey];
 
-      const wasHidden = el.classList.contains("hidden");
-      const wasExiting = el.dataset.exiting === "1";
+      if (prev === undefined) {
+        estadoVisibleAnterior[stateKey] = shouldShow;
+        if (shouldShow) {
+          el.classList.remove("hidden", exitClass);
+          if (forceInitial) {
+            void el.offsetWidth;
+            el.classList.add(enterClass);
+          }
+        } else {
+          el.classList.add("hidden");
+        }
+        return;
+      }
+
+      if (prev === shouldShow) {
+        if (shouldShow && el.dataset.exiting === "1") {
+          clearTimeout(exitTimers[stateKey]);
+          delete el.dataset.exiting;
+          el.classList.remove("hidden", exitClass, enterClass);
+          void el.offsetWidth;
+          el.classList.add(enterClass);
+        }
+        return;
+      }
+
+      estadoVisibleAnterior[stateKey] = shouldShow;
+      clearTimeout(exitTimers[stateKey]);
 
       if (shouldShow) {
         delete el.dataset.exiting;
@@ -586,12 +641,11 @@
         void el.offsetWidth;
         el.classList.add(enterClass);
       } else {
-        if (wasHidden && !wasExiting) return;
         el.dataset.exiting = "1";
         el.classList.remove(enterClass, exitClass);
         void el.offsetWidth;
         el.classList.add(exitClass);
-        exitTimers[timerKey] = setTimeout(() => {
+        exitTimers[stateKey] = setTimeout(() => {
           if (el.dataset.exiting === "1") {
             el.classList.add("hidden");
             el.classList.remove(exitClass);
@@ -601,9 +655,9 @@
       }
     }
 
-    function actualizarContenedorOverlay(rootEl, prefix) {
+    function actualizarContenedorOverlay(rootEl, prefix, forceInitial = false) {
       if (!rootEl) return;
-      const inserts = cfg.inserts || { bug: true, venue: true, lowerThird: false, encendido: false };
+      const inserts = cfg.inserts;
 
       const liveTag = rootEl.querySelector("[data-ov-tag]");
       const liveDot = rootEl.querySelector("[data-ov-dot]");
@@ -619,38 +673,42 @@
 
       setAnimatedInsertVisibility(
         rootEl.querySelector('[data-ov="bug"]'),
-        inserts.bug !== false,
+        inserts.bug,
         "fx-in-left",
         "fx-out-left",
-        `${prefix}_bug`
+        `${prefix}_bug`,
+        forceInitial
       );
 
       setAnimatedInsertVisibility(
         rootEl.querySelector('[data-ov="venue"]'),
-        inserts.venue !== false,
+        inserts.venue,
         "fx-in-right",
         "fx-out-right",
-        `${prefix}_venue`
+        `${prefix}_venue`,
+        forceInitial
       );
 
       setAnimatedInsertVisibility(
         rootEl.querySelector('[data-ov="encendido"]'),
-        Boolean(inserts.encendido),
+        inserts.encendido,
         "fx-in-top",
         "fx-out-top",
-        `${prefix}_encendido`
+        `${prefix}_encendido`,
+        forceInitial
       );
 
       const artistaEl = rootEl.querySelector("[data-ov-artista]");
       if (artistaEl) {
-        artistaEl.textContent = (cfg.artistaActivo || "Armando Martínez").toUpperCase();
+        artistaEl.textContent = cfg.artistaActivo.toUpperCase();
       }
       setAnimatedInsertVisibility(
         rootEl.querySelector('[data-ov="lowerThird"]'),
-        Boolean(inserts.lowerThird),
+        inserts.lowerThird,
         "fx-in-bottom",
         "fx-out-bottom",
-        `${prefix}_lt`
+        `${prefix}_lt`,
+        forceInitial
       );
 
       const tieneAviso = Boolean(cfg.aviso && cfg.aviso.trim());
@@ -663,20 +721,21 @@
         tieneAviso,
         "fx-in-right",
         "fx-out-right",
-        `${prefix}_aviso`
+        `${prefix}_aviso`,
+        forceInitial
       );
     }
 
-    function renderizarOverlayVisual() {
+    function renderizarOverlayVisual(forceInitial = false) {
       if (isOverlayView) {
         const fullStage = document.getElementById("yoloboxOverlayStage");
         if (fullStage) {
           fullStage.classList.remove("hidden");
-          actualizarContenedorOverlay(fullStage, "full");
+          actualizarContenedorOverlay(fullStage, "full", forceInitial);
         }
       } else {
         const inlineMonitor = document.getElementById("inlinePreviewMonitor");
-        actualizarContenedorOverlay(inlineMonitor, "inline");
+        actualizarContenedorOverlay(inlineMonitor, "inline", forceInitial);
       }
     }
 
@@ -684,7 +743,7 @@
       const box = document.getElementById("botonesArtistasControl");
       if (!box) return;
       box.innerHTML = ARTISTAS_SHOW.map(nombre => {
-        const activo = cfg.artistaActivo === nombre && cfg.inserts?.lowerThird;
+        const activo = cfg.artistaActivo === nombre && cfg.inserts.lowerThird;
         return `
           <button
             type="button"
@@ -701,17 +760,32 @@
       }).join("");
     }
 
-    function cargarInputsDesdeCfg() {
-      renderizarOverlayVisual();
+    function sincronizarInputsSinInterferir(force = false) {
       if (isOverlayView) return;
 
+      const setIfIdle = (id, val) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (force || document.activeElement !== el) {
+          el.value = val;
+        }
+      };
+
       document.getElementById("urlOverlayTexto").textContent = getOverlayUrl();
-      document.getElementById("inpPrimaryUrl").value = cfg.primaryUrl || "";
-      document.getElementById("inpBackupUrl").value = cfg.backupUrl || "";
-      document.getElementById("inpTitulo").value = cfg.titulo || "";
-      document.getElementById("inpAviso").value = cfg.aviso || "";
-      document.getElementById("chkAutoFailover").checked = cfg.autoFailover !== false;
-      document.getElementById("chkAutoHideLt").checked = Boolean(cfg.autoHideLt);
+      setIfIdle("inpPrimaryUrl", cfg.primaryUrl);
+      setIfIdle("inpBackupUrl", cfg.backupUrl);
+      setIfIdle("inpTitulo", cfg.titulo);
+      setIfIdle("inpAviso", cfg.aviso);
+
+      const chkFailover = document.getElementById("chkAutoFailover");
+      if (chkFailover && (force || document.activeElement !== chkFailover)) {
+        chkFailover.checked = cfg.autoFailover;
+      }
+
+      const chkAutoHide = document.getElementById("chkAutoHideLt");
+      if (chkAutoHide && (force || document.activeElement !== chkAutoHide)) {
+        chkAutoHide.checked = cfg.autoHideLt;
+      }
 
       const badge = document.getElementById("slotActualBadge");
       badge.textContent = cfg.activeSlot === "backup" ? "ACTIVO: RESPALDO" : "ACTIVO: PRINCIPAL";
@@ -724,30 +798,43 @@
 
     function leerInputsHaciaCfg() {
       if (isOverlayView) return;
-      cfg.primaryUrl = document.getElementById("inpPrimaryUrl").value.trim();
-      cfg.backupUrl = document.getElementById("inpBackupUrl").value.trim();
-      cfg.titulo = document.getElementById("inpTitulo").value.trim() || "Tradicional Encendido Navideño 2026 — CVG · Venezuela Renace Fest";
-      cfg.aviso = document.getElementById("inpAviso").value.trim();
-      cfg.autoFailover = document.getElementById("chkAutoFailover").checked;
-      cfg.autoHideLt = document.getElementById("chkAutoHideLt").checked;
+      cfg = normalizarCfg({
+        ...cfg,
+        primaryUrl: document.getElementById("inpPrimaryUrl").value.trim(),
+        backupUrl: document.getElementById("inpBackupUrl").value.trim(),
+        titulo: document.getElementById("inpTitulo").value.trim(),
+        aviso: document.getElementById("inpAviso").value.trim(),
+        autoFailover: document.getElementById("chkAutoFailover").checked,
+        autoHideLt: document.getElementById("chkAutoHideLt").checked
+      });
     }
 
     function persistirYPublicar(payloadAction = "SET_CONFIG", extra = {}) {
+      cfg = normalizarCfg(cfg);
+      const snapshotJson = JSON.stringify(cfg);
+
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
+        localStorage.setItem(STORAGE_KEY, snapshotJson);
       } catch (e) {}
 
-      cargarInputsDesdeCfg();
+      renderizarOverlayVisual(false);
+      sincronizarInputsSinInterferir(false);
 
       if (mqttClient && mqttClient.connected) {
         const msg = {
           action: payloadAction,
-          config: { ...cfg },
+          sender: instanceId,
+          config: cfg,
           ...extra,
           ts: Date.now()
         };
         mqttClient.publish(TOPIC_CMD, JSON.stringify(msg), { qos: 0 });
-        mqttClient.publish(TOPIC_STATE, JSON.stringify({ ...cfg, ts: Date.now() }), { qos: 0, retain: true });
+
+        if (snapshotJson !== ultimoPayloadJson) {
+          ultimoPayloadJson = snapshotJson;
+          mqttClient.publish(TOPIC_STATE, JSON.stringify({ sender: instanceId, ...cfg, ts: Date.now() }), { qos: 0, retain: true });
+        }
+
         const logEl = document.getElementById("logControl");
         if (logEl) {
           logEl.textContent = `✦ Enviado en vivo · ${new Date().toLocaleTimeString()}`;
@@ -757,7 +844,7 @@
 
     function programarAutoOcultarLt() {
       clearTimeout(hideLtTimer);
-      if (cfg.autoHideLt && cfg.inserts?.lowerThird) {
+      if (cfg.autoHideLt && cfg.inserts.lowerThird) {
         hideLtTimer = setTimeout(() => {
           cfg.inserts.lowerThird = false;
           persistirYPublicar("SET_CONFIG");
@@ -768,14 +855,14 @@
     function lanzarArtistaEnVivo(nombreArtista) {
       leerInputsHaciaCfg();
       cfg.artistaActivo = nombreArtista;
-      cfg.inserts = { ...(cfg.inserts || {}), lowerThird: true };
+      cfg.inserts.lowerThird = true;
       persistirYPublicar("SET_CONFIG");
       programarAutoOcultarLt();
     }
 
     function toggleInsert(key) {
       leerInputsHaciaCfg();
-      cfg.inserts = { ...(cfg.inserts || {}), [key]: !cfg.inserts?.[key] };
+      cfg.inserts[key] = !cfg.inserts[key];
       persistirYPublicar("SET_CONFIG");
       if (key === "lowerThird" && cfg.inserts.lowerThird) {
         programarAutoOcultarLt();
@@ -814,7 +901,7 @@
         return;
       }
 
-      const clientId = `nav_cvg_${isOverlayView ? "ov" : "ctrl"}_${Math.random().toString(16).slice(2, 8)}`;
+      const clientId = `nav_cvg_${instanceId}`;
       mqttClient = mqtt.connect("wss://broker.emqx.io:8084/mqtt", {
         clientId,
         clean: true,
@@ -841,18 +928,22 @@
       mqttClient.on("message", (topic, message) => {
         let data = null;
         try { data = JSON.parse(message.toString()); } catch (e) { return; }
-        if (!data) return;
+        if (!data || data.sender === instanceId) return;
 
-        const incomingCfg = data.config || (data.ts ? data : null);
-        if (incomingCfg) {
-          cfg = {
-            ...cfg,
-            ...incomingCfg,
-            inserts: { ...(cfg.inserts || {}), ...(incomingCfg.inserts || {}) }
-          };
-          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg)); } catch (e) {}
-          cargarInputsDesdeCfg();
-        }
+        const rawIncoming = data.config || (data.ts ? data : null);
+        if (!rawIncoming) return;
+
+        const normalizada = normalizarCfg(rawIncoming);
+        const entranteJson = JSON.stringify(normalizada);
+        const actualJson = JSON.stringify(cfg);
+        if (entranteJson === actualJson) return;
+
+        cfg = normalizada;
+        ultimoPayloadJson = entranteJson;
+
+        try { localStorage.setItem(STORAGE_KEY, entranteJson); } catch (e) {}
+        renderizarOverlayVisual(false);
+        sincronizarInputsSinInterferir(false);
       });
     }
 
@@ -860,23 +951,24 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
-          const parsed = JSON.parse(raw);
-          cfg = {
-            ...cfg,
-            ...parsed,
-            inserts: { ...(cfg.inserts || {}), ...(parsed.inserts || {}) }
-          };
+          cfg = normalizarCfg(JSON.parse(raw));
+        } else {
+          cfg = normalizarCfg(cfg);
         }
-      } catch (e) {}
+      } catch (e) {
+        cfg = normalizarCfg(cfg);
+      }
 
+      ultimoPayloadJson = JSON.stringify(cfg);
       montarContenedoresOverlay();
 
       if (isOverlayView) {
         document.body.classList.add("overlay-mode");
         document.getElementById("controlConsole").classList.add("hidden");
-        renderizarOverlayVisual();
+        renderizarOverlayVisual(true);
       } else {
-        cargarInputsDesdeCfg();
+        sincronizarInputsSinInterferir(true);
+        renderizarOverlayVisual(true);
       }
 
       iniciarMqttControl();
@@ -884,4 +976,4 @@
   </script>
 </body>
 </html>
-```[cite: 3]
+```[cite: 2, 3]
