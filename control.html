@@ -21,13 +21,27 @@
     .font-gala { font-family: 'Cinzel', serif; }
     .font-mono-num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
 
-    /* Margen seguro de televisión (Action / Title Safe ~5% en broadcast) */
-    .tv-safe-area {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      padding: clamp(24px, 5%, 96px) clamp(32px, 5.5%, 108px);
-      box-sizing: border-box;
+    /* Margen seguro de televisión directo sobre el encuadre (6% alto / 7% ancho) */
+    .ov-top-left {
+      top: 6%;
+      left: 7%;
+    }
+    .ov-top-right {
+      top: 6%;
+      right: 7%;
+    }
+    .ov-bottom-left {
+      bottom: 6%;
+      left: 7%;
+    }
+    .ov-bottom-right {
+      bottom: 6%;
+      right: 7%;
+    }
+    .ov-top-center {
+      top: 15%;
+      left: 7%;
+      right: 7%;
     }
 
     .xmas-lower-card {
@@ -147,96 +161,94 @@
 
   <template id="tplOverlayLayers">
     <div class="relative w-full h-full pointer-events-none select-none overflow-hidden">
-      <div class="tv-safe-area">
 
-        <!-- Insert Superior Izquierdo: EN VIVO + pequeño LOGOCVG.png en blanco -->
-        <div data-ov="bug" class="hidden absolute top-0 left-0 rounded-xl overflow-hidden bg-gradient-to-r from-[#7f1320]/95 via-[#0b261b]/95 to-[#081912]/95 border border-[#f5be41]/60 shadow-2xl">
-          <div class="guirnalda-luces h-1 w-full"></div>
-          <div class="px-3.5 py-1.5 flex items-center gap-2">
-            <span data-ov-dot class="w-2 h-2 rounded-full bg-[#fde047] animate-ping"></span>
-            <span data-ov-tag class="font-netflix text-lg text-white leading-none tracking-wider">EN VIVO</span>
-            <img src="./LOGOCVG.png" alt="CVG" class="h-4 w-auto object-contain logo-cvg-blanco shrink-0" />
-            <span class="estrella-navidad text-xs">✦</span>
-          </div>
+      <!-- Insert Superior Izquierdo: EN VIVO + pequeño LOGOCVG.png en blanco -->
+      <div data-ov="bug" class="hidden absolute ov-top-left rounded-xl overflow-hidden bg-gradient-to-r from-[#7f1320]/95 via-[#0b261b]/95 to-[#081912]/95 border border-[#f5be41]/60 shadow-2xl">
+        <div class="guirnalda-luces h-1 w-full"></div>
+        <div class="px-3.5 py-1.5 flex items-center gap-2">
+          <span data-ov-dot class="w-2 h-2 rounded-full bg-[#fde047] animate-ping"></span>
+          <span data-ov-tag class="font-netflix text-lg text-white leading-none tracking-wider">EN VIVO</span>
+          <img src="./LOGOCVG.png" alt="CVG" class="h-4 w-auto object-contain logo-cvg-blanco shrink-0" />
+          <span class="estrella-navidad text-xs">✦</span>
         </div>
-
-        <!-- Insert Superior Derecho: Parque La Navidad, Puerto Ordaz -->
-        <div data-ov="venue" class="hidden absolute top-0 right-0 rounded-xl overflow-hidden bg-gradient-to-r from-[#0b281c]/95 to-[#581119]/95 border border-[#f5be41]/45 shadow-2xl">
-          <div class="guirnalda-luces h-1 w-full"></div>
-          <div class="px-3.5 py-1.5 flex items-center gap-2.5 text-right">
-            <div>
-              <span class="block text-[9px] font-extrabold uppercase tracking-[0.18em] text-[#fde68a]">
-                ✦ Venezuela Renace Fest · 03 Dic ✦
-              </span>
-              <span class="font-netflix text-base text-white leading-none">
-                PARQUE LA NAVIDAD · PUERTO ORDAZ
-              </span>
-            </div>
-            <img src="./LOGOCVG.png" alt="CVG" class="h-4 w-auto object-contain logo-cvg-blanco shrink-0" />
-          </div>
-        </div>
-
-        <!-- Insert Especial: Solo "ENCENDIDO DE NAVIDAD" -->
-        <div data-ov="encendido" class="hidden absolute top-[14%] left-0 right-0 flex justify-center px-4">
-          <div class="rounded-2xl overflow-hidden bg-gradient-to-r from-[#8f1523]/95 via-[#0e3524]/95 to-[#8f1523]/95 border-2 border-[#f5be41] shadow-2xl">
-            <div class="guirnalda-luces h-1 w-full"></div>
-            <div class="px-6 py-2 flex items-center gap-2.5">
-              <span class="estrella-navidad text-base">✦</span>
-              <span class="font-netflix text-2xl sm:text-3xl text-[#fef08a] tracking-wider">
-                ENCENDIDO DE NAVIDAD
-              </span>
-              <img src="./LOGOCVG.png" alt="CVG" class="h-4 w-auto object-contain logo-cvg-blanco shrink-0" />
-              <span class="estrella-navidad text-base" style="animation-delay:0.6s;">✦</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Insert Inferior Izquierdo: Lower-Third del Artista -->
-        <div data-ov="lowerThird" class="hidden absolute bottom-0 left-0 max-w-lg rounded-2xl overflow-hidden xmas-lower-card">
-          <div class="guirnalda-luces h-1 w-full"></div>
-          <div class="px-4 py-2.5 flex items-center gap-3.5">
-            <div class="px-2.5 py-1.5 rounded-xl bg-[#7f1320]/85 border border-[#f5be41]/50 shrink-0 flex flex-col items-center justify-center gap-1">
-              <div class="flex items-center gap-1">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#fde047] animate-pulse"></span>
-                <span class="text-[8px] font-extrabold uppercase tracking-wider text-[#fde68a]">EN VIVO</span>
-              </div>
-              <img src="./LOGOCVG.png" alt="CVG" class="h-4 w-auto object-contain logo-cvg-blanco" />
-            </div>
-
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded bg-[#d92638] text-[#fef08a] text-[9px] font-extrabold uppercase tracking-wider">
-                  03 Dic · 4:00 p.m.
-                </span>
-                <span class="text-[10px] font-bold uppercase tracking-widest text-[#f5be41] truncate">
-                  Tradicional Encendido Navideño 2026
-                </span>
-              </div>
-              <h2 data-ov-artista class="xmas-artista-titulo text-2xl sm:text-4xl text-white leading-none mt-1 truncate">
-                ARMANDO MARTÍNEZ
-              </h2>
-              <p class="text-[11px] text-[#fde68a]/90 font-semibold truncate mt-0.5">
-                ✦ Parque La Navidad, Puerto Ordaz · CVG
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Insert Inferior Derecho: Cintillo de Aviso -->
-        <div data-ov="aviso" class="hidden absolute bottom-0 right-0 max-w-sm rounded-xl overflow-hidden bg-gradient-to-r from-[#132a1f]/95 to-[#5a121b]/95 border border-[#f5be41]/50 shadow-2xl">
-          <div class="guirnalda-luces h-1 w-full"></div>
-          <div class="px-3.5 py-2.5">
-            <div class="flex items-center justify-between gap-2 mb-0.5">
-              <span class="text-[9px] font-extrabold uppercase tracking-widest text-[#fde68a]">
-                ✦ Aviso · Encendido Navideño
-              </span>
-              <img src="./LOGOCVG.png" alt="CVG" class="h-3 w-auto object-contain logo-cvg-blanco" />
-            </div>
-            <p data-ov-aviso class="text-xs font-bold text-white leading-snug"></p>
-          </div>
-        </div>
-
       </div>
+
+      <!-- Insert Superior Derecho: Parque La Navidad, Puerto Ordaz -->
+      <div data-ov="venue" class="hidden absolute ov-top-right rounded-xl overflow-hidden bg-gradient-to-r from-[#0b281c]/95 to-[#581119]/95 border border-[#f5be41]/45 shadow-2xl">
+        <div class="guirnalda-luces h-1 w-full"></div>
+        <div class="px-3.5 py-1.5 flex items-center gap-2.5 text-right">
+          <div>
+            <span class="block text-[9px] font-extrabold uppercase tracking-[0.18em] text-[#fde68a]">
+              ✦ Venezuela Renace Fest · 03 Dic ✦
+            </span>
+            <span class="font-netflix text-base text-white leading-none">
+              PARQUE LA NAVIDAD · PUERTO ORDAZ
+            </span>
+          </div>
+          <img src="./LOGOCVG.png" alt="CVG" class="h-4 w-auto object-contain logo-cvg-blanco shrink-0" />
+        </div>
+      </div>
+
+      <!-- Insert Especial: Solo "ENCENDIDO DE NAVIDAD" -->
+      <div data-ov="encendido" class="hidden absolute ov-top-center flex justify-center px-4">
+        <div class="rounded-2xl overflow-hidden bg-gradient-to-r from-[#8f1523]/95 via-[#0e3524]/95 to-[#8f1523]/95 border-2 border-[#f5be41] shadow-2xl">
+          <div class="guirnalda-luces h-1 w-full"></div>
+          <div class="px-6 py-2 flex items-center gap-2.5">
+            <span class="estrella-navidad text-base">✦</span>
+            <span class="font-netflix text-2xl sm:text-3xl text-[#fef08a] tracking-wider">
+              ENCENDIDO DE NAVIDAD
+            </span>
+            <img src="./LOGOCVG.png" alt="CVG" class="h-4 w-auto object-contain logo-cvg-blanco shrink-0" />
+            <span class="estrella-navidad text-base" style="animation-delay:0.6s;">✦</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Insert Inferior Izquierdo: Lower-Third del Artista -->
+      <div data-ov="lowerThird" class="hidden absolute ov-bottom-left max-w-lg rounded-2xl overflow-hidden xmas-lower-card">
+        <div class="guirnalda-luces h-1 w-full"></div>
+        <div class="px-4 py-2.5 flex items-center gap-3.5">
+          <div class="px-2.5 py-1.5 rounded-xl bg-[#7f1320]/85 border border-[#f5be41]/50 shrink-0 flex flex-col items-center justify-center gap-1">
+            <div class="flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#fde047] animate-pulse"></span>
+              <span class="text-[8px] font-extrabold uppercase tracking-wider text-[#fde68a]">EN VIVO</span>
+            </div>
+            <img src="./LOGOCVG.png" alt="CVG" class="h-4 w-auto object-contain logo-cvg-blanco" />
+          </div>
+
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-[#d92638] text-[#fef08a] text-[9px] font-extrabold uppercase tracking-wider">
+                03 Dic · 4:00 p.m.
+              </span>
+              <span class="text-[10px] font-bold uppercase tracking-widest text-[#f5be41] truncate">
+                Tradicional Encendido Navideño 2026
+              </span>
+            </div>
+            <h2 data-ov-artista class="xmas-artista-titulo text-2xl sm:text-4xl text-white leading-none mt-1 truncate">
+              ARMANDO MARTÍNEZ
+            </h2>
+            <p class="text-[11px] text-[#fde68a]/90 font-semibold truncate mt-0.5">
+              ✦ Parque La Navidad, Puerto Ordaz · CVG
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Insert Inferior Derecho: Cintillo de Aviso -->
+      <div data-ov="aviso" class="hidden absolute ov-bottom-right max-w-sm rounded-xl overflow-hidden bg-gradient-to-r from-[#132a1f]/95 to-[#5a121b]/95 border border-[#f5be41]/50 shadow-2xl">
+        <div class="guirnalda-luces h-1 w-full"></div>
+        <div class="px-3.5 py-2.5">
+          <div class="flex items-center justify-between gap-2 mb-0.5">
+            <span class="text-[9px] font-extrabold uppercase tracking-widest text-[#fde68a]">
+              ✦ Aviso · Encendido Navideño
+            </span>
+            <img src="./LOGOCVG.png" alt="CVG" class="h-3 w-auto object-contain logo-cvg-blanco" />
+          </div>
+          <p data-ov-aviso class="text-xs font-bold text-white leading-snug"></p>
+        </div>
+      </div>
+
     </div>
   </template>
 
@@ -343,7 +355,7 @@
       <div class="pt-2 space-y-2">
         <div class="flex items-center justify-between text-[11px] text-emerald-200/80">
           <span class="font-bold uppercase tracking-wider text-[#fde68a]">
-            ✦ Monitor en Vivo · Zona Segura de TV (5%)
+            ✦ Monitor en Vivo · Margen Seguro de TV (6% / 7%)
           </span>
           <span class="font-mono-num text-slate-400">Parque La Navidad · Puerto Ordaz</span>
         </div>
