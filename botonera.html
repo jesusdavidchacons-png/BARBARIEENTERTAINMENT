@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Overlay &amp; Control AR 3D — Tradicional Encendido Navideño 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <!-- Three.js para renderizado 3D con Canal Alfa Realista -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pino-oscuro: #081c14;
+      --pino-medio: #0f3626;
+      --rojo-navidad: #9e1928;
+      --oro-calido: #f5be41;
+      --crema-oro: #fde68a;
+    }
+
+    .font-netflix { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.06em; }
+    .font-gala { font-family: 'Cinzel', serif; }
+    .font-mono-num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+
+    /* Margen seguro de televisión directo sobre el encuadre (6% alto / 7% ancho) */
+    .ov-top-left { top: 6%; left: 7%; }
+    .ov-top-right { top: 6%; right: 7%; }
+    .ov-bottom-left { bottom: 6%; left: 7%; }
+    .ov-bottom-right { bottom: 6%; right: 7%; }
+    .ov-top-center { top: 15%; left: 7%; right: 7%; }
+
+    .xmas-lower-card {
+      background: linear-gradient(125deg, rgba(10, 18, 15, 0.96) 0%, rgba(15, 48, 34, 0.96) 56%, rgba(110, 18, 30, 0.95) 100%);
+      border: 2px solid rgba(245, 190, 65, 0.72);
+      box-shadow: 7px 7px 0px rgba(158, 25, 40, 0.75), 0 18px 42px rgba(0, 0, 0, 0.85);
+    }
+
+    .xmas-artista-titulo {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 0.05em;
+      text-shadow: 2px 3px 0px rgba(120, 14, 26, 0.95), 0 0 18px rgba(245, 190, 65, 0.25);
+    }
+
+    .logo-cvg-blanco {
+      -webkit-filter: brightness(0) invert(1) drop-shadow(0 0 6px rgba(255, 255, 255, 0.35));
+      filter: brightness(0) invert(1) drop-shadow(0 0 6px rgba(255, 255, 255, 0.35));
+    }
+
+    body.overlay-mode {
+      background: transparent !important;
+      overflow: hidden !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    .guirnalda-luces {
+      background: repeating-linear-gradient(
+        90deg,
+        #d92638 0px, #d92638 18px,
+        #f5be41 18px, #f5be41 36px,
+        #16a34a 36px, #16a34a 54px,
+        #f59e0b 54px, #f59e0b 72px
+      );
+      background-size: 72px 100%;
+      animation: lucesCorriendo 2.4s linear infinite;
+    }
+
+    @keyframes lucesCorriendo {
+      0% { background-position: 0 0; }
+      100% { background-position: 72px 0; }
+    }
+
+    @keyframes parpadeoEstrella {
+      0%, 100% { opacity: 0.45; transform: scale(0.85) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.2) rotate(18deg); }
+    }
+
+    .estrella-navidad {
+      display: inline-block;
+      color: var(--oro-calido);
+      animation: parpadeoEstrella 1.8s ease-in-out infinite;
+    }
+
+    @keyframes enterFromLeft {
+      0% { opacity: 0; transform: translateX(-44px) scale(0.95); }
+      70% { opacity: 1; transform: translateX(5px) scale(1.01); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes exitToLeft {
+      0% { opacity: 1; transform: translateX(0) scale(1); }
+      100% { opacity: 0; transform: translateX(-40px) scale(0.95); }
+    }
+    @keyframes enterFromRight {
+      0% { opacity: 0; transform: translateX(44px) scale(0.95); }
+      70% { opacity: 1; transform: translateX(-5px) scale(1.01); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes exitToRight {
+      0% { opacity: 1; transform: translateX(0) scale(1); }
+      100% { opacity: 0; transform: translateX(40px) scale(0.95); }
+    }
+    @keyframes enterFromTop {
+      0% { opacity: 0; transform: translateY(-30px) scale(0.94); }
+      72% { opacity: 1; transform: translateY(4px) scale(1.01); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes exitToTop {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-26px) scale(0.95); }
+    }
+    @keyframes enterFromBottom {
+      0% { opacity: 0; transform: translateY(36px) scale(0.95); }
+      70% { opacity: 1; transform: translateY(-5px) scale(1.01); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes exitToBottom {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(30px) scale(0.95); }
+    }
+
+    .fx-in-left { animation: enterFromLeft 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .fx-out-left { animation: exitToLeft 0.36s cubic-bezier(0.4, 0, 1, 1) forwards; }
+    .fx-in-right { animation: enterFromRight 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .fx-out-right { animation: exitToRight 0.36s cubic-bezier(0.4, 0, 1, 1) forwards; }
+    .fx-in-top { animation: enterFromTop 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .fx-out-top { animation: exitToTop 0.34s cubic-bezier(0.4, 0, 1, 1) forwards; }
+    .fx-in-bottom { animation: enterFromBottom 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .fx-out-bottom { animation: exitToBottom 0.36s cubic-bezier(0.4, 0, 1, 1) forwards; }
+
+    /* Estilos de sliders cinematográficos */
+    input[type="range"].ar-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      background: #143326;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"].ar-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #f5be41;
+      cursor: pointer;
+      border: 2px solid #07120e;
+    }
+  </style>
+</head>
+<body class="min-h-full text-slate-100" style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: radial-gradient(circle at 15% 10%, rgba(158, 25, 40, 0.24), transparent 45%), radial-gradient(circle at 85% 15%, rgba(22, 101, 52, 0.28), transparent 45%), #07120e;">
+
+  <template id="tplOverlayLayers">
+    <div class="relative w-full h-full pointer-events-none select-none overflow-hidden">
+
+      <!-- CAPA 3D REALIDAD AUMENTADA (WebGL Transparente Alpha = 0 en el fondo) -->
+      <div data-ar-canvas-wrap class="absolute inset-0 w-full h-full pointer-events-none z-10"></div>
+
+      <!-- CAPA 2D BROADCAST OVERLAYS (Z-20 por encima de la RA) -->
+      <div class="relative w-full h-full z-20">
+        <!-- Insert Superior Izquierdo: EN VIVO -->
+        <div data-ov="bug" class="hidden absolute ov-top-left rounded-xl overflow-hidden bg-gradient-to-r from-[#7f1320]/95 via-[#0b261b]/95 to-[#081912]/95 border border-[#f5be41]/60 shadow-2xl">
+          <div class="guirnalda-luces h-1 w-full"></div>
+          <div class="px-3.5 py-1.5 flex items-center gap-2">
+            <span data-ov-dot class="w-2 h-2 rounded-full bg-[#fde047] animate-ping"></span>
+            <span data-ov-tag class="font-netflix text-lg text-white leading-none tracking-wider">EN VIVO</span>
+            <img src="./LOGOCVG.png" alt="CVG" class="h-4 w-auto object-contain logo-cvg-blanco shrink-0" onerror="this.style.display='none'" />
+            <span class="estrella-navidad text-xs">✦</span>
+          </div>
+        </div>
+
+        <!-- Insert Superior Derecho: Parque La Navidad, Puerto Ordaz -->
+        <div data-ov="venue" class="hidden absolute ov-top-right rounded-xl overflow-hidden bg-gradient-to-r from-[#0b281c]/95 to-[#581119]/95 border border-[#f5be41]/45 shadow-2xl">
+          <div class="guirnalda-luces h-1 w-full"></div>
+          <div class="px-3.5 py-1.5 flex items-center gap-2.5 text-right">
+            <div>
+              <span class="block text-[9px] font-extrabold uppercase tracking-[0.18em] text-[#fde68a]">
+                ✦ Venezuela Renace Fest · 03 Dic ✦
+              </span>
+              <span class="font-netflix text-base text-white leading-none">
+                PARQUE LA NAVIDAD · PUERTO ORDAZ
+              </span>
+            </div>
+            <img src="./LOGOCVG.png" alt="CVG" class="h-4 w-auto object-contain logo-cvg-blanco shrink-0" onerror="this.style.display='none'" />
+          </div>
+        </div>
+
+        <!-- Insert Especial: Solo "ENCENDIDO DE NAVIDAD" -->
+        <div data-ov="encendido" class="hidden absolute ov-top-center flex justify-center px-4">
+          <div class="rounded-2xl overflow-hidden bg-gradient-to-r from-[#8f1523]/95 via-[#0e3524]/95 to-[#8f1523]/95 border-2 border-[#f5be41] shadow-2xl">
+            <div class="guirnalda-luces h-1 w-full"></div>
+            <div class="px-6 py-2 flex items-center gap-2.5">
+              <span class="estrella-navidad text-base">✦</span>
+              <span class="font-netflix text-2xl sm:text-3xl text-[#fef08a] tracking-wider">
+                ENCENDIDO DE NAVIDAD
+              </span>
+              <img src="./LOGOCVG.png" alt="CVG" class="h-4 w-auto object-contain logo-cvg-blanco shrink-0" onerror="this.style.display='none'" />
+              <span class="estrella-navidad text-base" style="animation-delay:0.6s;">✦</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Insert Inferior Izquierdo: Lower-Third del Artista -->
+        <div data-ov="lowerThird" class="hidden absolute ov-bottom-left max-w-lg rounded-2xl overflow-hidden xmas-lower-card">
+          <div class="guirnalda-luces h-1 w-full"></div>
+          <div class="px-4 py-2.5 flex items-center gap-3.5">
+            <div class="px-2.5 py-1.5 rounded-xl bg-[#7f1320]/85 border border-[#f5be41]/50 shrink-0 flex flex-col items-center justify-center gap-1">
+              <div class="flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#fde047] animate-pulse"></span>
+                <span class="text-[8px] font-extrabold uppercase tracking-wider text-[#fde68a]">EN VIVO</span>
+              </div>
+              <img src="./LOGOCVG.png" alt="CVG" class="h-4 w-auto object-contain logo-cvg-blanco" onerror="this.style.display='none'" />
+            </div>
+
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-[#d92638] text-[#fef08a] text-[9px] font-extrabold uppercase tracking-wider">
+                  03 Dic · 4:00 p.m.
+                </span>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-[#f5be41] truncate">
+                  Tradicional Encendido Navideño 2026
+                </span>
+              </div>
+              <h2 data-ov-artista class="xmas-artista-titulo text-2xl sm:text-4xl text-white leading-none mt-1 truncate">
+                ARMANDO MARTÍNEZ
+              </h2>
+              <p class="text-[11px] text-[#fde68a]/90 font-semibold truncate mt-0.5">
+                ✦ Parque La Navidad, Puerto Ordaz · CVG
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Insert Inferior Derecho: Cintillo de Aviso -->
+        <div data-ov="aviso" class="hidden absolute ov-bottom-right max-w-sm rounded-xl overflow-hidden bg-gradient-to-r from-[#132a1f]/95 to-[#5a121b]/95 border border-[#f5be41]/50 shadow-2xl">
+          <div class="guirnalda-luces h-1 w-full"></div>
+          <div class="px-3.5 py-2.5">
+            <div class="flex items-center justify-between gap-2 mb-0.5">
+              <span class="text-[9px] font-extrabold uppercase tracking-widest text-[#fde68a]">
+                ✦ Aviso · Encendido Navideño
+              </span>
+              <img src="./LOGOCVG.png" alt="CVG" class="h-3 w-auto object-contain logo-cvg-blanco" onerror="this.style.display='none'" />
+            </div>
+            <p data-ov-aviso class="text-xs font-bold text-white leading-snug"></p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </template>
+
+  <!-- Escenario Fullscreen Transparente para YoloBox (?mode=overlay) -->
+  <div id="yoloboxOverlayStage" class="hidden fixed inset-0 pointer-events-none select-none overflow-hidden"></div>
+
+  <!-- Consola de Control -->
+  <div id="controlConsole" class="max-w-6xl mx-auto p-4 sm:p-6 space-y-5">
+
+    <!-- Cabecera -->
+    <div class="rounded-2xl overflow-hidden bg-gradient-to-r from-[#123324] via-[#0c1c16] to-[#3a1017] border border-[#f5be41]/40 shadow-2xl">
+      <div class="guirnalda-luces h-1.5 w-full"></div>
+      <div class="p-5 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="px-3 py-2 rounded-xl bg-[#7f1320]/75 border border-[#f5be41]/40 flex items-center gap-2 shrink-0">
+            <span class="w-2 h-2 rounded-full bg-[#fde047] animate-ping"></span>
+            <span class="font-netflix text-base text-white leading-none">EN VIVO</span>
+            <img src="./LOGOCVG.png" alt="CVG" class="h-5 w-auto object-contain logo-cvg-blanco" onerror="this.style.display='none'" />
+          </div>
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#f5be41]">
+              ✦ Estudio Broadcast &amp; Realidad Aumentada 3D Alpha ✦
+            </span>
+            <h1 class="font-netflix text-2xl sm:text-3xl text-white leading-none">
+              CONTROL EN VIVO + INSERTS AR 3D PARA YOLOBOX
+            </h1>
+            <p class="text-xs text-emerald-100/80 mt-0.5">
+              Gráficos 2D y Escultura 3D en Canal Alfa Puro (Sin Chroma Key)
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <span id="mqttStatusPill" class="px-3 py-1.5 rounded-full bg-[#2a1708] border border-[#f5be41]/40 text-[#fde68a] text-xs font-bold font-mono-num">
+            Conectando MQTT...
+          </span>
+          <button
+            type="button"
+            onclick="abrirVentanaOverlayYoloBox()"
+            class="px-4 py-2 rounded-xl bg-[#15633a] hover:bg-[#197846] text-white border border-[#f5be41]/40 text-xs font-extrabold uppercase tracking-wider transition cursor-pointer flex items-center gap-1.5"
+          >
+            <i class="fa-solid fa-window-restore"></i>
+            <span>Abrir Overlay YoloBox</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- NUEVO MÓDULO: ESTUDIO DE REALIDAD AUMENTADA 3D (CALIBRACIÓN DE CÁMARA FIJA + ASSET 3D) -->
+    <div class="rounded-2xl bg-[#0c1a14]/95 border-2 border-[#f5be41]/45 p-5 space-y-5 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#f5be41]/20 pb-3">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#fde68a]">
+            ✦ Motor WebGL Alpha · Perspectiva Calibrada a Cámara Fija
+          </span>
+          <h2 class="text-base font-extrabold uppercase tracking-wider text-white flex items-center gap-2">
+            <i class="fa-solid fa-cube text-[#f5be41]"></i>
+            <span>Realidad Aumentada 3D Cinematográfica (Sin Chroma Key)</span>
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="btnDispararAR"
+            onclick="toggleAr3D()"
+            class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#f5be41] to-[#d97706] hover:brightness-110 text-[#140c02] text-xs font-extrabold uppercase tracking-wider transition cursor-pointer shadow-lg flex items-center gap-2"
+          >
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span id="txtBtnDispararAR">Lanzar Objeto 3D en Vivo</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Carga de Frame de Cámara Fija y Carga de Imagen de Idea/Logo/Trofeo -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- 1. Frame de Cámara Fija del Estadio -->
+        <div class="p-3.5 rounded-xl bg-[#07120e] border border-emerald-500/30 space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
+              <i class="fa-solid fa-video"></i>
+              <span>1. Frame de Cámara Fija (Estadio / Escenario)</span>
+            </label>
+            <button type="button" onclick="limpiarFrameCamara()" class="text-[10px] text-slate-400 hover:text-rose-300 underline cursor-pointer">
+              Quitar fondo
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-400 leading-snug">
+            Sube una captura del encuadre fijo para alinear la perspectiva del 3D (solo se ve en este monitor, no sale en el overlay).
+          </p>
+          <input
+            type="file"
+            id="inpCameraFrame"
+            accept="image/*"
+            onchange="cargarFrameCamara(event)"
+            class="block w-full text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#15633a] file:text-white hover:file:bg-[#1a7a47] cursor-pointer"
+          />
+        </div>
+
+        <!-- 2. Imagen de Idea / Logo / Trofeo para Extrusión 3D -->
+        <div class="p-3.5 rounded-xl bg-[#07120e] border border-[#f5be41]/35 space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="text-[11px] font-extrabold uppercase tracking-wider text-[#f5be41] flex items-center gap-1.5">
+              <i class="fa-solid fa-trophy"></i>
+              <span>2. Imagen a Convertir en 3D (Logo / Trofeo / Arte)</span>
+            </label>
+            <button type="button" onclick="restaurarArte3DPorDefecto()" class="text-[10px] text-slate-400 hover:text-[#fde68a] underline cursor-pointer">
+              Usar Trofeo/Escudo Base
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-400 leading-snug">
+            Sube tu PNG con transparencia o imagen. El motor crea un monolito/medallón 3D biselado con reflejos metálicos, aura de luz y partículas.
+          </p>
+          <input
+            type="file"
+            id="inpArAssetImage"
+            accept="image/*"
+            onchange="cargarImagenAsset3D(event)"
+            class="block w-full text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#9e1928] file:text-white hover:file:bg-[#b81e30] cursor-pointer"
+          />
+        </div>
+      </div>
+
+      <!-- Controles de Estilo Cinematográfico y Calibración de Perspectiva -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 pt-1">
+        <!-- Columna A: Estilo 3D y Animación -->
+        <div class="p-3.5 rounded-xl bg-[#081510] border border-[#f5be41]/20 space-y-3">
+          <span class="block text-[11px] font-extrabold uppercase tracking-wider text-[#fde68a]">
+            ✦ Estilo Visual &amp; Entrada/Salida
+          </span>
+
+          <div>
+            <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1">Geometría &amp; Acabado 3D</label>
+            <select id="selArStyle" onchange="actualizarParamsArDesdeUI()" class="w-full bg-[#07120e] border border-[#f5be41]/30 rounded-lg px-2.5 py-1.5 text-xs text-white">
+              <option value="monolith_gold">Monolito Épico Dorado + Bisel Metálico</option>
+              <option value="holo_stadium">Proyección Holográfica Estadio (Cyan/Oro)</option>
+              <option value="emblem_shield">Medallón Monumental Giratorio + Base</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1">Coreografía Cinematográfica</label>
+            <select id="selArAnim" onchange="actualizarParamsArDesdeUI()" class="w-full bg-[#07120e] border border-[#f5be41]/30 rounded-lg px-2.5 py-1.5 text-xs text-white">
+              <option value="rise_epic">Ascenso desde el Césped + Anillo de Energía</option>
+              <option value="drop_impact">Descenso Aéreo + Onda Expansiva en Suelo</option>
+              <option value="portal_vortex">Materialización Holográfica + Partículas</option>
+            </select>
+          </div>
+
+          <div class="flex items-center justify-between pt-1">
+            <label class="inline-flex items-center gap-1.5 text-[11px] text-emerald-200 cursor-pointer">
+              <input type="checkbox" id="chkArGridHelper" checked onchange="actualizarParamsArDesdeUI()" class="rounded accent-[#f5be41]" />
+              <span>Mostrar malla de suelo (solo calibración)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Columna B: Calibración de Cámara Fija (Perspectiva) -->
+        <div class="p-3.5 rounded-xl bg-[#081510] border border-emerald-500/20 space-y-2.5">
+          <span class="block text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">
+            ✦ Calibración de Lente y Perspectiva
+          </span>
+
+          <div>
+            <div class="flex justify-between text-[10px] text-slate-300">
+              <span>Ángulo / Inclinación Cámara (Pitch)</span>
+              <span id="valCamPitch" class="font-mono-num text-[#fde68a]">18°</span>
+            </div>
+            <input type="range" id="rngCamPitch" min="2" max="55" step="1" value="18" oninput="actualizarParamsArDesdeUI()" class="w-full ar-slider" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-[10px] text-slate-300">
+              <span>Distancia / Profundidad Z</span>
+              <span id="valCamDist" class="font-mono-num text-[#fde68a]">9.5m</span>
+            </div>
+            <input type="range" id="rngCamDist" min="4" max="22" step="0.5" value="9.5" oninput="actualizarParamsArDesdeUI()" class="w-full ar-slider" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-[10px] text-slate-300">
+              <span>Lente / FOV Óptico</span>
+              <span id="valCamFov" class="font-mono-num text-[#fde68a]">42°</span>
+            </div>
+            <input type="range" id="rngCamFov" min="22" max="75" step="1" value="42" oninput="actualizarParamsArDesdeUI()" class="w-full ar-slider" />
+          </div>
+        </div>
+
+        <!-- Columna C: Posición en el Campo, Escala e Iluminación -->
+        <div class="p-3.5 rounded-xl bg-[#081510] border border-[#f5be41]/20 space-y-2.5">
+          <span class="block text-[11px] font-extrabold uppercase tracking-wider text-[#f5be41]">
+            ✦ Ubicación en Escena &amp; Luz
+          </span>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <div class="flex justify-between text-[10px] text-slate-300">
+                <span>Posición X</span>
+                <span id="valObjX" class="font-mono-num text-[#fde68a]">0.0</span>
+              </div>
+              <input type="range" id="rngObjX" min="-6" max="6" step="0.1" value="0" oninput="actualizarParamsArDesdeUI()" class="w-full ar-slider" />
+            </div>
+            <div>
+              <div class="flex justify-between text-[10px] text-slate-300">
+                <span>Altura Y</span>
+                <span id="valObjY" class="font-mono-num text-[#fde68a]">1.6</span>
+              </div>
+              <input type="range" id="rngObjY" min="0.5" max="4.5" step="0.1" value="1.6" oninput="actualizarParamsArDesdeUI()" class="w-full ar-slider" />
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-[10px] text-slate-300">
+              <span>Escala Monumental del Objeto</span>
+              <span id="valObjScale" class="font-mono-num text-[#fde68a]">1.2x</span>
+            </div>
+            <input type="range" id="rngObjScale" min="0.4" max="3.0" step="0.05" value="1.2" oninput="actualizarParamsArDesdeUI()" class="w-full ar-slider" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-[10px] text-slate-300">
+              <span>Dirección Luz Reflectores &amp; Sombra</span>
+              <span id="valLightAngle" class="font-mono-num text-[#fde68a]">35°</span>
+            </div>
+            <input type="range" id="rngLightAngle" min="-180" max="180" step="5" value="35" oninput="actualizarParamsArDesdeUI()" class="w-full ar-slider" />
+          </div>
+        </div>
+      </div>
+
+      <!-- MONITOR DE COMPOSICIÓN EN VIVO (Frame de Cámara + Capa 3D Alpha + Overlays 2D) -->
+      <div class="pt-1 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-emerald-200/80">
+          <span class="font-bold uppercase tracking-wider text-[#fde68a]">
+            ✦ Monitor Master de Composición (Frame Cámara Fija + RA 3D + Gráficos 2D)
+          </span>
+          <span class="font-mono-num text-slate-400">Salida YoloBox: 100% Alpha Transparente</span>
+        </div>
+
+        <div
+          id="inlinePreviewMonitor"
+          class="relative w-full aspect-video rounded-xl overflow-hidden border-2 border-[#f5be41]/40 bg-[#060d0a] shadow-inner"
+          style="background-image: radial-gradient(circle at 50% 45%, rgba(22, 101, 52, 0.25), rgba(6, 12, 10, 0.96) 72%), repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 2px, transparent 2px, transparent 16px);"
+        >
+          <!-- Imagen de referencia de la cámara fija (solo visible en el monitor de control) -->
+          <img id="cameraReferenceImg" alt="Referencia Cámara Fija" class="hidden absolute inset-0 w-full h-full object-cover z-0 pointer-events-none" />
+        </div>
+      </div>
+    </div>
+
+    <!-- MÓDULO 1: INSERTS 2D EN VIVO -->
+    <div class="rounded-2xl bg-[#0c1a14]/90 border border-[#f5be41]/25 p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-sm font-extrabold uppercase tracking-wider text-[#f5be41]">
+          ✦ 1. Inserts Navideños en Vivo (Entrada y Salida Animada)
+        </h2>
+        <span class="text-[11px] font-mono-num text-emerald-200/80">
+          URL Overlay: <code id="urlOverlayTexto" class="text-[#fde68a]"></code>
+        </span>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button
+          type="button"
+          onclick="toggleInsert('lowerThird')"
+          class="py-2.5 px-3 rounded-xl bg-[#15633a] hover:bg-[#1a7a47] border border-emerald-400/30 text-white text-xs font-extrabold uppercase tracking-wider transition cursor-pointer"
+        >
+          ♪ Lower-Third Artista
+        </button>
+
+        <button
+          type="button"
+          onclick="toggleInsert('encendido')"
+          class="py-2.5 px-3 rounded-xl bg-[#9e1928] hover:bg-[#b81e30] border border-[#f5be41]/50 text-[#fef08a] text-xs font-extrabold uppercase tracking-wider transition cursor-pointer"
+        >
+          ✦ Encendido de Navidad
+        </button>
+
+        <button
+          type="button"
+          onclick="toggleInsert('bug')"
+          class="py-2.5 px-3 rounded-xl bg-[#2a1d08] hover:bg-[#3b290c] border border-[#f5be41]/45 text-[#fde68a] text-xs font-extrabold uppercase tracking-wider transition cursor-pointer"
+        >
+          ⚑ EN VIVO · CVG
+        </button>
+
+        <button
+          type="button"
+          onclick="ocultarTodosLosInserts()"
+          class="py-2.5 px-3 rounded-xl bg-[#1c1013] hover:bg-[#2b171c] border border-rose-400/25 text-rose-200 text-xs font-bold uppercase tracking-wider transition cursor-pointer"
+        >
+          ✕ Ocultar Todo (2D + 3D)
+        </button>
+      </div>
+
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-100/90">
+            Disparar Artista en Lower-Third (Cartelera Oficial):
+          </span>
+          <label class="inline-flex items-center gap-1.5 text-[11px] text-[#fde68a] cursor-pointer">
+            <input type="checkbox" id="chkAutoHideLt" onchange="guardarYEnviar()" class="rounded accent-[#f5be41]" />
+            <span>Auto-ocultar lower-third a los 12s</span>
+          </label>
+        </div>
+
+        <div id="botonesArtistasControl" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+      </div>
+    </div>
+
+    <!-- MÓDULO 2 Y 3: STREAMING Y ESTADO -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="rounded-2xl bg-[#0c1a14]/90 border border-[#f5be41]/25 p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#f5be41]">
+            ✦ 2. Señal de Streaming (YouTube + Respaldo)
+          </span>
+          <span id="slotActualBadge" class="px-2.5 py-0.5 rounded bg-[#143d2b] text-emerald-200 border border-emerald-400/35 text-[11px] font-mono-num font-bold">
+            ACTIVO: PRINCIPAL
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            onclick="cambiarSlotEnVivo('primary')"
+            class="py-3 px-3 rounded-xl bg-[#9e1928] hover:bg-[#b81e30] border border-[#f5be41]/30 text-white text-xs font-extrabold uppercase tracking-wider transition cursor-pointer flex items-center justify-center gap-1.5"
+          >
+            <i class="fa-brands fa-youtube text-sm"></i>
+            <span>Enlace Principal</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="cambiarSlotEnVivo('backup')"
+            class="py-3 px-3 rounded-xl bg-[#15633a] hover:bg-[#1a7a47] border border-emerald-400/30 text-white text-xs font-extrabold uppercase tracking-wider transition cursor-pointer flex items-center justify-center gap-1.5"
+          >
+            <i class="fa-solid fa-shield-halved text-sm"></i>
+            <span>Ir a Respaldo</span>
+          </button>
+        </div>
+
+        <label class="flex items-center gap-2 text-xs text-emerald-100/85 pt-1 cursor-pointer">
+          <input type="checkbox" id="chkAutoFailover" onchange="guardarYEnviar()" class="rounded accent-[#f5be41]" />
+          <span>Cambiar automáticamente a respaldo si falla la reproducción</span>
+        </label>
+      </div>
+
+      <div class="rounded-2xl bg-[#0c1a14]/90 border border-[#f5be41]/25 p-4 space-y-3">
+        <span class="block text-xs font-extrabold uppercase tracking-wider text-[#f5be41]">
+          ✦ 3. Estado de Emisión
+        </span>
+
+        <div class="grid grid-cols-3 gap-2">
+          <button
+            type="button"
+            onclick="setEstadoEmision('EN_VIVO')"
+            class="py-2.5 px-2 rounded-xl bg-[#9e1928]/55 hover:bg-[#9e1928]/80 border border-[#f5be41]/40 text-white text-xs font-extrabold uppercase cursor-pointer"
+          >
+            ● EN VIVO · CVG
+          </button>
+          <button
+            type="button"
+            onclick="setEstadoEmision('PAUSA')"
+            class="py-2.5 px-2 rounded-xl bg-[#4a3209]/70 hover:bg-[#61420c]/85 border border-[#f5be41]/40 text-[#fde68a] text-xs font-extrabold uppercase cursor-pointer"
+          >
+            ❚❚ Pausa
+          </button>
+          <button
+            type="button"
+            onclick="setEstadoEmision('PROXIMAMENTE')"
+            class="py-2.5 px-2 rounded-xl bg-[#143d2b]/80 hover:bg-[#1a5239] border border-emerald-400/40 text-emerald-200 text-xs font-extrabold uppercase cursor-pointer"
+          >
+            ✦ Previo
+          </button>
+        </div>
+
+        <p class="text-[11px] text-emerald-100/75">
+          Sincroniza <strong>streaming.html</strong> y la capa de <strong>Overlay YoloBox (2D + 3D)</strong>.
+        </p>
+      </div>
+    </div>
+
+    <!-- MÓDULO 4: TEXTOS Y ENLACES -->
+    <form onsubmit="guardarYEnviar(event)" class="rounded-2xl bg-[#0c1a14]/90 border border-[#f5be41]/25 p-5 space-y-4">
+      <h2 class="text-sm font-extrabold uppercase tracking-wider text-[#fde68a]">
+        ✦ 4. Enlaces y Textos Navideños en Vivo
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-[#f5be41] mb-1.5">
+            Enlace Principal (YouTube Live / URL / Embed)
+          </label>
+          <input
+            type="text"
+            id="inpPrimaryUrl"
+            oninput="marcarCampoEditado('primaryUrl')"
+            placeholder="https://www.youtube.com/watch?v=... o ID"
+            class="w-full bg-[#07120e] border border-[#f5be41]/30 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#f5be41]"
+          />
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-emerald-300 mb-1.5">
+            Enlace de Respaldo (Otro YouTube, .m3u8, .mp4 o URL)
+          </label>
+          <input
+            type="text"
+            id="inpBackupUrl"
+            oninput="marcarCampoEditado('backupUrl')"
+            placeholder="https://... (cualquier otro enlace si se cae el principal)"
+            class="w-full bg-[#07120e] border border-emerald-400/30 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400"
+          />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-emerald-200 mb-1.5">
+            Título del Evento
+          </label>
+          <input
+            type="text"
+            id="inpTitulo"
+            oninput="marcarCampoEditado('titulo')"
+            class="w-full bg-[#07120e] border border-[#f5be41]/30 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#f5be41]"
+          />
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-emerald-200 mb-1.5">
+            Cintillo de Aviso en Streaming y Overlay
+          </label>
+          <input
+            type="text"
+            id="inpAviso"
+            oninput="marcarCampoEditado('aviso')"
+            placeholder="Ej: ¡Gran Encendido de Luces Navideñas en Parque La Navidad, Puerto Ordaz!"
+            class="w-full bg-[#07120e] border border-[#f5be41]/30 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#f5be41]"
+          />
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <span id="logControl" class="text-xs font-mono-num text-[#fde68a]">✦ Listo para enviar cambios en vivo.</span>
+        <button
+          type="submit"
+          class="px-6 py-2.5 rounded-xl bg-[#f5be41] hover:bg-[#fcd34d] text-[#1c1104] text-xs font-extrabold uppercase tracking-wider transition cursor-pointer"
+        >
+          <i class="fa-solid fa-paper-plane mr-1.5"></i>
+          <span>Aplicar Cambios</span>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const CANAL_EVENTO = "navidad-cvg-pzo-2026";
+    const TOPIC_CMD = `venezuelarenace/${CANAL_EVENTO}/stream/cmd`;
+    const TOPIC_STATE = `venezuelarenace/${CANAL_EVENTO}/stream/state`;
+    const STORAGE_KEY = `navidad_cvg_stream_cfg_${CANAL_EVENTO}`;
+    const AR_ASSET_STORAGE_KEY = `navidad_cvg_ar_asset_${CANAL_EVENTO}`;
+
+    const ARTISTAS_SHOW = [
+      "Armando Martínez", "Los Cadillacs", "Omar Enrique", "Xuxo",
+      "Alejandro Palacio", "Billo's Caracas Boys", "Pimpum Party",
+      "La Melodía Perfecta", "Angel Alí", "El Tren Gaitero",
+      "Eko Caribe", "La Mega Banda de Venalum", "Gustavo Elis"
+    ];
+
+    const isOverlayView = new URLSearchParams(window.location.search).get("mode") === "overlay";
+    const instanceId = `${isOverlayView ? "ov" : "ctrl"}_${Math.random().toString(16).slice(2, 8)}`;
+
+    let cfg = {
+      primaryUrl: "",
+      backupUrl: "",
+      activeSlot: "primary",
+      autoFailover: false,
+      estado: "EN_VIVO",
+      titulo: "Tradicional Encendido Navideño 2026 — CVG · Venezuela Renace Fest",
+      lugar: "Parque La Navidad, Puerto Ordaz · Jueves 03 de diciembre de 2026 · A partir de las 4:00 p.m.",
+      aviso: "",
+      artistaActivo: "Armando Martínez",
+      autoHideLt: false,
+      inserts: {
+        bug: true,
+        venue: true,
+        lowerThird: false,
+        encendido: false
+      },
+      ar3d: {
+        active: false,
+        style: "monolith_gold",
+        animType: "rise_epic",
+        camPitch: 18,
+        camDist: 9.5,
+        camFov: 42,
+        objX: 0,
+        objY: 1.6,
+        objScale: 1.2,
+        lightAngle: 35,
+        showGrid: true,
+        assetVersion: 1
+      }
+    };
+
+    let mqttClient = null;
+    let hideLtTimer = null;
+    let ultimoEstadoPublicadoJson = "";
+    const exitTimers = {};
+    const estadoVisualInsert = {};
+    const camposEnEdicion = new Set();
+
+    // =========================================================================
+    // MOTOR CINEMATOGRÁFICO 3D WEBGL ALPHA (THREE.JS)
+    // =========================================================================
+    const arEngine = {
+      initialized: false,
+      scene: null,
+      camera: null,
+      renderer: null,
+      rootGroup: null,
+      heroMeshGroup: null,
+      energyRing: null,
+      shockwaveRing: null,
+      particles: null,
+      gridHelper: null,
+      dirLight: null,
+      rimLight: null,
+      clock: null,
+      animProgress: 0, // 0 = oculto, 1 = completamente desplegado en escena
+      targetProgress: 0,
+      currentTexture: null,
+      currentAssetDataUrl: null,
+      loadedAssetVersion: 0
+    };
+
+    function crearTexturaProceduralPorDefecto() {
+      const c = document.createElement("canvas");
+      c.width = 512;
+      c.height = 512;
+      const ctx = c.getContext("2d");
+
+      // Escudo / Trofeo emblemático transparente
+      ctx.clearRect(0, 0, 512, 512);
+
+      // Aura circular dorada
+      const grad = ctx.createRadialGradient(256, 256, 40, 256, 256, 230);
+      grad.addColorStop(0, "rgba(254, 240, 138, 0.95)");
+      grad.addColorStop(0.55, "rgba(245, 190, 65, 0.9)");
+      grad.addColorStop(0.85, "rgba(158, 25, 40, 0.92)");
+      grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+
+      ctx.beginPath();
+      ctx.arc(256, 256, 215, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Anillo interior
+      ctx.lineWidth = 14;
+      ctx.strokeStyle = "#fde68a";
+      ctx.beginPath();
+      ctx.arc(256, 256, 178, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Estrella / Emblema central
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 118px 'Bebas Neue', sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.shadowColor = "rgba(0,0,0,0.65)";
+      ctx.shadowBlur = 18;
+      ctx.fillText("EN VIVO", 256, 228);
+
+      ctx.fillStyle = "#fef08a";
+      ctx.font = "800 42px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText("✦ AR 3D STAGE ✦", 256, 315);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.needsUpdate = true;
+      return tex;
+    }
+
+    function aplicarTexturaAlObjeto3D(texture) {
+      arEngine.currentTexture = texture;
+      if (!arEngine.heroMeshGroup) return;
+
+      // Reconstruir geometría del héroe 3D según el estilo seleccionado y la proporción de la imagen
+      while (arEngine.heroMeshGroup.children.length > 0) {
+        const child = arEngine.heroMeshGroup.children[0];
+        if (child.geometry) child.geometry.dispose();
+        if (child.material) {
+          if (Array.isArray(child.material)) child.material.forEach(m => m.dispose());
+          else child.material.dispose();
+        }
+        arEngine.heroMeshGroup.remove(child);
+      }
+
+      const img = texture.image;
+      const aspect = (img && img.width && img.height) ? (img.width / img.height) : 1;
+      const baseHeight = 2.4;
+      const baseWidth = Math.min(3.8, Math.max(1.2, baseHeight * aspect));
+      const style = cfg.ar3d.style;
+
+      if (style === "holo_stadium") {
+        // Proyección Holográfica Cinematográfica (doble plano con brillo aditivo + marco flotante)
+        const planeGeo = new THREE.PlaneGeometry(baseWidth, baseHeight);
+        const holoMat = new THREE.MeshBasicMaterial({
+          map: texture,
+          transparent: true,
+          side: THREE.DoubleSide,
+          depthWrite: false
+        });
+        const frontMesh = new THREE.Mesh(planeGeo, holoMat);
+        arEngine.heroMeshGroup.add(frontMesh);
+
+        // Resplandor posterior holográfico
+        const glowMat = new THREE.MeshBasicMaterial({
+          map: texture,
+          color: 0x38bdf8,
+          transparent: true,
+          opacity: 0.45,
+          blending: THREE.AdditiveBlending,
+          side: THREE.DoubleSide,
+          depthWrite: false
+        });
+        const glowMesh = new THREE.Mesh(planeGeo, glowMat);
+        glowMesh.scale.set(1.04, 1.04, 1);
+        glowMesh.position.z = -0.04;
+        arEngine.heroMeshGroup.add(glowMesh);
+
+        // Aro holográfico orbital
+        const torusGeo = new THREE.TorusGeometry(Math.max(baseWidth, baseHeight) * 0.62, 0.025, 16, 64);
+        const torusMat = new THREE.MeshBasicMaterial({ color: 0xf5be41, transparent: true, opacity: 0.85 });
+        const torus = new THREE.Mesh(torusGeo, torusMat);
+        torus.rotation.x = Math.PI * 0.42;
+        arEngine.heroMeshGroup.add(torus);
+
+      } else if (style === "emblem_shield") {
+        // Medallón Monumental Cilíndrico Metálico con relieve y pedestal
+        const radius = Math.max(baseWidth, baseHeight) * 0.52;
+        const depth = 0.24;
+
+        const rimMat = new THREE.MeshStandardMaterial({
+          color: 0xf5be41,
+          metalness: 0.88,
+          roughness: 0.22
+        });
+
+        const faceMat = new THREE.MeshStandardMaterial({
+          map: texture,
+          transparent: true,
+          metalness: 0.25,
+          roughness: 0.35
+        });
+
+        const cylinderGeo = new THREE.CylinderGeometry(radius, radius, depth, 64);
+        cylinderGeo.rotateX(Math.PI / 2);
+        const coinMesh = new THREE.Mesh(cylinderGeo, [rimMat, faceMat, faceMat]);
+        coinMesh.castShadow = true;
+        arEngine.heroMeshGroup.add(coinMesh);
+
+        // Aro exterior biselado
+        const outerRingGeo = new THREE.TorusGeometry(radius + 0.06, 0.055, 20, 64);
+        const outerRing = new THREE.Mesh(outerRingGeo, rimMat);
+        outerRing.castShadow = true;
+        arEngine.heroMeshGroup.add(outerRing);
+
+      } else {
+        // Monolito Épico Dorado + Marco Extruido 3D (Calidad Broadcast)
+        const depth = 0.22;
+        const frameThick = 0.12;
+
+        const goldMetal = new THREE.MeshStandardMaterial({
+          color: 0xf5be41,
+          metalness: 0.85,
+          roughness: 0.2
+        });
+
+        const darkObsidian = new THREE.MeshStandardMaterial({
+          color: 0x0b1914,
+          metalness: 0.6,
+          roughness: 0.35
+        });
+
+        const artMat = new THREE.MeshStandardMaterial({
+          map: texture,
+          transparent: true,
+          metalness: 0.15,
+          roughness: 0.3,
+          side: THREE.DoubleSide
+        });
+
+        // Cara frontal y trasera con el arte cargado
+        const artGeo = new THREE.PlaneGeometry(baseWidth, baseHeight);
+        const frontArt = new THREE.Mesh(artGeo, artMat);
+        frontArt.position.z = depth / 2 + 0.01;
+        frontArt.castShadow = true;
+        arEngine.heroMeshGroup.add(frontArt);
+
+        const backArt = new THREE.Mesh(artGeo, artMat);
+        backArt.rotation.y = Math.PI;
+        backArt.position.z = -(depth / 2 + 0.01);
+        arEngine.heroMeshGroup.add(backArt);
+
+        // Marco metálico 3D alrededor del arte
+        const topBar = new THREE.Mesh(new THREE.BoxGeometry(baseWidth + frameThick * 2, frameThick, depth + 0.04), goldMetal);
+        topBar.position.y = baseHeight / 2 + frameThick / 2;
+        topBar.castShadow = true;
+
+        const botBar = new THREE.Mesh(new THREE.BoxGeometry(baseWidth + frameThick * 2, frameThick, depth + 0.04), goldMetal);
+        botBar.position.y = -(baseHeight / 2 + frameThick / 2);
+        botBar.castShadow = true;
+
+        const leftBar = new THREE.Mesh(new THREE.BoxGeometry(frameThick, baseHeight, depth + 0.04), darkObsidian);
+        leftBar.position.x = -(baseWidth / 2 + frameThick / 2);
+        leftBar.castShadow = true;
+
+        const rightBar = new THREE.Mesh(new THREE.BoxGeometry(frameThick, baseHeight, depth + 0.04), darkObsidian);
+        rightBar.position.x = baseWidth / 2 + frameThick / 2;
+        rightBar.castShadow = true;
+
+        arEngine.heroMeshGroup.add(topBar, botBar, leftBar, rightBar);
+      }
+    }
+
+    function inicializarMotorAR3D() {
+      if (arEngine.initialized || typeof THREE === "undefined") return;
+      const container = document.querySelector("[data-ar-canvas-wrap]");
+      if (!container) return;
+
+      const width = container.clientWidth || 1280;
+      const height = container.clientHeight || 720;
+
+      // 1. Escena sin fondo (null = transparente para canal Alfa)
+      const scene = new THREE.Scene();
+      scene.background = null;
+
+      // 2. Cámara virtual calibrable a la toma fija del estadio
+      const camera = new THREE.PerspectiveCamera(cfg.ar3d.camFov, width / height, 0.1, 100);
+
+      // 3. Renderer WebGL con ALPHA: TRUE (Transparencia pura para YoloBox)
+      const renderer = new THREE.WebGLRenderer({
+        alpha: true,
+        antialias: true,
+        powerPreference: "high-performance",
+        premultipliedAlpha: false
+      });
+      renderer.setSize(width, height);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setClearColor(0x000000, 0); // Alfa = 0 absoluto
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.25;
+
+      renderer.domElement.style.width = "100%";
+      renderer.domElement.style.height = "100%";
+      renderer.domElement.style.display = "block";
+      container.appendChild(renderer.domElement);
+
+      // 4. Iluminación Cinematográfica de Estadio (Key Light + Rim Light + Hemispheric)
+      const hemiLight = new THREE.HemisphereLight(0xfff8e7, 0x0f2e22, 0.95);
+      scene.add(hemiLight);
+
+      const dirLight = new THREE.DirectionalLight(0xfff3d6, 2.2);
+      dirLight.position.set(5, 11, 6);
+      dirLight.castShadow = true;
+      dirLight.shadow.mapSize.width = 1024;
+      dirLight.shadow.mapSize.height = 1024;
+      dirLight.shadow.camera.near = 1;
+      dirLight.shadow.camera.far = 35;
+      const d = 8;
+      dirLight.shadow.camera.left = -d;
+      dirLight.shadow.camera.right = d;
+      dirLight.shadow.camera.top = d;
+      dirLight.shadow.camera.bottom = -d;
+      dirLight.shadow.bias = -0.001;
+      scene.add(dirLight);
+
+      const rimLight = new THREE.DirectionalLight(0xf5be41, 1.35);
+      rimLight.position.set(-6, 6, -7);
+      scene.add(rimLight);
+
+      // 5. Plano Invisible Receptor de Sombras (ShadowMaterial: solo dibuja la sombra sobre el césped)
+      const shadowGroundGeo = new THREE.PlaneGeometry(30, 30);
+      shadowGroundGeo.rotateX(-Math.PI / 2);
+      const shadowGroundMat = new THREE.ShadowMaterial({ opacity: 0.48 });
+      const shadowGround = new THREE.Mesh(shadowGroundGeo, shadowGroundMat);
+      shadowGround.receiveShadow = true;
+      scene.add(shadowGround);
+
+      // 6. Malla de Calibración de Perspectiva (solo visible en modo control, nunca en YoloBox)
+      const gridHelper = new THREE.GridHelper(16, 16, 0xf5be41, 0x10b981);
+      gridHelper.material.transparent = true;
+      gridHelper.material.opacity = 0.35;
+      gridHelper.visible = !isOverlayView && cfg.ar3d.showGrid;
+      scene.add(gridHelper);
+
+      // 7. Grupo Raíz del Objeto 3D Anclado al Estadio
+      const rootGroup = new THREE.Group();
+      scene.add(rootGroup);
+
+      const heroMeshGroup = new THREE.Group();
+      rootGroup.add(heroMeshGroup);
+
+      // Anillo de energía en el suelo + onda expansiva cinematográfica
+      const ringGeo = new THREE.RingGeometry(1.1, 1.28, 64);
+      ringGeo.rotateX(-Math.PI / 2);
+      const ringMat = new THREE.MeshBasicMaterial({
+        color: 0xf5be41,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.85
+      });
+      const energyRing = new THREE.Mesh(ringGeo, ringMat);
+      energyRing.position.y = 0.02;
+      rootGroup.add(energyRing);
+
+      const shockGeo = new THREE.RingGeometry(0.4, 0.55, 64);
+      shockGeo.rotateX(-Math.PI / 2);
+      const shockMat = new THREE.MeshBasicMaterial({
+        color: 0xfef08a,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0
+      });
+      const shockwaveRing = new THREE.Mesh(shockGeo, shockMat);
+      shockwaveRing.position.y = 0.03;
+      rootGroup.add(shockwaveRing);
+
+      // Sistema de Partículas Doradas Ascendentes
+      const partCount = 90;
+      const partPositions = new Float32Array(partCount * 3);
+      for (let i = 0; i < partCount; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const rad = 0.4 + Math.random() * 1.9;
+        partPositions[i * 3] = Math.cos(angle) * rad;
+        partPositions[i * 3 + 1] = Math.random() * 3.8;
+        partPositions[i * 3 + 2] = Math.sin(angle) * rad;
+      }
+      const partGeo = new THREE.BufferGeometry();
+      partGeo.setAttribute("position", new THREE.BufferAttribute(partPositions, 3));
+      const partMat = new THREE.PointsMaterial({
+        color: 0xfde68a,
+        size: 0.075,
+        transparent: true,
+        opacity: 0.9,
+        blending: THREE.AdditiveBlending
+      });
+      const particles = new THREE.Points(partGeo, partMat);
+      rootGroup.add(particles);
+
+      arEngine.initialized = true;
+      arEngine.scene = scene;
+      arEngine.camera = camera;
+      arEngine.renderer = renderer;
+      arEngine.rootGroup = rootGroup;
+      arEngine.heroMeshGroup = heroMeshGroup;
+      arEngine.energyRing = energyRing;
+      arEngine.shockwaveRing = shockwaveRing;
+      arEngine.particles = particles;
+      arEngine.gridHelper = gridHelper;
+      arEngine.dirLight = dirLight;
+      arEngine.rimLight = rimLight;
+      arEngine.clock = new THREE.Clock();
+
+      // Cargar textura guardada o procedural por defecto
+      const savedAsset = localStorage.getItem(AR_ASSET_STORAGE_KEY);
+      if (savedAsset) {
+        cargarTexturaDesdeDataUrl(savedAsset);
+      } else {
+        aplicarTexturaAlObjeto3D(crearTexturaProceduralPorDefecto());
+      }
+
+      sincronizarCalibracionEscena3D();
+
+      // Ajuste responsivo del canvas
+      window.addEventListener("resize", () => {
+        if (!arEngine.renderer || !arEngine.camera) return;
+        const w = container.clientWidth || 1280;
+        const h = container.clientHeight || 720;
+        arEngine.camera.aspect = w / h;
+        arEngine.camera.updateProjectionMatrix();
+        arEngine.renderer.setSize(w, h);
+      });
+
+      // Bucle de renderizado cinematográfico a 60fps
+      function animateAR() {
+        requestAnimationFrame(animateAR);
+        const dt = Math.min(arEngine.clock.getDelta(), 0.05);
+        const elapsed = arEngine.clock.getElapsedTime();
+
+        // Sincronizar textura si se cargó una nueva imagen en localStorage
+        if (arEngine.loadedAssetVersion !== cfg.ar3d.assetVersion) {
+          arEngine.loadedAssetVersion = cfg.ar3d.assetVersion;
+          const latestAsset = localStorage.getItem(AR_ASSET_STORAGE_KEY);
+          if (latestAsset) {
+            cargarTexturaDesdeDataUrl(latestAsset);
+          } else {
+            aplicarTexturaAlObjeto3D(crearTexturaProceduralPorDefecto());
+          }
+        }
+
+        arEngine.targetProgress = cfg.ar3d.active ? 1 : 0;
+        const speed = cfg.ar3d.active ? 1.45 : 2.1;
+
+        if (arEngine.animProgress < arEngine.targetProgress) {
+          arEngine.animProgress = Math.min(1, arEngine.animProgress + dt * speed);
+        } else if (arEngine.animProgress > arEngine.targetProgress) {
+          arEngine.animProgress = Math.max(0, arEngine.animProgress - dt * speed);
+        }
+
+        const p = arEngine.animProgress;
+        if (p <= 0.001) {
+          arEngine.rootGroup.visible = false;
+        } else {
+          arEngine.rootGroup.visible = true;
+          // Curva easeOutBack / cubic cinematográfica
+          const ease = 1 - Math.pow(1 - p, 3);
+          const scaleBase = cfg.ar3d.objScale;
+          const animType = cfg.ar3d.animType;
+
+          // Posición X/Z anclada en el estadio
+          arEngine.rootGroup.position.set(cfg.ar3d.objX, 0, 0);
+
+          // Animación de entrada/salida según coreografía elegida
+          let yOffset = cfg.ar3d.objY + Math.sin(elapsed * 1.8) * 0.08;
+          let currentScale = scaleBase * ease;
+          let rotY = Math.sin(elapsed * 0.9) * 0.38;
+
+          if (animType === "rise_epic") {
+            yOffset = THREE.MathUtils.lerp(-1.8, cfg.ar3d.objY, ease) + Math.sin(elapsed * 1.8) * 0.08 * p;
+            rotY = (1 - ease) * Math.PI * 2 + Math.sin(elapsed * 0.9) * 0.35;
+          } else if (animType === "drop_impact") {
+            yOffset = THREE.MathUtils.lerp(7.5, cfg.ar3d.objY, ease) + Math.sin(elapsed * 1.8) * 0.07 * p;
+            // Onda expansiva al aterrizar
+            if (p > 0.65 && p < 0.99) {
+              const waveP = (p - 0.65) / 0.34;
+              arEngine.shockwaveRing.scale.setScalar(1 + waveP * 5.5);
+              arEngine.shockwaveRing.material.opacity = (1 - waveP) * 0.85;
+            } else {
+              arEngine.shockwaveRing.material.opacity = 0;
+            }
+          } else if (animType === "portal_vortex") {
+            currentScale = scaleBase * ease;
+            rotY = elapsed * 0.85;
+          }
+
+          arEngine.heroMeshGroup.position.y = yOffset;
+          arEngine.heroMeshGroup.scale.setScalar(Math.max(0.001, currentScale));
+          arEngine.heroMeshGroup.rotation.y = rotY;
+
+          // Anillo de energía en suelo
+          arEngine.energyRing.scale.setScalar(scaleBase * ease * (1 + Math.sin(elapsed * 3) * 0.04));
+          arEngine.energyRing.material.opacity = 0.8 * ease;
+
+          // Partículas flotantes
+          const posAttr = arEngine.particles.geometry.attributes.position;
+          for (let i = 0; i < posAttr.count; i++) {
+            let py = posAttr.getY(i) + dt * 0.75;
+            if (py > 4.0) py = 0.1;
+            posAttr.setY(i, py);
+          }
+          posAttr.needsUpdate = true;
+          arEngine.particles.material.opacity = 0.85 * ease;
+        }
+
+        arEngine.renderer.render(arEngine.scene, arEngine.camera);
+      }
+
+      animateAR();
+    }
+
+    function cargarTexturaDesdeDataUrl(dataUrl) {
+      const loader = new THREE.TextureLoader();
+      loader.load(dataUrl, (tex) => {
+        tex.needsUpdate = true;
+        aplicarTexturaAlObjeto3D(tex);
+      });
+    }
+
+    function sincronizarCalibracionEscena3D() {
+      if (!arEngine.initialized) return;
+      const { camPitch, camDist, camFov, lightAngle, showGrid } = cfg.ar3d;
+
+      // Posicionar la cámara virtual según la inclinación (pitch) y distancia real
+      const rad = THREE.MathUtils.degToRad(camPitch);
+      arEngine.camera.fov = camFov;
+      arEngine.camera.position.set(0, Math.sin(rad) * camDist, Math.cos(rad) * camDist);
+      arEngine.camera.lookAt(0, 1.1, 0);
+      arEngine.camera.updateProjectionMatrix();
+
+      // Rotar luz de reflectores para que la sombra coincida con la toma real
+      const lRad = THREE.MathUtils.degToRad(lightAngle);
+      arEngine.dirLight.position.set(Math.sin(lRad) * 9, 11, Math.cos(lRad) * 9);
+
+      if (arEngine.gridHelper) {
+        arEngine.gridHelper.visible = !isOverlayView && Boolean(showGrid);
+      }
+    }
+
+    // Handlers de UI para la Realidad Aumentada 3D
+    function cargarFrameCamara(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const imgEl = document.getElementById("cameraReferenceImg");
+        if (imgEl) {
+          imgEl.src = e.target.result;
+          imgEl.classList.remove("hidden");
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function limpiarFrameCamara() {
+      const imgEl = document.getElementById("cameraReferenceImg");
+      const inp = document.getElementById("inpCameraFrame");
+      if (imgEl) {
+        imgEl.src = "";
+        imgEl.classList.add("hidden");
+      }
+      if (inp) inp.value = "";
+    }
+
+    function cargarImagenAsset3D(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        // Redimensionar suavemente en canvas para garantizar sincronización rápida
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 768;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+          }
+          const c = document.createElement("canvas");
+          c.width = w;
+          c.height = h;
+          const ctx = c.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          const optimizedDataUrl = c.toDataURL("image/png");
+
+          try {
+            localStorage.setItem(AR_ASSET_STORAGE_KEY, optimizedDataUrl);
+          } catch (err) {}
+
+          cfg.ar3d.assetVersion = Date.now();
+          cfg.ar3d.active = true;
+          arEngine.loadedAssetVersion = cfg.ar3d.assetVersion;
+          cargarTexturaDesdeDataUrl(optimizedDataUrl);
+          persistirYPublicar("SET_CONFIG");
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function restaurarArte3DPorDefecto() {
+      localStorage.removeItem(AR_ASSET_STORAGE_KEY);
+      const inp = document.getElementById("inpArAssetImage");
+      if (inp) inp.value = "";
+      cfg.ar3d.assetVersion = Date.now();
+      arEngine.loadedAssetVersion = cfg.ar3d.assetVersion;
+      aplicarTexturaAlObjeto3D(crearTexturaProceduralPorDefecto());
+      persistirYPublicar("SET_CONFIG");
+    }
+
+    function toggleAr3D() {
+      cfg.ar3d.active = !cfg.ar3d.active;
+      persistirYPublicar("SET_CONFIG");
+    }
+
+    function actualizarParamsArDesdeUI() {
+      if (isOverlayView) return;
+      const prevStyle = cfg.ar3d.style;
+
+      cfg.ar3d.style = document.getElementById("selArStyle").value;
+      cfg.ar3d.animType = document.getElementById("selArAnim").value;
+      cfg.ar3d.camPitch = parseFloat(document.getElementById("rngCamPitch").value);
+      cfg.ar3d.camDist = parseFloat(document.getElementById("rngCamDist").value);
+      cfg.ar3d.camFov = parseFloat(document.getElementById("rngCamFov").value);
+      cfg.ar3d.objX = parseFloat(document.getElementById("rngObjX").value);
+      cfg.ar3d.objY = parseFloat(document.getElementById("rngObjY").value);
+      cfg.ar3d.objScale = parseFloat(document.getElementById("rngObjScale").value);
+      cfg.ar3d.lightAngle = parseFloat(document.getElementById("rngLightAngle").value);
+      cfg.ar3d.showGrid = document.getElementById("chkArGridHelper").checked;
+
+      if (prevStyle !== cfg.ar3d.style && arEngine.currentTexture) {
+        aplicarTexturaAlObjeto3D(arEngine.currentTexture);
+      }
+
+      sincronizarCalibracionEscena3D();
+      persistirYPublicar("SET_CONFIG");
+    }
+
+    // =========================================================================
+    // LÓGICA DE CONTROL, OVERLAYS 2D Y SINCRONIZACIÓN MQTT
+    // =========================================================================
+    function marcarCampoEditado(campo) {
+      camposEnEdicion.add(campo);
+    }
+
+    function normalizarCfg(rawObj) {
+      const rawAr = rawObj?.ar3d || {};
+      return {
+        primaryUrl: typeof rawObj?.primaryUrl === "string" ? rawObj.primaryUrl.trim() : "",
+        backupUrl: typeof rawObj?.backupUrl === "string" ? rawObj.backupUrl.trim() : "",
+        activeSlot: rawObj?.activeSlot === "backup" ? "backup" : "primary",
+        autoFailover: Boolean(rawObj?.autoFailover),
+        estado: ["EN_VIVO", "PAUSA", "PROXIMAMENTE"].includes(rawObj?.estado) ? rawObj.estado : "EN_VIVO",
+        titulo: typeof rawObj?.titulo === "string" && rawObj.titulo.trim()
+          ? rawObj.titulo.trim()
+          : "Tradicional Encendido Navideño 2026 — CVG · Venezuela Renace Fest",
+        lugar: typeof rawObj?.lugar === "string" && rawObj.lugar.trim()
+          ? rawObj.lugar.trim()
+          : "Parque La Navidad, Puerto Ordaz · Jueves 03 de diciembre de 2026 · A partir de las 4:00 p.m.",
+        aviso: typeof rawObj?.aviso === "string" ? rawObj.aviso.trim() : "",
+        artistaActivo: typeof rawObj?.artistaActivo === "string" && rawObj.artistaActivo.trim()
+          ? rawObj.artistaActivo.trim()
+          : "Armando Martínez",
+        autoHideLt: Boolean(rawObj?.autoHideLt),
+        inserts: {
+          bug: rawObj?.inserts?.bug !== false,
+          venue: rawObj?.inserts?.venue !== false,
+          lowerThird: Boolean(rawObj?.inserts?.lowerThird),
+          encendido: Boolean(rawObj?.inserts?.encendido)
+        },
+        ar3d: {
+          active: Boolean(rawAr.active),
+          style: ["monolith_gold", "holo_stadium", "emblem_shield"].includes(rawAr.style) ? rawAr.style : "monolith_gold",
+          animType: ["rise_epic", "drop_impact", "portal_vortex"].includes(rawAr.animType) ? rawAr.animType : "rise_epic",
+          camPitch: Number.isFinite(Number(rawAr.camPitch)) ? Number(rawAr.camPitch) : 18,
+          camDist: Number.isFinite(Number(rawAr.camDist)) ? Number(rawAr.camDist) : 9.5,
+          camFov: Number.isFinite(Number(rawAr.camFov)) ? Number(rawAr.camFov) : 42,
+          objX: Number.isFinite(Number(rawAr.objX)) ? Number(rawAr.objX) : 0,
+          objY: Number.isFinite(Number(rawAr.objY)) ? Number(rawAr.objY) : 1.6,
+          objScale: Number.isFinite(Number(rawAr.objScale)) ? Number(rawAr.objScale) : 1.2,
+          lightAngle: Number.isFinite(Number(rawAr.lightAngle)) ? Number(rawAr.lightAngle) : 35,
+          showGrid: rawAr.showGrid !== false,
+          assetVersion: Number(rawAr.assetVersion) || 1
+        }
+      };
+    }
+
+    function getOverlayUrl() {
+      const base = `${window.location.origin}${window.location.pathname}`;
+      return `${base}?mode=overlay`;
+    }
+
+    function abrirVentanaOverlayYoloBox() {
+      window.open(getOverlayUrl(), "YoloBoxNavidadOverlay", "width=1280,height=720");
+    }
+
+    function montarContenedoresOverlay() {
+      const tpl = document.getElementById("tplOverlayLayers");
+      if (!tpl) return;
+
+      const fullStage = document.getElementById("yoloboxOverlayStage");
+      const inlineMonitor = document.getElementById("inlinePreviewMonitor");
+
+      if (isOverlayView && fullStage && !fullStage.children.length) {
+        fullStage.appendChild(tpl.content.cloneNode(true));
+      } else if (!isOverlayView && inlineMonitor && !inlineMonitor.querySelector("[data-ar-canvas-wrap]")) {
+        inlineMonitor.appendChild(tpl.content.cloneNode(true));
+      }
+    }
+
+    function aplicarVisibilidadInsert(el, shouldShow, enterClass, exitClass, stateKey, animarEnCargaInicial = false) {
+      if (!el) return;
+      const actual = estadoVisualInsert[stateKey];
+
+      if (actual === undefined) {
+        if (shouldShow) {
+          estadoVisualInsert[stateKey] = "visible";
+          el.classList.remove("hidden", exitClass, enterClass);
+          if (animarEnCargaInicial) {
+            void el.offsetWidth;
+            el.classList.add(enterClass);
+          }
+        } else {
+          estadoVisualInsert[stateKey] = "hidden";
+          el.classList.add("hidden");
+          el.classList.remove(enterClass, exitClass);
+        }
+        return;
+      }
+
+      if (shouldShow) {
+        if (actual === "visible") return;
+        clearTimeout(exitTimers[stateKey]);
+        estadoVisualInsert[stateKey] = "visible";
+        el.classList.remove("hidden", exitClass, enterClass);
+        void el.offsetWidth;
+        el.classList.add(enterClass);
+      } else {
+        if (actual === "hidden" || actual === "exiting") return;
+        clearTimeout(exitTimers[stateKey]);
+        estadoVisualInsert[stateKey] = "exiting";
+        el.classList.remove(enterClass, exitClass);
+        void el.offsetWidth;
+        el.classList.add(exitClass);
+
+        exitTimers[stateKey] = setTimeout(() => {
+          if (estadoVisualInsert[stateKey] === "exiting") {
+            el.classList.add("hidden");
+            el.classList.remove(exitClass, enterClass);
+            estadoVisualInsert[stateKey] = "hidden";
+          }
+        }, 360);
+      }
+    }
+
+    function actualizarContenedorOverlay(rootEl, prefix, animarEnCargaInicial = false) {
+      if (!rootEl) return;
+      const inserts = cfg.inserts;
+
+      const liveTag = rootEl.querySelector("[data-ov-tag]");
+      const liveDot = rootEl.querySelector("[data-ov-dot]");
+      if (liveTag && liveDot) {
+        const textoDeseado = cfg.estado === "EN_VIVO"
+          ? (cfg.activeSlot === "backup" ? "EN VIVO · RESPALDO" : "EN VIVO")
+          : (cfg.estado === "PAUSA" ? "INTERMEDIO" : "PRÓXIMAMENTE");
+
+        if (liveTag.textContent !== textoDeseado) liveTag.textContent = textoDeseado;
+
+        const dotClassDeseada = cfg.estado === "EN_VIVO"
+          ? "w-2 h-2 rounded-full bg-[#fde047] animate-ping"
+          : "w-2 h-2 rounded-full bg-[#f5be41]";
+        if (liveDot.className !== dotClassDeseada) liveDot.className = dotClassDeseada;
+      }
+
+      aplicarVisibilidadInsert(rootEl.querySelector('[data-ov="bug"]'), inserts.bug, "fx-in-left", "fx-out-left", `${prefix}_bug`, animarEnCargaInicial);
+      aplicarVisibilidadInsert(rootEl.querySelector('[data-ov="venue"]'), inserts.venue, "fx-in-right", "fx-out-right", `${prefix}_venue`, animarEnCargaInicial);
+      aplicarVisibilidadInsert(rootEl.querySelector('[data-ov="encendido"]'), inserts.encendido, "fx-in-top", "fx-out-top", `${prefix}_encendido`, animarEnCargaInicial);
+
+      const artistaEl = rootEl.querySelector("[data-ov-artista]");
+      const artistaUpper = cfg.artistaActivo.toUpperCase();
+      if (artistaEl && artistaEl.textContent !== artistaUpper) artistaEl.textContent = artistaUpper;
+
+      aplicarVisibilidadInsert(rootEl.querySelector('[data-ov="lowerThird"]'), inserts.lowerThird, "fx-in-bottom", "fx-out-bottom", `${prefix}_lt`, animarEnCargaInicial);
+
+      const avisoLimpio = (cfg.aviso || "").trim();
+      const tieneAviso = Boolean(avisoLimpio);
+      const avisoTextEl = rootEl.querySelector("[data-ov-aviso]");
+      if (tieneAviso && avisoTextEl && avisoTextEl.textContent !== avisoLimpio) avisoTextEl.textContent = avisoLimpio;
+
+      aplicarVisibilidadInsert(rootEl.querySelector('[data-ov="aviso"]'), tieneAviso, "fx-in-right", "fx-out-right", `${prefix}_aviso`, animarEnCargaInicial);
+    }
+
+    function renderizarOverlayVisual(animarEnCargaInicial = false) {
+      if (isOverlayView) {
+        const fullStage = document.getElementById("yoloboxOverlayStage");
+        if (fullStage) {
+          fullStage.classList.remove("hidden");
+          actualizarContenedorOverlay(fullStage, "full", animarEnCargaInicial);
+        }
+      } else {
+        const inlineMonitor = document.getElementById("inlinePreviewMonitor");
+        actualizarContenedorOverlay(inlineMonitor, "inline", animarEnCargaInicial);
+      }
+      sincronizarCalibracionEscena3D();
+    }
+
+    function renderizarBotonesArtistas() {
+      const box = document.getElementById("botonesArtistasControl");
+      if (!box) return;
+      box.innerHTML = ARTISTAS_SHOW.map(nombre => {
+        const activo = cfg.artistaActivo === nombre && cfg.inserts.lowerThird;
+        return `
+          <button
+            type="button"
+            onclick="lanzarArtistaEnVivo('${nombre.replace(/'/g, "\\'")}')"
+            class="py-2 px-3 rounded-xl text-xs font-extrabold text-left truncate transition cursor-pointer border ${
+              activo
+                ? "bg-[#f5be41] text-[#1c1104] border-[#fde68a]"
+                : "bg-[#07120e] hover:bg-[#132a20] text-white border-[#f5be41]/25"
+            }"
+          >
+            ✦ ${nombre}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function sincronizarInputsSinInterferir(force = false) {
+      if (isOverlayView) return;
+
+      const setIfSafe = (id, campoKey, val) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const bloqueado = !force && (document.activeElement === el || camposEnEdicion.has(campoKey));
+        if (!bloqueado && el.value !== val) el.value = val;
+      };
+
+      document.getElementById("urlOverlayTexto").textContent = getOverlayUrl();
+      setIfSafe("inpPrimaryUrl", "primaryUrl", cfg.primaryUrl);
+      setIfSafe("inpBackupUrl", "backupUrl", cfg.backupUrl);
+      setIfSafe("inpTitulo", "titulo", cfg.titulo);
+      setIfSafe("inpAviso", "aviso", cfg.aviso);
+
+      const chkFailover = document.getElementById("chkAutoFailover");
+      if (chkFailover && (force || document.activeElement !== chkFailover)) chkFailover.checked = cfg.autoFailover;
+
+      const chkAutoHide = document.getElementById("chkAutoHideLt");
+      if (chkAutoHide && (force || document.activeElement !== chkAutoHide)) chkAutoHide.checked = cfg.autoHideLt;
+
+      const badge = document.getElementById("slotActualBadge");
+      badge.textContent = cfg.activeSlot === "backup" ? "ACTIVO: RESPALDO" : "ACTIVO: PRINCIPAL";
+      badge.className = cfg.activeSlot === "backup"
+        ? "px-2.5 py-0.5 rounded bg-[#4a3209] text-[#fde68a] border border-[#f5be41]/40 text-[11px] font-mono-num font-bold"
+        : "px-2.5 py-0.5 rounded bg-[#143d2b] text-emerald-200 border border-emerald-400/35 text-[11px] font-mono-num font-bold";
+
+      // Sincronizar UI de Realidad Aumentada 3D
+      const btnAr = document.getElementById("btnDispararAR");
+      const txtAr = document.getElementById("txtBtnDispararAR");
+      if (btnAr && txtAr) {
+        if (cfg.ar3d.active) {
+          txtAr.textContent = "Retirar Objeto 3D del Aire";
+          btnAr.className = "px-4 py-2.5 rounded-xl bg-[#9e1928] hover:bg-[#b81e30] border border-[#f5be41] text-white text-xs font-extrabold uppercase tracking-wider transition cursor-pointer shadow-lg flex items-center gap-2";
+        } else {
+          txtAr.textContent = "Lanzar Objeto 3D en Vivo";
+          btnAr.className = "px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#f5be41] to-[#d97706] hover:brightness-110 text-[#140c02] text-xs font-extrabold uppercase tracking-wider transition cursor-pointer shadow-lg flex items-center gap-2";
+        }
+      }
+
+      document.getElementById("selArStyle").value = cfg.ar3d.style;
+      document.getElementById("selArAnim").value = cfg.ar3d.animType;
+      document.getElementById("rngCamPitch").value = cfg.ar3d.camPitch;
+      document.getElementById("valCamPitch").textContent = `${cfg.ar3d.camPitch}°`;
+      document.getElementById("rngCamDist").value = cfg.ar3d.camDist;
+      document.getElementById("valCamDist").textContent = `${cfg.ar3d.camDist}m`;
+      document.getElementById("rngCamFov").value = cfg.ar3d.camFov;
+      document.getElementById("valCamFov").textContent = `${cfg.ar3d.camFov}°`;
+      document.getElementById("rngObjX").value = cfg.ar3d.objX;
+      document.getElementById("valObjX").textContent = cfg.ar3d.objX.toFixed(1);
+      document.getElementById("rngObjY").value = cfg.ar3d.objY;
+      document.getElementById("valObjY").textContent = cfg.ar3d.objY.toFixed(1);
+      document.getElementById("rngObjScale").value = cfg.ar3d.objScale;
+      document.getElementById("valObjScale").textContent = `${cfg.ar3d.objScale.toFixed(2)}x`;
+      document.getElementById("rngLightAngle").value = cfg.ar3d.lightAngle;
+      document.getElementById("valLightAngle").textContent = `${cfg.ar3d.lightAngle}°`;
+      document.getElementById("chkArGridHelper").checked = cfg.ar3d.showGrid;
+
+      renderizarBotonesArtistas();
+    }
+
+    function leerInputsHaciaCfg(limpiarEdicion = false) {
+      if (isOverlayView) return;
+      cfg = normalizarCfg({
+        ...cfg,
+        primaryUrl: document.getElementById("inpPrimaryUrl").value.trim(),
+        backupUrl: document.getElementById("inpBackupUrl").value.trim(),
+        titulo: document.getElementById("inpTitulo").value.trim(),
+        aviso: document.getElementById("inpAviso").value.trim(),
+        autoFailover: document.getElementById("chkAutoFailover").checked,
+        autoHideLt: document.getElementById("chkAutoHideLt").checked
+      });
+      if (limpiarEdicion) camposEnEdicion.clear();
+    }
+
+    function persistirYPublicar(payloadAction = "SET_CONFIG", extra = {}) {
+      cfg = normalizarCfg(cfg);
+      const snapshotJson = JSON.stringify(cfg);
+
+      try { localStorage.setItem(STORAGE_KEY, snapshotJson); } catch (e) {}
+
+      renderizarOverlayVisual(false);
+      sincronizarInputsSinInterferir(false);
+
+      if (mqttClient && mqttClient.connected) {
+        const msg = { action: payloadAction, sender: instanceId, config: cfg, ...extra, ts: Date.now() };
+        mqttClient.publish(TOPIC_CMD, JSON.stringify(msg), { qos: 0 });
+
+        if (snapshotJson !== ultimoEstadoPublicadoJson) {
+          ultimoEstadoPublicadoJson = snapshotJson;
+          mqttClient.publish(TOPIC_STATE, JSON.stringify({ sender: instanceId, ...cfg, ts: Date.now() }), { qos: 0, retain: true });
+        }
+
+        const logEl = document.getElementById("logControl");
+        if (logEl) logEl.textContent = `✦ Enviado en vivo · ${new Date().toLocaleTimeString()}`;
+      }
+    }
+
+    function programarAutoOcultarLt() {
+      clearTimeout(hideLtTimer);
+      if (cfg.autoHideLt && cfg.inserts.lowerThird) {
+        hideLtTimer = setTimeout(() => {
+          cfg = normalizarCfg({ ...cfg, inserts: { ...cfg.inserts, lowerThird: false } });
+          persistirYPublicar("SET_CONFIG");
+        }, 12000);
+      }
+    }
+
+    function lanzarArtistaEnVivo(nombreArtista) {
+      leerInputsHaciaCfg(false);
+      cfg = normalizarCfg({ ...cfg, artistaActivo: nombreArtista, inserts: { ...cfg.inserts, lowerThird: true } });
+      persistirYPublicar("SET_CONFIG");
+      programarAutoOcultarLt();
+    }
+
+    function toggleInsert(key) {
+      leerInputsHaciaCfg(false);
+      cfg = normalizarCfg({ ...cfg, inserts: { ...cfg.inserts, [key]: !cfg.inserts[key] } });
+      persistirYPublicar("SET_CONFIG");
+      if (key === "lowerThird" && cfg.inserts.lowerThird) programarAutoOcultarLt();
+    }
+
+    function ocultarTodosLosInserts() {
+      clearTimeout(hideLtTimer);
+      leerInputsHaciaCfg(false);
+      cfg = normalizarCfg({
+        ...cfg,
+        aviso: "",
+        inserts: { bug: false, venue: false, lowerThird: false, encendido: false },
+        ar3d: { ...cfg.ar3d, active: false }
+      });
+      persistirYPublicar("SET_CONFIG");
+    }
+
+    function guardarYEnviar(e) {
+      if (e) e.preventDefault();
+      leerInputsHaciaCfg(true);
+      persistirYPublicar("SET_CONFIG");
+    }
+
+    function cambiarSlotEnVivo(slot) {
+      leerInputsHaciaCfg(false);
+      cfg = normalizarCfg({ ...cfg, activeSlot: slot === "backup" ? "backup" : "primary" });
+      persistirYPublicar("SWITCH_SLOT", { slot: cfg.activeSlot });
+    }
+
+    function setEstadoEmision(nuevoEstado) {
+      leerInputsHaciaCfg(false);
+      cfg = normalizarCfg({ ...cfg, estado: nuevoEstado });
+      persistirYPublicar("SET_CONFIG");
+    }
+
+    function iniciarMqttControl() {
+      const pill = document.getElementById("mqttStatusPill");
+      if (typeof mqtt === "undefined") {
+        if (pill) pill.textContent = "Modo Local";
+        return;
+      }
+
+      const clientId = `nav_cvg_${instanceId}`;
+      mqttClient = mqtt.connect("wss://broker.emqx.io:8084/mqtt", {
+        clientId,
+        clean: true,
+        reconnectPeriod: 2000,
+        keepalive: 25
+      });
+
+      mqttClient.on("connect", () => {
+        if (pill) {
+          pill.textContent = "MQTT Conectado";
+          pill.className = "px-3 py-1.5 rounded-full bg-[#143d2b] border border-emerald-400/45 text-emerald-200 text-xs font-bold font-mono-num";
+        }
+        mqttClient.subscribe(TOPIC_CMD);
+        mqttClient.subscribe(TOPIC_STATE);
+      });
+
+      mqttClient.on("reconnect", () => {
+        if (pill) {
+          pill.textContent = "Reconectando...";
+          pill.className = "px-3 py-1.5 rounded-full bg-[#4a3209] border border-[#f5be41]/45 text-[#fde68a] text-xs font-bold font-mono-num";
+        }
+      });
+
+      mqttClient.on("message", (topic, message) => {
+        let data = null;
+        try { data = JSON.parse(message.toString()); } catch (e) { return; }
+        if (!data || data.sender === instanceId) return;
+
+        const rawIncoming = data.config || (data.ts ? data : null);
+        if (!rawIncoming) return;
+
+        const normalizada = normalizarCfg(rawIncoming);
+        const entranteJson = JSON.stringify(normalizada);
+        const actualJson = JSON.stringify(cfg);
+
+        if (entranteJson === actualJson) return;
+
+        cfg = normalizada;
+        ultimoEstadoPublicadoJson = entranteJson;
+
+        try { localStorage.setItem(STORAGE_KEY, entranteJson); } catch (e) {}
+        renderizarOverlayVisual(false);
+        sincronizarInputsSinInterferir(false);
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        cfg = raw ? normalizarCfg(JSON.parse(raw)) : normalizarCfg(cfg);
+      } catch (e) {
+        cfg = normalizarCfg(cfg);
+      }
+
+      ultimoEstadoPublicadoJson = JSON.stringify(cfg);
+      montarContenedoresOverlay();
+      inicializarMotorAR3D();
+
+      if (isOverlayView) {
+        document.body.classList.add("overlay-mode");
+        document.getElementById("controlConsole").classList.add("hidden");
+        renderizarOverlayVisual(true);
+      } else {
+        sincronizarInputsSinInterferir(true);
+        renderizarOverlayVisual(true);
+      }
+
+      iniciarMqttControl();
+    });
+  </script>
+</body>
+</html>
