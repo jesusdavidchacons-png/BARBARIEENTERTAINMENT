@@ -61,6 +61,12 @@
     .poster-frame {
       box-shadow: 0 28px 60px -18px rgba(28, 27, 24, 0.25), 0 0 0 1px rgba(184, 146, 74, 0.25);
     }
+
+    .scene-pill.active {
+      background-color: var(--ink-primary);
+      color: #FFFFFF;
+      border-color: var(--ink-primary);
+    }
   </style>
 </head>
 <body class="selection:bg-[#B8924A]/20 selection:text-[#1C1B18]">
@@ -86,7 +92,7 @@
     </div>
   </header>
 
-  <!-- 1. PORTADA CON PÓSTER OFICIAL -->
+  <!-- 1. PORTADA CON VIDEO (portadanavidad.mp4) Y RESPALDO DE PÓSTER -->
   <section class="py-16 md:py-24 px-6 border-b border-[#E5DFD5]">
     <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
       
@@ -126,18 +132,29 @@
         </div>
       </div>
 
-      <!-- Columna Póster Oficial (3:4) -->
+      <!-- Columna Portada con portadanavidad.mp4 -->
       <div class="lg:col-span-5 flex flex-col items-center">
-        <div class="w-full max-w-[380px] rounded-2xl overflow-hidden poster-frame bg-[#1C1B18]">
-          <!-- Guarda tu póster como poster.jpg en la misma carpeta -->
-          <img 
-            src="poster.jpg" 
-            alt="Póster oficial Llegamos y seguimos — Abrazo familiar con los colores del tricolor venezolano" 
+        <div class="w-full max-w-[380px] rounded-2xl overflow-hidden poster-frame bg-[#141311] relative">
+          <video
+            id="cover-video"
+            src="portadanavidad.mp4"
+            poster="posternavidad.png"
+            autoplay
+            muted
+            loop
+            playsinline
             class="w-full aspect-[3/4] object-cover block"
-          />
+          ></video>
+          <button
+            onclick="toggleCoverSound()"
+            id="cover-sound-btn"
+            class="absolute bottom-3.5 right-3.5 bg-[#1C1B18]/80 hover:bg-[#1C1B18] text-white text-xs font-medium px-3.5 py-1.5 rounded-full backdrop-blur-sm transition-all"
+          >
+            Activar sonido
+          </button>
         </div>
         <p class="mt-4 text-xs text-center text-[#524F48] max-w-[340px] leading-relaxed">
-          <span class="font-semibold text-[#1C1B18]">Key Visual Oficial:</span> El abrazo familiar como síntesis de país, vistiendo con sutileza los tres colores de nuestra bandera.
+          <span class="font-semibold text-[#1C1B18]">Portada Audiovisual:</span> Apertura con <span class="font-medium">portadanavidad.mp4</span> y el abrazo familiar como síntesis de país, vistiendo con sutileza los tres colores de nuestra bandera.
         </p>
       </div>
 
@@ -216,14 +233,14 @@
         <div class="card-editorial rounded-2xl p-8 md:p-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
           <div class="md:col-span-3">
             <span class="text-xs font-bold tracking-widest uppercase text-[#947232] block">Acto 01</span>
-            <span class="font-editorial text-3xl font-semibold text-[#1C1B18]">00:00 — 00:15</span>
+            <span class="font-editorial text-3xl font-semibold text-[#1C1B18]">00:00 — 00:20</span>
           </div>
           <div class="md:col-span-9 space-y-2">
             <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-[#1C1B18]">
               El pulso de todos
             </h3>
             <p class="text-base sm:text-lg leading-relaxed text-[#524F48]">
-              Planos amplios y vibrantes de un estadio de béisbol nocturno, un concierto multitudinario y galerías comerciales llenas de vida en diciembre. Cuerpos en sincronía que reflejan un país activo, unido y celebrando.
+              Planos generales y medios de un estadio de béisbol, un concierto masivo y un espacio comercial saturado, capturando cuerpos en sincronía y un ambiente sonoro denso que se corta en seco al llegar al segundo veinte.
             </p>
           </div>
         </div>
@@ -232,14 +249,14 @@
         <div class="card-editorial rounded-2xl p-8 md:p-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-start border-l-4 border-l-[#B8924A]">
           <div class="md:col-span-3">
             <span class="text-xs font-bold tracking-widest uppercase text-[#947232] block">Acto 02 · El Giro</span>
-            <span class="font-editorial text-3xl font-semibold text-[#1C1B18]">00:15 — 00:34</span>
+            <span class="font-editorial text-3xl font-semibold text-[#1C1B18]">00:20 — 00:36</span>
           </div>
           <div class="md:col-span-9 space-y-2">
             <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-[#1C1B18]">
               La pausa y la acción resuelta
             </h3>
             <p class="text-base sm:text-lg leading-relaxed text-[#524F48]">
-              Un corte preciso estrecha la mirada sobre un padre y su hija saliendo de la zona de compras con bolsas y cajas para la familia. Esquivan con agilidad la acera concurrida, guardan todo en el vehículo y se incorporan con serenidad al tráfico nocturno iluminado.
+              A partir de ese corte, el foco se estrecha en la acción física y la determinación: el protagonista sale de la zona de compras acompañado de su hija, cargando bolsas y cajas para su familia; esquivan con agilidad la acera concurrida, acomodan la carga en el vehículo, suben al auto, arrancan y se integran al tráfico nocturno de diciembre.
             </p>
           </div>
         </div>
@@ -248,14 +265,14 @@
         <div class="card-editorial rounded-2xl p-8 md:p-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
           <div class="md:col-span-3">
             <span class="text-xs font-bold tracking-widest uppercase text-[#947232] block">Acto 03 · Cierre</span>
-            <span class="font-editorial text-3xl font-semibold text-[#1C1B18]">00:34 — 00:45</span>
+            <span class="font-editorial text-3xl font-semibold text-[#1C1B18]">00:36 — 00:45</span>
           </div>
           <div class="md:col-span-9 space-y-2">
             <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-[#1C1B18]">
-              La mesa encendida y el encuentro
+              La llegada a casa y el cierre compartido (08 y 09)
             </h3>
             <p class="text-base sm:text-lg leading-relaxed text-[#524F48]">
-              Al cruzar la puerta de casa, la ciudad se vuelve calidez familiar: la familia reunida alrededor de la mesa preparando las hallacas tradicionales. Antes de fundir a negro, la voz sobria del protagonista sella el mensaje: <span class="font-semibold text-[#1C1B18]">“Llegamos y seguimos.”</span>
+              Llegan a casa en una noche encendida con fachada iluminada y adornos navideños, dando paso a la parte final compartida (escenas 08 y 09): preparan hallacas en familia entre luces cálidas y se dan un abrazo antes de que la voz en off cierre sobre negro: <span class="font-semibold text-[#1C1B18]">“Llegamos y seguimos.”</span>
             </p>
           </div>
         </div>
@@ -263,84 +280,104 @@
     </div>
   </section>
 
-  <!-- 4. GUION VISUAL (STORYBOARD CINEMATOGRÁFICO DE 8 ESCENAS) -->
+  <!-- 4. GUION VISUAL (STORYBOARD INTERACTIVO 1.mp4 – 9.mp4 + LÁMINA COMPLETA) -->
   <section id="storyboard" class="py-20 px-6 border-b border-[#E5DFD5]">
     <div class="max-w-5xl mx-auto">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
         <div class="max-w-2xl">
           <p class="text-xs font-semibold tracking-[0.2em] uppercase text-[#947232] mb-3">
             03 · Guion Visual (Storyboard)
           </p>
           <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-[#1C1B18] leading-tight">
-            Secuencia cinematográfica cuadro a cuadro
+            Secuencia cinematográfica escena por escena
           </h2>
+          <p class="mt-3 text-base text-[#524F48] leading-relaxed">
+            Avanza por cada clip (<span class="font-medium text-[#1C1B18]">1.mp4</span> a <span class="font-medium text-[#1C1B18]">9.mp4</span>) para ver la toma y leer por qué se construye así según la sinopsis.
+          </p>
         </div>
-        <button onclick="openLightbox()" class="btn-outline text-sm font-semibold px-5 py-2.5 rounded-full self-start md:self-auto">
+        <div class="flex flex-wrap gap-3">
+          <button onclick="prevScene()" class="btn-outline text-sm font-semibold px-4 py-2.5 rounded-full">
+            ← Anterior
+          </button>
+          <button onclick="nextScene()" class="btn-gold text-sm font-semibold px-5 py-2.5 rounded-full">
+            Siguiente escena →
+          </button>
+        </div>
+      </div>
+
+      <!-- Selectores 01 a 09 -->
+      <div id="scene-pills" class="flex flex-wrap gap-2 mb-6"></div>
+
+      <!-- Visor Interactivo de Escena -->
+      <div class="card-editorial rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 mb-12">
+        <div class="lg:col-span-7 bg-[#141311] flex flex-col justify-between">
+          <div class="aspect-video w-full bg-black">
+            <video
+              id="main-scene-video"
+              src="1.mp4"
+              controls
+              autoplay
+              muted
+              loop
+              playsinline
+              class="w-full h-full object-cover"
+            ></video>
+          </div>
+          <div class="px-5 py-3 bg-[#1C1B18] text-white/80 text-xs flex items-center justify-between gap-2">
+            <span>Clip: <strong id="active-filename" class="text-[#E6C582]">1.mp4</strong> · <span id="active-counter">1 / 9</span></span>
+            <button onclick="toggleMuteMain()" id="mute-toggle-btn" class="underline hover:text-white">
+              Activar sonido del clip
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 p-7 sm:p-8 flex flex-col justify-between bg-white space-y-5">
+          <div class="space-y-3">
+            <span id="active-badge" class="inline-block text-xs font-bold tracking-widest uppercase text-[#947232] bg-[#F3EFE8] px-3 py-1 rounded-full">
+              Escena 01
+            </span>
+            <h3 id="active-title" class="font-editorial text-3xl font-semibold text-[#1C1B18] leading-tight">
+              Estadio de béisbol
+            </h3>
+            <p id="active-desc" class="text-sm sm:text-base text-[#524F48] leading-relaxed">
+              Planos generales y medios de un estadio lleno que capturan cuerpos en sincronía y ambiente sonoro denso.
+            </p>
+            <div class="pt-3 border-t border-[#E5DFD5]">
+              <p class="text-xs font-bold uppercase tracking-wider text-[#947232] mb-1.5">
+                ¿Por qué la toma?
+              </p>
+              <p id="active-why" class="text-sm text-[#1C1B18] bg-[#FAF9F6] border border-[#E5DFD5] rounded-xl p-3.5 leading-relaxed">
+                Establece el pulso colectivo inicial del país antes de estrechar el foco hacia la historia del padre y su hija.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grilla de las 9 Escenas con Preview al Pasar el Cursor -->
+      <div id="scenes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-14"></div>
+
+      <!-- Lámina General del Storyboard -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5 pt-6 border-t border-[#E5DFD5]">
+        <div>
+          <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-[#1C1B18]">
+            Lámina de referencia visual
+          </h3>
+          <p class="text-sm text-[#524F48]">Vista panorámica de conjunto para revisión rápida.</p>
+        </div>
+        <button onclick="openLightbox()" class="btn-outline text-sm font-semibold px-5 py-2.5 rounded-full self-start sm:self-auto">
           Ampliar lámina completa
         </button>
       </div>
 
-      <!-- Lámina Visual del Storyboard -->
-      <div class="card-editorial rounded-2xl overflow-hidden p-3 sm:p-5 bg-white mb-10">
-        <!-- Guarda tu storyboard mejorado como storyboard.jpg en la misma carpeta -->
+      <div class="card-editorial rounded-2xl overflow-hidden p-3 sm:p-5 bg-white">
         <img 
           id="storyboard-img"
           src="storyboard.jpg" 
-          alt="Storyboard cinematográfico de 8 escenas de Llegamos y seguimos" 
+          alt="Storyboard cinematográfico de Llegamos y seguimos" 
           onclick="openLightbox()"
           class="w-full h-auto rounded-xl cursor-zoom-in block"
         />
-      </div>
-
-      <!-- Desglose limpio de las 8 escenas -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="bg-white border border-[#E5DFD5] rounded-xl p-5">
-          <span class="text-xs font-bold text-[#947232] tracking-wider uppercase">01 · 00:00–00:05</span>
-          <h4 class="font-editorial text-xl font-semibold text-[#1C1B18] mt-1">Estadio de Béisbol</h4>
-          <p class="text-sm text-[#524F48] mt-1.5 leading-relaxed">Panorámica rítmica nocturna. El pulso colectivo de la afición celebrando.</p>
-        </div>
-
-        <div class="bg-white border border-[#E5DFD5] rounded-xl p-5">
-          <span class="text-xs font-bold text-[#947232] tracking-wider uppercase">02 · 00:05–00:10</span>
-          <h4 class="font-editorial text-xl font-semibold text-[#1C1B18] mt-1">Concierto Masivo</h4>
-          <p class="text-sm text-[#524F48] mt-1.5 leading-relaxed">Cámara en mano entre el público. Energía compartida y luces de celebración.</p>
-        </div>
-
-        <div class="bg-white border border-[#E5DFD5] rounded-xl p-5">
-          <span class="text-xs font-bold text-[#947232] tracking-wider uppercase">03 · 00:10–00:15</span>
-          <h4 class="font-editorial text-xl font-semibold text-[#1C1B18] mt-1">Centro Comercial</h4>
-          <p class="text-sm text-[#524F48] mt-1.5 leading-relaxed">Corte seco en el segundo 15. Entran en foco padre e hija con sus compras.</p>
-        </div>
-
-        <div class="bg-white border border-[#E5DFD5] rounded-xl p-5">
-          <span class="text-xs font-bold text-[#947232] tracking-wider uppercase">04 · 00:15–00:20</span>
-          <h4 class="font-editorial text-xl font-semibold text-[#1C1B18] mt-1">Acera y Salida</h4>
-          <p class="text-sm text-[#524F48] mt-1.5 leading-relaxed">Avance decidido por la acera concurrida de diciembre llevando las cajas.</p>
-        </div>
-
-        <div class="bg-white border border-[#E5DFD5] rounded-xl p-5">
-          <span class="text-xs font-bold text-[#947232] tracking-wider uppercase">05 · 00:20–00:26</span>
-          <h4 class="font-editorial text-xl font-semibold text-[#1C1B18] mt-1">Carga del Vehículo</h4>
-          <p class="text-sm text-[#524F48] mt-1.5 leading-relaxed">El padre acomoda las compras en el maletero mientras su hija sube al auto.</p>
-        </div>
-
-        <div class="bg-white border border-[#E5DFD5] rounded-xl p-5">
-          <span class="text-xs font-bold text-[#947232] tracking-wider uppercase">06 · 00:26–00:34</span>
-          <h4 class="font-editorial text-xl font-semibold text-[#1C1B18] mt-1">Recorrido en Auto</h4>
-          <p class="text-sm text-[#524F48] mt-1.5 leading-relaxed">Trayecto nocturno con aplomo atravesando la ciudad iluminada de diciembre.</p>
-        </div>
-
-        <div class="bg-white border border-[#E5DFD5] rounded-xl p-5">
-          <span class="text-xs font-bold text-[#947232] tracking-wider uppercase">07 · 00:34–00:40</span>
-          <h4 class="font-editorial text-xl font-semibold text-[#1C1B18] mt-1">Llegada a Casa</h4>
-          <p class="text-sm text-[#524F48] mt-1.5 leading-relaxed">Recepción cálida en la entrada del hogar con la satisfacción del deber cumplido.</p>
-        </div>
-
-        <div class="bg-white border border-[#E5DFD5] rounded-xl p-5">
-          <span class="text-xs font-bold text-[#947232] tracking-wider uppercase">08 · 00:40–00:45</span>
-          <h4 class="font-editorial text-xl font-semibold text-[#1C1B18] mt-1">Preparando Hallacas</h4>
-          <p class="text-sm text-[#524F48] mt-1.5 leading-relaxed">Encuentro familiar alrededor de la mesa. Voz en off: “Llegamos y seguimos.”</p>
-        </div>
       </div>
     </div>
   </section>
@@ -514,6 +551,175 @@
   </div>
 
   <script>
+    const SCENES = [
+      {
+        num: "01",
+        file: "1.mp4",
+        tag: "Escena 01 · Pulso Colectivo",
+        title: "Estadio de béisbol",
+        desc: "Planos generales y medios de un estadio repleto que capturan cuerpos en sincronía y un ambiente sonoro denso.",
+        why: "Abre con la vitalidad colectiva y el ánimo compartido de un país que celebra en comunidad antes de pasar a lo íntimo."
+      },
+      {
+        num: "02",
+        file: "2.mp4",
+        tag: "Escena 02 · Pulso Colectivo",
+        title: "Concierto masivo",
+        desc: "Planos generales y medios de una multitud en movimiento rítmico dentro del primer bloque de veinte segundos.",
+        why: "Sostiene la energía colectiva y el pulso rítmico que construyen el contraste previo al corte seco del segundo veinte."
+      },
+      {
+        num: "03",
+        file: "3.mp4",
+        tag: "Escena 03 · Pulso Colectivo",
+        title: "Espacio comercial saturado",
+        desc: "Movimiento constante en un espacio comercial activo de diciembre hasta el corte en seco al llegar al segundo veinte.",
+        why: "Conecta la dinámica social con la actividad económica y comercial real de fin de año antes del quiebre sonoro y visual."
+      },
+      {
+        num: "04",
+        file: "4.mp4",
+        tag: "Escena 04 · Corte y Acción",
+        title: "Salida de compras con su hija",
+        desc: "Tras el corte en seco al segundo veinte, el padre sale de la zona de compras junto a su hija cargando bolsas y cajas para su familia.",
+        why: "Estrecha el foco hacia la determinación individual y el esfuerzo concreto de cumplir con el hogar."
+      },
+      {
+        num: "05",
+        file: "5.mp4",
+        tag: "Escena 05 · Corte y Acción",
+        title: "Acera concurrida y carga al vehículo",
+        desc: "Padre e hija esquivan con agilidad el flujo peatonal en una acera concurrida y acomodan las bolsas y cajas en el vehículo.",
+        why: "Refleja resolución y agilidad en medio de la calle real, evitando poses artificiales y mostrando acción directa."
+      },
+      {
+        num: "06",
+        file: "6.mp4",
+        tag: "Escena 06 · Tráfico Nocturno",
+        title: "Arranque y recorrido en la ciudad",
+        desc: "Suben al auto, arrancan y se integran al tráfico nocturno de diciembre entre motos, peatones y locales iluminados.",
+        why: "Inserta el trayecto familiar dentro de una ciudad activa que sigue trabajando y avanzando en positivo de noche."
+      },
+      {
+        num: "07",
+        file: "7.mp4",
+        tag: "Escena 07 · Llegada a Casa",
+        title: "Llegada a casa en noche encendida",
+        desc: "Padre e hija llegan a casa en una noche encendida, frente a una fachada iluminada con adornos navideños.",
+        why: "Marca el paso del movimiento urbano hacia la calidez y el vínculo del hogar en temporada decembrina."
+      },
+      {
+        num: "08",
+        file: "8.mp4",
+        tag: "Escena 08 · Cierre Compartido (8 y 9)",
+        title: "Preparando hallacas en familia",
+        desc: "Parte 1 del cierre compartido (08 y 09): encuentro familiar alrededor de la preparación de hallacas entre luces cálidas y adornos navideños.",
+        why: "Ancla el final en una tradición familiar venezolana compartida, mostrando continuidad y afecto en el hogar."
+      },
+      {
+        num: "09",
+        file: "9.mp4",
+        tag: "Escena 09 · Cierre Compartido (8 y 9)",
+        title: "Abrazo en familia y cierre con voz en off",
+        desc: "Parte 2 del cierre compartido (08 y 09): abrazo en familia con los colores del tricolor y voz en off antes del corte a negro: “Llegamos y seguimos.”",
+        why: "Sella la narrativa con emoción sobria y convicción de futuro, resumiendo el avance de un año y el impulso que continúa."
+      }
+    ];
+
+    let currentSceneIdx = 0;
+
+    function toggleCoverSound() {
+      const vid = document.getElementById('cover-video');
+      const btn = document.getElementById('cover-sound-btn');
+      vid.muted = !vid.muted;
+      btn.innerText = vid.muted ? 'Activar sonido' : 'Silenciar';
+    }
+
+    function renderPills() {
+      const el = document.getElementById('scene-pills');
+      el.innerHTML = SCENES.map((s, i) => `
+        <button
+          onclick="selectScene(${i})"
+          class="scene-pill px-3.5 py-2 rounded-full text-xs font-semibold border border-[#D8D0C3] bg-white text-[#1C1B18] transition-all ${i === currentSceneIdx ? 'active' : 'hover:border-[#1C1B18]'}"
+        >
+          ${s.num} · ${s.file}
+        </button>
+      `).join('');
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById('scenes-grid');
+      grid.innerHTML = SCENES.map((s, i) => `
+        <article
+          onclick="selectScene(${i})"
+          onmouseenter="hoverPlay(this, true)"
+          onmouseleave="hoverPlay(this, false)"
+          class="card-editorial rounded-2xl overflow-hidden cursor-pointer flex flex-col justify-between transition-all ${i === currentSceneIdx ? 'ring-2 ring-[#B8924A]' : 'hover:border-[#B8924A]'}"
+        >
+          <div>
+            <div class="aspect-video bg-[#141311] relative overflow-hidden">
+              <video
+                src="${s.file}"
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                class="scene-thumb-video w-full h-full object-cover"
+              ></video>
+              <span class="absolute top-3 left-3 bg-[#1C1B18]/85 text-white text-[11px] font-bold px-2.5 py-1 rounded-full">
+                Escena ${s.num} · ${s.file}
+              </span>
+            </div>
+            <div class="p-5 space-y-1.5">
+              <h4 class="font-editorial text-2xl font-semibold text-[#1C1B18]">${s.title}</h4>
+              <p class="text-xs text-[#524F48] leading-relaxed">${s.desc}</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-2 border-t border-[#F0ECE4]">
+            <p class="text-xs text-[#1C1B18] leading-relaxed">
+              <strong class="text-[#947232]">Por qué la toma:</strong> ${s.why}
+            </p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function hoverPlay(card, play) {
+      const v = card.querySelector('video.scene-thumb-video');
+      if (!v) return;
+      if (play) v.play().catch(() => {});
+      else v.pause();
+    }
+
+    function selectScene(idx) {
+      currentSceneIdx = (idx + SCENES.length) % SCENES.length;
+      const s = SCENES[currentSceneIdx];
+
+      const mainVid = document.getElementById('main-scene-video');
+      mainVid.src = s.file;
+      mainVid.play().catch(() => {});
+
+      document.getElementById('active-filename').innerText = s.file;
+      document.getElementById('active-counter').innerText = `${currentSceneIdx + 1} / ${SCENES.length}`;
+      document.getElementById('active-badge').innerText = s.tag;
+      document.getElementById('active-title').innerText = s.title;
+      document.getElementById('active-desc').innerText = s.desc;
+      document.getElementById('active-why').innerText = s.why;
+
+      renderPills();
+      renderGrid();
+    }
+
+    function nextScene() { selectScene(currentSceneIdx + 1); }
+    function prevScene() { selectScene(currentSceneIdx - 1); }
+
+    function toggleMuteMain() {
+      const v = document.getElementById('main-scene-video');
+      const b = document.getElementById('mute-toggle-btn');
+      v.muted = !v.muted;
+      b.innerText = v.muted ? 'Activar sonido del clip' : 'Silenciar clip';
+    }
+
     function openModal() {
       document.getElementById('modal-form-view').classList.remove('hidden');
       document.getElementById('modal-success-view').classList.add('hidden');
@@ -552,7 +758,7 @@ Título: "Llegamos y seguimos"
 Casa Productora: Barbarie Entertainment
 
 Sinopsis:
-Spot cinematográfico que construye una transición visual y rítmica entre el pulso colectivo de las multitudes (estadio de béisbol, concierto masivo y centro comercial) y el avance resuelto de un padre y su hija cargando compras navideñas para su familia. Tras recorrer la ciudad encendida de diciembre, llegan al calor del hogar para preparar hallacas en familia, cerrando con la voz en off: "Llegamos y seguimos."`;
+Spot que construye una transición visual, rítmica y sonora entre el pulso colectivo de las multitudes y el avance resuelto de un padre y su hija dentro de su entorno cotidiano. Durante los primeros veinte segundos, encadena planos generales y medios de un estadio de béisbol, un concierto masivo y un espacio comercial saturado, con un ambiente sonoro denso que se corta en seco al llegar al segundo veinte. A partir de ese corte, el protagonista sale de la zona de compras con su hija cargando bolsas y cajas para su familia, esquivan la acera concurrida, cargan el vehículo, suben al auto, arrancan y recorren el tráfico nocturno de diciembre hasta llegar a casa con adornos navideños. En la parte final compartida (08 y 09) preparan hallacas en familia y se dan un abrazo, cerrando con la voz en off antes del corte a negro: "Llegamos y seguimos."`;
 
       navigator.clipboard.writeText(text).then(() => {
         const btn = document.getElementById('copy-btn');
@@ -561,6 +767,11 @@ Spot cinematográfico que construye una transición visual y rítmica entre el p
         setTimeout(() => { btn.innerText = original; }, 2500);
       });
     }
+
+    renderPills();
+    renderGrid();
+    document.getElementById('cover-video').play().catch(() => {});
+    document.getElementById('main-scene-video').play().catch(() => {});
   </script>
 </body>
 </html>
