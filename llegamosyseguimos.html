@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Llegamos y seguimos — Propuesta Audiovisual | Marca País Venezuela</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-ivory: #FAF9F6;
+      --bg-sand: #F3EFE8;
+      --ink-primary: #1C1B18;
+      --ink-secondary: #524F48;
+      --gold-accent: #B8924A;
+      --gold-dark: #947232;
+      --border-soft: #E5DFD5;
+    }
+
+    body {
+      background-color: var(--bg-ivory);
+      color: var(--ink-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .btn-gold {
+      background-color: var(--gold-accent);
+      color: #FFFFFF;
+      transition: all 0.25s ease;
+    }
+    .btn-gold:hover {
+      background-color: var(--gold-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 25px -8px rgba(148, 114, 50, 0.45);
+    }
+
+    .btn-outline {
+      border: 1px solid #C9C1B3;
+      color: var(--ink-primary);
+      background-color: transparent;
+      transition: all 0.25s ease;
+    }
+    .btn-outline:hover {
+      border-color: var(--ink-primary);
+      background-color: rgba(28, 27, 24, 0.04);
+    }
+
+    .card-editorial {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 12px 32px -16px rgba(28, 27, 24, 0.08);
+    }
+
+    .poster-frame {
+      box-shadow: 0 28px 60px -18px rgba(28, 27, 24, 0.25), 0 0 0 1px rgba(184, 146, 74, 0.25);
+    }
+  </style>
+</head>
+<body class="selection:bg-[#B8924A]/20 selection:text-[#1C1B18]">
+
+  <!-- Navegación Superior Limpia -->
+  <header class="sticky top-0 z-40 bg-[#FAF9F6]/95 backdrop-blur-md border-b border-[#E5DFD5]">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#B8924A]"></span>
+        <span class="text-xs font-semibold tracking-[0.2em] uppercase text-[#524F48]">
+          Marca País Venezuela · Diciembre 2026
+        </span>
+      </div>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-[#524F48]">
+        <a href="#proposito" class="hover:text-[#1C1B18] transition-colors">El Propósito</a>
+        <a href="#historia" class="hover:text-[#1C1B18] transition-colors">La Historia</a>
+        <a href="#storyboard" class="hover:text-[#1C1B18] transition-colors">Guion Visual</a>
+        <a href="#entregables" class="hover:text-[#1C1B18] transition-colors">Entregables</a>
+      </nav>
+      <button onclick="openModal()" class="btn-gold text-sm font-semibold px-5 py-2.5 rounded-full">
+        Aprobar Propuesta
+      </button>
+    </div>
+  </header>
+
+  <!-- 1. PORTADA CON PÓSTER OFICIAL -->
+  <section class="py-16 md:py-24 px-6 border-b border-[#E5DFD5]">
+    <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+      
+      <!-- Columna Narrativa -->
+      <div class="lg:col-span-7 space-y-7">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#F3EFE8] border border-[#E5DFD5]">
+          <span class="text-xs font-semibold tracking-widest uppercase text-[#947232]">
+            Dossier Ejecutivo · Campaña de Fin de Año
+          </span>
+        </div>
+
+        <h1 class="font-editorial text-5xl sm:text-6xl md:text-7xl font-semibold leading-[1.04] tracking-tight text-[#1C1B18]">
+          “Llegamos y seguimos”
+        </h1>
+
+        <p class="text-lg sm:text-xl leading-relaxed text-[#524F48] max-w-xl">
+          Una pieza audiovisual cinematográfica para cerrar 2026 con verdad, elegancia y emoción genuina: el retrato de un país que trabajó todo el año, cumple con los suyos y avanza con la frente en alto hacia el nuevo año.
+        </p>
+
+        <div class="pt-2 flex flex-wrap items-center gap-4">
+          <a href="#historia" class="btn-gold text-base font-semibold px-7 py-3.5 rounded-full">
+            Leer la historia
+          </a>
+          <a href="#storyboard" class="btn-outline text-base font-semibold px-7 py-3.5 rounded-full">
+            Ver storyboard
+          </a>
+        </div>
+
+        <div class="pt-4 border-t border-[#E5DFD5] flex flex-wrap items-center gap-6 text-sm text-[#524F48]">
+          <div>
+            <span class="font-semibold text-[#1C1B18]">Duración:</span> 45" – 60" Cine y TV
+          </div>
+          <span class="text-[#C9C1B3]">•</span>
+          <div>
+            <span class="font-semibold text-[#1C1B18]">Tono:</span> Observacional, cálido y humano
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna Póster Oficial (3:4) -->
+      <div class="lg:col-span-5 flex flex-col items-center">
+        <div class="w-full max-w-[380px] rounded-2xl overflow-hidden poster-frame bg-[#1C1B18]">
+          <!-- Guarda tu póster como poster.jpg en la misma carpeta -->
+          <img 
+            src="poster.jpg" 
+            alt="Póster oficial Llegamos y seguimos — Abrazo familiar con los colores del tricolor venezolano" 
+            class="w-full aspect-[3/4] object-cover block"
+          />
+        </div>
+        <p class="mt-4 text-xs text-center text-[#524F48] max-w-[340px] leading-relaxed">
+          <span class="font-semibold text-[#1C1B18]">Key Visual Oficial:</span> El abrazo familiar como síntesis de país, vistiendo con sutileza los tres colores de nuestra bandera.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 2. EL PROPÓSITO -->
+  <section id="proposito" class="py-20 px-6 border-b border-[#E5DFD5]">
+    <div class="max-w-5xl mx-auto">
+      <div class="max-w-2xl mb-14">
+        <p class="text-xs font-semibold tracking-[0.2em] uppercase text-[#947232] mb-3">
+          01 · Visión Estratégica
+        </p>
+        <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-[#1C1B18] leading-tight">
+          Por qué esta historia conecta hoy con Venezuela
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <div class="card-editorial rounded-2xl p-8 space-y-4">
+          <div class="w-10 h-10 rounded-full bg-[#F3EFE8] flex items-center justify-center font-editorial text-xl font-bold text-[#947232]">
+            I
+          </div>
+          <h3 class="font-editorial text-2xl font-semibold text-[#1C1B18]">
+            Verdad sin clichés
+          </h3>
+          <p class="text-base leading-relaxed text-[#524F48]">
+            Se aleja de las postales navideñas artificiales para mostrar la calle real: gente activa, comercio en movimiento y esfuerzo tangible que genera confianza inmediata.
+          </p>
+        </div>
+
+        <div class="card-editorial rounded-2xl p-8 space-y-4">
+          <div class="w-10 h-10 rounded-full bg-[#F3EFE8] flex items-center justify-center font-editorial text-xl font-bold text-[#947232]">
+            II
+          </div>
+          <h3 class="font-editorial text-2xl font-semibold text-[#1C1B18]">
+            Orgullo cotidiano
+          </h3>
+          <p class="text-base leading-relaxed text-[#524F48]">
+            Dignifica el mérito de cada venezolano que sostiene su hogar, celebra sus logros en comunidad y vuelve a casa con lo necesario para compartir en familia.
+          </p>
+        </div>
+
+        <div class="card-editorial rounded-2xl p-8 space-y-4">
+          <div class="w-10 h-10 rounded-full bg-[#F3EFE8] flex items-center justify-center font-editorial text-xl font-bold text-[#947232]">
+            III
+          </div>
+          <h3 class="font-editorial text-2xl font-semibold text-[#1C1B18]">
+            Mensaje de continuidad
+          </h3>
+          <p class="text-base leading-relaxed text-[#524F48]">
+            Tras un 2026 exigente, la frase <span class="italic font-medium text-[#1C1B18]">“Llegamos y seguimos”</span> resume resiliencia, recuperación económica y determinación de futuro.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. LA HISTORIA EN 3 ACTOS -->
+  <section id="historia" class="py-20 px-6 bg-[#F3EFE8]/65 border-b border-[#E5DFD5]">
+    <div class="max-w-5xl mx-auto">
+      <div class="max-w-2xl mb-14">
+        <p class="text-xs font-semibold tracking-[0.2em] uppercase text-[#947232] mb-3">
+          02 · Estructura Narrativa
+        </p>
+        <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-[#1C1B18] leading-tight">
+          El relato paso a paso
+        </h2>
+        <p class="mt-4 text-base sm:text-lg text-[#524F48] leading-relaxed">
+          Un recorrido visual que parte de la energía colectiva del país y aterriza en la intimidad luminosa del hogar venezolano.
+        </p>
+      </div>
+
+      <div class="space-y-6">
+        <!-- Acto 1 -->
+        <div class="card-editorial rounded-2xl p-8 md:p-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          <div class="md:col-span-3">
+            <span class="text-xs font-bold tracking-widest uppercase text-[#947232] block">Acto 01</span>
+            <span class="font-editorial text-3xl font-semibold text-[#1C1B18]">00:00 — 00:15</span>
+          </div>
+          <div class="md:col-span-9 space-y-2">
+            <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-[#1C1B18]">
+              El pulso de todos
+            </h3>
+            <p class="text-base sm:text-lg leading-relaxed text-[#524F48]">
+              Planos amplios y vibrantes de un estadio de béisbol nocturno, un concierto multitudinario y galerías comerciales llenas de vida en diciembre. Cuerpos en sincronía que reflejan un país activo, unido y celebrando.
+            </p>
+          </div>
+        </div>
+
+        <!-- Acto 2 -->
+        <div class="card-editorial rounded-2xl p-8 md:p-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-start border-l-4 border-l-[#B8924A]">
+          <div class="md:col-span-3">
+            <span class="text-xs font-bold tracking-widest uppercase text-[#947232] block">Acto 02 · El Giro</span>
+            <span class="font-editorial text-3xl font-semibold text-[#1C1B18]">00:15 — 00:34</span>
+          </div>
+          <div class="md:col-span-9 space-y-2">
+            <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-[#1C1B18]">
+              La pausa y la acción resuelta
+            </h3>
+            <p class="text-base sm:text-lg leading-relaxed text-[#524F48]">
+              Un corte preciso estrecha la mirada sobre un padre y su hija saliendo de la zona de compras con bolsas y cajas para la familia. Esquivan con agilidad la acera concurrida, guardan todo en el vehículo y se incorporan con serenidad al tráfico nocturno iluminado.
+            </p>
+          </div>
+        </div>
+
+        <!-- Acto 3 -->
+        <div class="card-editorial rounded-2xl p-8 md:p-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          <div class="md:col-span-3">
+            <span class="text-xs font-bold tracking-widest uppercase text-[#947232] block">Acto 03 · Cierre</span>
+            <span class="font-editorial text-3xl font-semibold text-[#1C1B18]">00:34 — 00:45</span>
+          </div>
+          <div class="md:col-span-9 space-y-2">
+            <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-[#1C1B18]">
+              La mesa encendida y el encuentro
+            </h3>
+            <p class="text-base sm:text-lg leading-relaxed text-[#524F48]">
+              Al cruzar la puerta de casa, la ciudad se vuelve calidez familiar: la familia reunida alrededor de la mesa preparando las hallacas tradicionales. Antes de fundir a negro, la voz sobria del protagonista sella el mensaje: <span class="font-semibold text-[#1C1B18]">“Llegamos y seguimos.”</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. GUION VISUAL (STORYBOARD CINEMATOGRÁFICO DE 8 ESCENAS) -->
+  <section id="storyboard" class="py-20 px-6 border-b border-[#E5DFD5]">
+    <div class="max-w-5xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold tracking-[0.2em] uppercase text-[#947232] mb-3">
+            03 · Guion Visual (Storyboard)
+          </p>
+          <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-[#1C1B18] leading-tight">
+            Secuencia cinematográfica cuadro a cuadro
+          </h2>
+        </div>
+        <button onclick="openLightbox()" class="btn-outline text-sm font-semibold px-5 py-2.5 rounded-full self-start md:self-auto">
+          Ampliar lámina completa
+        </button>
+      </div>
+
+      <!-- Lámina Visual del Storyboard -->
+      <div class="card-editorial rounded-2xl overflow-hidden p-3 sm:p-5 bg-white mb-10">
+        <!-- Guarda tu storyboard mejorado como storyboard.jpg en la misma carpeta -->
+        <img 
+          id="storyboard-img"
+          src="storyboard.jpg" 
+          alt="Storyboard cinematográfico de 8 escenas de Llegamos y seguimos" 
+          onclick="openLightbox()"
+          class="w-full h-auto rounded-xl cursor-zoom-in block"
+        />
+      </div>
+
+      <!-- Desglose limpio de las 8 escenas -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-white border border-[#E5DFD5] rounded-xl p-5">
+          <span class="text-xs font-bold text-[#947232] tracking-wider uppercase">01 · 00:00–00:05</span>
+          <h4 class="font-editorial text-xl font-semibold text-[#1C1B18] mt-1">Estadio de Béisbol</h4>
+          <p class="text-sm text-[#524F48] mt-1.5 leading-relaxed">Panorámica rítmica nocturna. El pulso colectivo de la afición celebrando.</p>
+        </div>
+
+        <div class="bg-white border border-[#E5DFD5] rounded-xl p-5">
+          <span class="text-xs font-bold text-[#947232] tracking-wider uppercase">02 · 00:05–00:10</span>
+          <h4 class="font-editorial text-xl font-semibold text-[#1C1B18] mt-1">Concierto Masivo</h4>
+          <p class="text-sm text-[#524F48] mt-1.5 leading-relaxed">Cámara en mano entre el público. Energía compartida y luces de celebración.</p>
+        </div>
+
+        <div class="bg-white border border-[#E5DFD5] rounded-xl p-5">
+          <span class="text-xs font-bold text-[#947232] tracking-wider uppercase">03 · 00:10–00:15</span>
+          <h4 class="font-editorial text-xl font-semibold text-[#1C1B18] mt-1">Centro Comercial</h4>
+          <p class="text-sm text-[#524F48] mt-1.5 leading-relaxed">Corte seco en el segundo 15. Entran en foco padre e hija con sus compras.</p>
+        </div>
+
+        <div class="bg-white border border-[#E5DFD5] rounded-xl p-5">
+          <span class="text-xs font-bold text-[#947232] tracking-wider uppercase">04 · 00:15–00:20</span>
+          <h4 class="font-editorial text-xl font-semibold text-[#1C1B18] mt-1">Acera y Salida</h4>
+          <p class="text-sm text-[#524F48] mt-1.5 leading-relaxed">Avance decidido por la acera concurrida de diciembre llevando las cajas.</p>
+        </div>
+
+        <div class="bg-white border border-[#E5DFD5] rounded-xl p-5">
+          <span class="text-xs font-bold text-[#947232] tracking-wider uppercase">05 · 00:20–00:26</span>
+          <h4 class="font-editorial text-xl font-semibold text-[#1C1B18] mt-1">Carga del Vehículo</h4>
+          <p class="text-sm text-[#524F48] mt-1.5 leading-relaxed">El padre acomoda las compras en el maletero mientras su hija sube al auto.</p>
+        </div>
+
+        <div class="bg-white border border-[#E5DFD5] rounded-xl p-5">
+          <span class="text-xs font-bold text-[#947232] tracking-wider uppercase">06 · 00:26–00:34</span>
+          <h4 class="font-editorial text-xl font-semibold text-[#1C1B18] mt-1">Recorrido en Auto</h4>
+          <p class="text-sm text-[#524F48] mt-1.5 leading-relaxed">Trayecto nocturno con aplomo atravesando la ciudad iluminada de diciembre.</p>
+        </div>
+
+        <div class="bg-white border border-[#E5DFD5] rounded-xl p-5">
+          <span class="text-xs font-bold text-[#947232] tracking-wider uppercase">07 · 00:34–00:40</span>
+          <h4 class="font-editorial text-xl font-semibold text-[#1C1B18] mt-1">Llegada a Casa</h4>
+          <p class="text-sm text-[#524F48] mt-1.5 leading-relaxed">Recepción cálida en la entrada del hogar con la satisfacción del deber cumplido.</p>
+        </div>
+
+        <div class="bg-white border border-[#E5DFD5] rounded-xl p-5">
+          <span class="text-xs font-bold text-[#947232] tracking-wider uppercase">08 · 00:40–00:45</span>
+          <h4 class="font-editorial text-xl font-semibold text-[#1C1B18] mt-1">Preparando Hallacas</h4>
+          <p class="text-sm text-[#524F48] mt-1.5 leading-relaxed">Encuentro familiar alrededor de la mesa. Voz en off: “Llegamos y seguimos.”</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. QUÉ RECIBE MARCA PAÍS (SIN RADIO) -->
+  <section id="entregables" class="py-20 px-6 border-b border-[#E5DFD5]">
+    <div class="max-w-5xl mx-auto">
+      <div class="max-w-2xl mb-14">
+        <p class="text-xs font-semibold tracking-[0.2em] uppercase text-[#947232] mb-3">
+          04 · Paquete de Producción
+        </p>
+        <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-[#1C1B18] leading-tight">
+          Qué recibe Marca País Venezuela
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <div class="card-editorial rounded-2xl p-8 flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-semibold uppercase tracking-widest text-[#947232] bg-[#F3EFE8] px-3 py-1 rounded-full mb-5">
+              Formato Principal
+            </span>
+            <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-[#1C1B18] mb-3">
+              Pieza Matriz Cine y TV
+            </h3>
+            <p class="text-base text-[#524F48] leading-relaxed">
+              Master cinematográfico de 45 y 60 segundos en resolución 4K con acabado de color fílmico, listo para salas de cine, televisión abierta y canales institucionales.
+            </p>
+          </div>
+          <div class="pt-6 mt-6 border-t border-[#E5DFD5] text-sm font-medium text-[#1C1B18]">
+            Entrega en 4K · Máster de difusión
+          </div>
+        </div>
+
+        <div class="card-editorial rounded-2xl p-8 flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-semibold uppercase tracking-widest text-[#947232] bg-[#F3EFE8] px-3 py-1 rounded-full mb-5">
+              Ecosistema Digital
+            </span>
+            <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-[#1C1B18] mb-3">
+              Adaptaciones Verticales 9:16
+            </h3>
+            <p class="text-base text-[#524F48] leading-relaxed">
+              Versiones reencuadradas nativamente (no recortadas) de 30 y 15 segundos para Instagram Reels, TikTok y YouTube Shorts con máximo impacto visual.
+            </p>
+          </div>
+          <div class="pt-6 mt-6 border-t border-[#E5DFD5] text-sm font-medium text-[#1C1B18]">
+            3 cortes optimizados para redes
+          </div>
+        </div>
+
+        <div class="card-editorial rounded-2xl p-8 flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-semibold uppercase tracking-widest text-[#947232] bg-[#F3EFE8] px-3 py-1 rounded-full mb-5">
+              Identidad Gráfica
+            </span>
+            <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-[#1C1B18] mb-3">
+              Key Visual y Afiche Oficial
+            </h3>
+            <p class="text-base text-[#524F48] leading-relaxed">
+              Fotografía fija de campaña en alta resolución del abrazo familiar tricolor, adaptada para vallas exteriores, prensa, pantallas digitales y portada institucional.
+            </p>
+          </div>
+          <div class="pt-6 mt-6 border-t border-[#E5DFD5] text-sm font-medium text-[#1C1B18]">
+            Artes finales para impresión y web
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CIERRE Y CONTACTO DIRECTO -->
+  <footer class="py-20 px-6 bg-[#F3EFE8]">
+    <div class="max-w-4xl mx-auto text-center space-y-8">
+      <p class="text-xs font-semibold tracking-[0.25em] uppercase text-[#947232]">
+        Barbarie Entertainment · Dirección Audiovisual
+      </p>
+
+      <h2 class="font-editorial text-4xl sm:text-5xl md:text-6xl font-semibold text-[#1C1B18] leading-tight">
+        Listos para rodar esta historia este diciembre
+      </h2>
+
+      <p class="text-base sm:text-lg text-[#524F48] max-w-2xl mx-auto leading-relaxed">
+        Una producción pensada para emocionar sin artificios y proyectar el orgullo de un país que sigue construyendo su futuro en positivo.
+      </p>
+
+      <div class="pt-2 flex flex-wrap items-center justify-center gap-4">
+        <button onclick="openModal()" class="btn-gold text-base font-semibold px-8 py-4 rounded-full">
+          Iniciar Preproducción
+        </button>
+        <button onclick="copyDossier()" id="copy-btn" class="btn-outline text-base font-semibold px-8 py-4 rounded-full bg-white">
+          Copiar resumen ejecutivo
+        </button>
+      </div>
+
+      <div class="pt-10 border-t border-[#E5DFD5] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#524F48]">
+        <span>Propuesta confidencial preparada para Marca País Venezuela</span>
+        <span>Barbarie Entertainment · Venezuela, 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL DE APROBACIÓN EJECUTIVA -->
+  <div id="approval-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1C1B18]/60 backdrop-blur-sm p-4">
+    <div class="bg-[#FAF9F6] border border-[#E5DFD5] rounded-2xl max-w-md w-full p-8 shadow-2xl relative">
+      <button onclick="closeModal()" aria-label="Cerrar" class="absolute top-5 right-5 text-[#524F48] hover:text-[#1C1B18] text-xl font-semibold">
+        ✕
+      </button>
+
+      <div id="modal-form-view">
+        <p class="text-xs font-semibold tracking-widest uppercase text-[#947232] mb-2">
+          Confirmación de Propuesta
+        </p>
+        <h3 class="font-editorial text-3xl font-semibold text-[#1C1B18] mb-2">
+          Iniciar Preproducción
+        </h3>
+        <p class="text-sm text-[#524F48] mb-6">
+          Déjanos tus datos para agendar la reunión de arranque y cronograma de rodaje con Barbarie Entertainment.
+        </p>
+
+        <form onsubmit="submitApproval(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-[#524F48] mb-1.5">
+              Nombre y Cargo
+            </label>
+            <input type="text" required placeholder="Ej. María Fernanda González · Directora" class="w-full px-4 py-3 rounded-xl bg-white border border-[#E5DFD5] text-[#1C1B18] text-sm focus:outline-none focus:border-[#B8924A]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-[#524F48] mb-1.5">
+              Correo o Teléfono de Contacto
+            </label>
+            <input type="text" required placeholder="Ej. direccion@marcapais.gob.ve" class="w-full px-4 py-3 rounded-xl bg-white border border-[#E5DFD5] text-[#1C1B18] text-sm focus:outline-none focus:border-[#B8924A]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-[#524F48] mb-1.5">
+              Notas o Fecha Estimada
+            </label>
+            <textarea rows="2" placeholder="Comentarios para la reunión de producción..." class="w-full px-4 py-3 rounded-xl bg-white border border-[#E5DFD5] text-[#1C1B18] text-sm focus:outline-none focus:border-[#B8924A]"></textarea>
+          </div>
+          <button type="submit" class="w-full btn-gold font-semibold py-3.5 rounded-full text-sm mt-2">
+            Confirmar interés y agendar
+          </button>
+        </form>
+      </div>
+
+      <div id="modal-success-view" class="hidden text-center py-6 space-y-4">
+        <div class="w-12 h-12 rounded-full bg-[#B8924A]/15 text-[#947232] flex items-center justify-center mx-auto text-2xl font-bold">
+          ✓
+        </div>
+        <h3 class="font-editorial text-3xl font-semibold text-[#1C1B18]">
+          Propuesta registrada
+        </h3>
+        <p class="text-sm text-[#524F48] leading-relaxed">
+          Gracias. El equipo de dirección de <span class="font-semibold text-[#1C1B18]">Barbarie Entertainment</span> se pondrá en contacto de inmediato para coordinar el inicio de preproducción de <span class="italic">“Llegamos y seguimos”</span>.
+        </p>
+        <button onclick="closeModal()" class="btn-outline px-6 py-2.5 rounded-full text-sm font-semibold mt-2">
+          Volver al dossier
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VISOR AMPLIADO DE STORYBOARD -->
+  <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1C1B18]/90 backdrop-blur-sm p-4 sm:p-8 cursor-zoom-out">
+    <div class="max-w-6xl w-full relative" onclick="event.stopPropagation()">
+      <button onclick="closeLightbox()" class="mb-3 ml-auto block text-white/90 hover:text-white text-sm font-semibold tracking-wider uppercase">
+        Cerrar vista ampliada ✕
+      </button>
+      <img src="storyboard.jpg" alt="Storyboard ampliado" class="w-full h-auto rounded-xl shadow-2xl bg-white" />
+    </div>
+  </div>
+
+  <script>
+    function openModal() {
+      document.getElementById('modal-form-view').classList.remove('hidden');
+      document.getElementById('modal-success-view').classList.add('hidden');
+      const modal = document.getElementById('approval-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('approval-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitApproval(e) {
+      e.preventDefault();
+      document.getElementById('modal-form-view').classList.add('hidden');
+      document.getElementById('modal-success-view').classList.remove('hidden');
+    }
+
+    function openLightbox() {
+      const lb = document.getElementById('lightbox-modal');
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById('lightbox-modal');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+    }
+
+    function copyDossier() {
+      const text = `PROPUESTA AUDIOVISUAL — MARCA PAÍS VENEZUELA (DICIEMBRE 2026)
+Título: "Llegamos y seguimos"
+Casa Productora: Barbarie Entertainment
+
+Sinopsis:
+Spot cinematográfico que construye una transición visual y rítmica entre el pulso colectivo de las multitudes (estadio de béisbol, concierto masivo y centro comercial) y el avance resuelto de un padre y su hija cargando compras navideñas para su familia. Tras recorrer la ciudad encendida de diciembre, llegan al calor del hogar para preparar hallacas en familia, cerrando con la voz en off: "Llegamos y seguimos."`;
+
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('copy-btn');
+        const original = btn.innerText;
+        btn.innerText = '✓ Resumen copiado';
+        setTimeout(() => { btn.innerText = original; }, 2500);
+      });
+    }
+  </script>
+</body>
+</html>
