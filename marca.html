@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+}<!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Llegamos y seguimos — Propuesta Audiovisual | Marca País Venezuela</title>
+  <title>Llegamos y Seguimos — Propuesta Audiovisual | Marca País Venezuela</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,14 +52,22 @@
       background-color: rgba(28, 27, 24, 0.04);
     }
 
+    .btn-hero-outline {
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: #FFFFFF;
+      background-color: rgba(28, 27, 24, 0.35);
+      backdrop-filter: blur(6px);
+      transition: all 0.25s ease;
+    }
+    .btn-hero-outline:hover {
+      background-color: rgba(255, 255, 255, 0.16);
+      border-color: #FFFFFF;
+    }
+
     .card-editorial {
       background-color: #FFFFFF;
       border: 1px solid var(--border-soft);
       box-shadow: 0 12px 32px -16px rgba(28, 27, 24, 0.08);
-    }
-
-    .poster-frame {
-      box-shadow: 0 28px 60px -18px rgba(28, 27, 24, 0.25), 0 0 0 1px rgba(184, 146, 74, 0.25);
     }
 
     .scene-pill.active {
@@ -92,23 +100,38 @@
     </div>
   </header>
 
-  <!-- 1. PORTADA CON VIDEO (portadanavidad.mp4) Y RESPALDO DE PÓSTER -->
-  <section class="py-16 md:py-24 px-6 border-b border-[#E5DFD5]">
-    <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-      
-      <!-- Columna Narrativa -->
-      <div class="lg:col-span-7 space-y-7">
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#F3EFE8] border border-[#E5DFD5]">
-          <span class="text-xs font-semibold tracking-widest uppercase text-[#947232]">
+  <!-- 1. PORTADA HORIZONTAL COMPLETA DE LADO A LADO (portadanavidad.mp4) -->
+  <section class="relative w-full min-h-[76vh] md:min-h-[84vh] flex items-center overflow-hidden bg-[#141311] border-b border-[#E5DFD5]">
+    <!-- Video de ancho total -->
+    <video
+      id="cover-video"
+      src="portadanavidad.mp4"
+      poster="posternavidad.png"
+      autoplay
+      muted
+      loop
+      playsinline
+      class="absolute inset-0 w-full h-full object-cover"
+    ></video>
+
+    <!-- Capa oscura cinematográfica para máxima legibilidad del título -->
+    <div class="absolute inset-0 bg-gradient-to-r from-[#141311]/88 via-[#141311]/60 to-[#141311]/30"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-[#141311]/75 via-transparent to-[#141311]/25"></div>
+
+    <!-- Contenido principal de portada -->
+    <div class="relative z-10 w-full max-w-5xl mx-auto px-6 py-20">
+      <div class="max-w-3xl space-y-6">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm">
+          <span class="text-xs font-semibold tracking-widest uppercase text-[#E6C582]">
             Dossier Ejecutivo · Campaña de Fin de Año
           </span>
         </div>
 
-        <h1 class="font-editorial text-5xl sm:text-6xl md:text-7xl font-semibold leading-[1.04] tracking-tight text-[#1C1B18]">
-          “Llegamos y seguimos”
+        <h1 class="font-editorial text-6xl sm:text-7xl md:text-8xl font-semibold leading-[0.98] tracking-tight text-white drop-shadow-sm">
+          Llegamos y Seguimos
         </h1>
 
-        <p class="text-lg sm:text-xl leading-relaxed text-[#524F48] max-w-xl">
+        <p class="text-lg sm:text-xl leading-relaxed text-white/90 max-w-2xl">
           Una pieza audiovisual cinematográfica para cerrar 2026 con verdad, elegancia y emoción genuina: el retrato de un país que trabajó todo el año, cumple con los suyos y avanza con la frente en alto hacia el nuevo año.
         </p>
 
@@ -116,48 +139,31 @@
           <a href="#historia" class="btn-gold text-base font-semibold px-7 py-3.5 rounded-full">
             Leer la historia
           </a>
-          <a href="#storyboard" class="btn-outline text-base font-semibold px-7 py-3.5 rounded-full">
+          <a href="#storyboard" class="btn-hero-outline text-base font-semibold px-7 py-3.5 rounded-full">
             Ver storyboard
           </a>
         </div>
 
-        <div class="pt-4 border-t border-[#E5DFD5] flex flex-wrap items-center gap-6 text-sm text-[#524F48]">
-          <div>
-            <span class="font-semibold text-[#1C1B18]">Duración:</span> 45" – 60" Cine y TV
+        <div class="pt-5 border-t border-white/20 flex flex-wrap items-center justify-between gap-4 text-sm text-white/80">
+          <div class="flex flex-wrap items-center gap-6">
+            <div>
+              <span class="font-semibold text-white">Duración:</span> 45" – 60" Cine y TV
+            </div>
+            <span class="text-white/40">•</span>
+            <div>
+              <span class="font-semibold text-white">Tono:</span> Observacional, cálido y humano
+            </div>
           </div>
-          <span class="text-[#C9C1B3]">•</span>
-          <div>
-            <span class="font-semibold text-[#1C1B18]">Tono:</span> Observacional, cálido y humano
-          </div>
-        </div>
-      </div>
 
-      <!-- Columna Portada con portadanavidad.mp4 -->
-      <div class="lg:col-span-5 flex flex-col items-center">
-        <div class="w-full max-w-[380px] rounded-2xl overflow-hidden poster-frame bg-[#141311] relative">
-          <video
-            id="cover-video"
-            src="portadanavidad.mp4"
-            poster="posternavidad.png"
-            autoplay
-            muted
-            loop
-            playsinline
-            class="w-full aspect-[3/4] object-cover block"
-          ></video>
           <button
             onclick="toggleCoverSound()"
             id="cover-sound-btn"
-            class="absolute bottom-3.5 right-3.5 bg-[#1C1B18]/80 hover:bg-[#1C1B18] text-white text-xs font-medium px-3.5 py-1.5 rounded-full backdrop-blur-sm transition-all"
+            class="bg-white/15 hover:bg-white/25 text-white text-xs font-semibold px-4 py-2 rounded-full border border-white/25 backdrop-blur-sm transition-all"
           >
             Activar sonido
           </button>
         </div>
-        <p class="mt-4 text-xs text-center text-[#524F48] max-w-[340px] leading-relaxed">
-          <span class="font-semibold text-[#1C1B18]">Portada Audiovisual:</span> Apertura con <span class="font-medium">portadanavidad.mp4</span> y el abrazo familiar como síntesis de país, vistiendo con sutileza los tres colores de nuestra bandera.
-        </p>
       </div>
-
     </div>
   </section>
 
@@ -754,7 +760,7 @@
 
     function copyDossier() {
       const text = `PROPUESTA AUDIOVISUAL — MARCA PAÍS VENEZUELA (DICIEMBRE 2026)
-Título: "Llegamos y seguimos"
+Título: "Llegamos y Seguimos"
 Casa Productora: Barbarie Entertainment
 
 Sinopsis:
@@ -775,3 +781,4 @@ Spot que construye una transición visual, rítmica y sonora entre el pulso cole
   </script>
 </body>
 </html>
+
