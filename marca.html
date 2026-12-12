@@ -1,4 +1,4 @@
-}<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
@@ -24,6 +24,7 @@
       color: var(--ink-primary);
       font-family: 'Plus Jakarta Sans', sans-serif;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     .font-editorial {
@@ -33,9 +34,9 @@
     .btn-gold {
       background-color: var(--gold-accent);
       color: #FFFFFF;
-      transition: all 0.25s ease;
+      transition: all 0.2s ease;
     }
-    .btn-gold:hover {
+    .btn-gold:hover, .btn-gold:active {
       background-color: var(--gold-dark);
       transform: translateY(-1px);
       box-shadow: 0 10px 25px -8px rgba(148, 114, 50, 0.45);
@@ -44,10 +45,10 @@
     .btn-outline {
       border: 1px solid #C9C1B3;
       color: var(--ink-primary);
-      background-color: transparent;
-      transition: all 0.25s ease;
+      background-color: #FFFFFF;
+      transition: all 0.2s ease;
     }
-    .btn-outline:hover {
+    .btn-outline:hover, .btn-outline:active {
       border-color: var(--ink-primary);
       background-color: rgba(28, 27, 24, 0.04);
     }
@@ -57,7 +58,7 @@
       color: #FFFFFF;
       background-color: rgba(28, 27, 24, 0.35);
       backdrop-filter: blur(6px);
-      transition: all 0.25s ease;
+      transition: all 0.2s ease;
     }
     .btn-hero-outline:hover {
       background-color: rgba(255, 255, 255, 0.16);
@@ -81,10 +82,10 @@
 
   <!-- Navegación Superior Limpia -->
   <header class="sticky top-0 z-40 bg-[#FAF9F6]/95 backdrop-blur-md border-b border-[#E5DFD5]">
-    <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <span class="w-2.5 h-2.5 rounded-full bg-[#B8924A]"></span>
-        <span class="text-xs font-semibold tracking-[0.2em] uppercase text-[#524F48]">
+    <div class="max-w-5xl mx-auto px-5 py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#B8924A] shrink-0"></span>
+        <span class="text-[11px] sm:text-xs font-semibold tracking-[0.16em] uppercase text-[#524F48] truncate">
           Marca País Venezuela · Diciembre 2026
         </span>
       </div>
@@ -94,15 +95,14 @@
         <a href="#storyboard" class="hover:text-[#1C1B18] transition-colors">Guion Visual</a>
         <a href="#entregables" class="hover:text-[#1C1B18] transition-colors">Entregables</a>
       </nav>
-      <button onclick="openModal()" class="btn-gold text-sm font-semibold px-5 py-2.5 rounded-full">
+      <button onclick="openModal()" class="btn-gold text-xs sm:text-sm font-semibold px-4 sm:px-5 py-2.5 rounded-full shrink-0">
         Aprobar Propuesta
       </button>
     </div>
   </header>
 
   <!-- 1. PORTADA HORIZONTAL COMPLETA DE LADO A LADO (portadanavidad.mp4) -->
-  <section class="relative w-full min-h-[76vh] md:min-h-[84vh] flex items-center overflow-hidden bg-[#141311] border-b border-[#E5DFD5]">
-    <!-- Video de ancho total -->
+  <section class="relative w-full min-h-[72vh] md:min-h-[84vh] flex items-center overflow-hidden bg-[#141311] border-b border-[#E5DFD5]">
     <video
       id="cover-video"
       src="portadanavidad.mp4"
@@ -111,15 +111,14 @@
       muted
       loop
       playsinline
+      preload="auto"
       class="absolute inset-0 w-full h-full object-cover"
     ></video>
 
-    <!-- Capa oscura cinematográfica para máxima legibilidad del título -->
-    <div class="absolute inset-0 bg-gradient-to-r from-[#141311]/88 via-[#141311]/60 to-[#141311]/30"></div>
-    <div class="absolute inset-0 bg-gradient-to-t from-[#141311]/75 via-transparent to-[#141311]/25"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-[#141311]/90 via-[#141311]/65 to-[#141311]/35"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-[#141311]/80 via-transparent to-[#141311]/25"></div>
 
-    <!-- Contenido principal de portada -->
-    <div class="relative z-10 w-full max-w-5xl mx-auto px-6 py-20">
+    <div class="relative z-10 w-full max-w-5xl mx-auto px-5 sm:px-6 py-16 sm:py-20">
       <div class="max-w-3xl space-y-6">
         <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm">
           <span class="text-xs font-semibold tracking-widest uppercase text-[#E6C582]">
@@ -127,25 +126,25 @@
           </span>
         </div>
 
-        <h1 class="font-editorial text-6xl sm:text-7xl md:text-8xl font-semibold leading-[0.98] tracking-tight text-white drop-shadow-sm">
+        <h1 class="font-editorial text-5xl sm:text-7xl md:text-8xl font-semibold leading-[0.98] tracking-tight text-white drop-shadow-sm">
           Llegamos y Seguimos
         </h1>
 
-        <p class="text-lg sm:text-xl leading-relaxed text-white/90 max-w-2xl">
+        <p class="text-base sm:text-xl leading-relaxed text-white/90 max-w-2xl">
           Una pieza audiovisual cinematográfica para cerrar 2026 con verdad, elegancia y emoción genuina: el retrato de un país que trabajó todo el año, cumple con los suyos y avanza con la frente en alto hacia el nuevo año.
         </p>
 
-        <div class="pt-2 flex flex-wrap items-center gap-4">
-          <a href="#historia" class="btn-gold text-base font-semibold px-7 py-3.5 rounded-full">
+        <div class="pt-2 flex flex-wrap items-center gap-3 sm:gap-4">
+          <a href="#historia" class="btn-gold text-sm sm:text-base font-semibold px-6 sm:px-7 py-3.5 rounded-full">
             Leer la historia
           </a>
-          <a href="#storyboard" class="btn-hero-outline text-base font-semibold px-7 py-3.5 rounded-full">
+          <a href="#storyboard" class="btn-hero-outline text-sm sm:text-base font-semibold px-6 sm:px-7 py-3.5 rounded-full">
             Ver storyboard
           </a>
         </div>
 
-        <div class="pt-5 border-t border-white/20 flex flex-wrap items-center justify-between gap-4 text-sm text-white/80">
-          <div class="flex flex-wrap items-center gap-6">
+        <div class="pt-5 border-t border-white/20 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm text-white/80">
+          <div class="flex flex-wrap items-center gap-4 sm:gap-6">
             <div>
               <span class="font-semibold text-white">Duración:</span> 45" – 60" Cine y TV
             </div>
@@ -168,9 +167,9 @@
   </section>
 
   <!-- 2. EL PROPÓSITO -->
-  <section id="proposito" class="py-20 px-6 border-b border-[#E5DFD5]">
+  <section id="proposito" class="py-16 sm:py-20 px-5 sm:px-6 border-b border-[#E5DFD5]">
     <div class="max-w-5xl mx-auto">
-      <div class="max-w-2xl mb-14">
+      <div class="max-w-2xl mb-12 sm:mb-14">
         <p class="text-xs font-semibold tracking-[0.2em] uppercase text-[#947232] mb-3">
           01 · Visión Estratégica
         </p>
@@ -179,8 +178,8 @@
         </h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
-        <div class="card-editorial rounded-2xl p-8 space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
+        <div class="card-editorial rounded-2xl p-7 sm:p-8 space-y-4">
           <div class="w-10 h-10 rounded-full bg-[#F3EFE8] flex items-center justify-center font-editorial text-xl font-bold text-[#947232]">
             I
           </div>
@@ -192,7 +191,7 @@
           </p>
         </div>
 
-        <div class="card-editorial rounded-2xl p-8 space-y-4">
+        <div class="card-editorial rounded-2xl p-7 sm:p-8 space-y-4">
           <div class="w-10 h-10 rounded-full bg-[#F3EFE8] flex items-center justify-center font-editorial text-xl font-bold text-[#947232]">
             II
           </div>
@@ -204,7 +203,7 @@
           </p>
         </div>
 
-        <div class="card-editorial rounded-2xl p-8 space-y-4">
+        <div class="card-editorial rounded-2xl p-7 sm:p-8 space-y-4">
           <div class="w-10 h-10 rounded-full bg-[#F3EFE8] flex items-center justify-center font-editorial text-xl font-bold text-[#947232]">
             III
           </div>
@@ -220,9 +219,9 @@
   </section>
 
   <!-- 3. LA HISTORIA EN 3 ACTOS -->
-  <section id="historia" class="py-20 px-6 bg-[#F3EFE8]/65 border-b border-[#E5DFD5]">
+  <section id="historia" class="py-16 sm:py-20 px-5 sm:px-6 bg-[#F3EFE8]/65 border-b border-[#E5DFD5]">
     <div class="max-w-5xl mx-auto">
-      <div class="max-w-2xl mb-14">
+      <div class="max-w-2xl mb-12 sm:mb-14">
         <p class="text-xs font-semibold tracking-[0.2em] uppercase text-[#947232] mb-3">
           02 · Estructura Narrativa
         </p>
@@ -235,8 +234,7 @@
       </div>
 
       <div class="space-y-6">
-        <!-- Acto 1 -->
-        <div class="card-editorial rounded-2xl p-8 md:p-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+        <div class="card-editorial rounded-2xl p-7 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 items-start">
           <div class="md:col-span-3">
             <span class="text-xs font-bold tracking-widest uppercase text-[#947232] block">Acto 01</span>
             <span class="font-editorial text-3xl font-semibold text-[#1C1B18]">00:00 — 00:20</span>
@@ -251,8 +249,7 @@
           </div>
         </div>
 
-        <!-- Acto 2 -->
-        <div class="card-editorial rounded-2xl p-8 md:p-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-start border-l-4 border-l-[#B8924A]">
+        <div class="card-editorial rounded-2xl p-7 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 items-start border-l-4 border-l-[#B8924A]">
           <div class="md:col-span-3">
             <span class="text-xs font-bold tracking-widest uppercase text-[#947232] block">Acto 02 · El Giro</span>
             <span class="font-editorial text-3xl font-semibold text-[#1C1B18]">00:20 — 00:36</span>
@@ -267,8 +264,7 @@
           </div>
         </div>
 
-        <!-- Acto 3 -->
-        <div class="card-editorial rounded-2xl p-8 md:p-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+        <div class="card-editorial rounded-2xl p-7 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 items-start">
           <div class="md:col-span-3">
             <span class="text-xs font-bold tracking-widest uppercase text-[#947232] block">Acto 03 · Cierre</span>
             <span class="font-editorial text-3xl font-semibold text-[#1C1B18]">00:36 — 00:45</span>
@@ -286,32 +282,22 @@
     </div>
   </section>
 
-  <!-- 4. GUION VISUAL (STORYBOARD INTERACTIVO 1.mp4 – 9.mp4 + LÁMINA COMPLETA) -->
-  <section id="storyboard" class="py-20 px-6 border-b border-[#E5DFD5]">
+  <!-- 4. GUION VISUAL (STORYBOARD INTERACTIVO + LÁMINA COMPLETA) -->
+  <section id="storyboard" class="py-16 sm:py-20 px-5 sm:px-6 border-b border-[#E5DFD5]">
     <div class="max-w-5xl mx-auto">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-        <div class="max-w-2xl">
-          <p class="text-xs font-semibold tracking-[0.2em] uppercase text-[#947232] mb-3">
-            03 · Guion Visual (Storyboard)
-          </p>
-          <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-[#1C1B18] leading-tight">
-            Secuencia cinematográfica escena por escena
-          </h2>
-          <p class="mt-3 text-base text-[#524F48] leading-relaxed">
-            Avanza por cada clip (<span class="font-medium text-[#1C1B18]">1.mp4</span> a <span class="font-medium text-[#1C1B18]">9.mp4</span>) para ver la toma y leer por qué se construye así según la sinopsis.
-          </p>
-        </div>
-        <div class="flex flex-wrap gap-3">
-          <button onclick="prevScene()" class="btn-outline text-sm font-semibold px-4 py-2.5 rounded-full">
-            ← Anterior
-          </button>
-          <button onclick="nextScene()" class="btn-gold text-sm font-semibold px-5 py-2.5 rounded-full">
-            Siguiente escena →
-          </button>
-        </div>
+      <div class="mb-8">
+        <p class="text-xs font-semibold tracking-[0.2em] uppercase text-[#947232] mb-3">
+          03 · Guion Visual (Storyboard)
+        </p>
+        <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-[#1C1B18] leading-tight">
+          Secuencia cinematográfica escena por escena
+        </h2>
+        <p class="mt-3 text-base text-[#524F48] leading-relaxed max-w-2xl">
+          Toca <strong>Siguiente escena</strong> debajo del reproductor o elige un número para avanzar por la historia y ver por qué se construye así cada toma.
+        </p>
       </div>
 
-      <!-- Selectores 01 a 09 -->
+      <!-- Selectores limpios Escena 01 a 09 (sin nombre de archivo) -->
       <div id="scene-pills" class="flex flex-wrap gap-2 mb-6"></div>
 
       <!-- Visor Interactivo de Escena -->
@@ -324,43 +310,78 @@
               controls
               autoplay
               muted
-              loop
               playsinline
+              preload="auto"
+              onended="nextScene()"
               class="w-full h-full object-cover"
             ></video>
           </div>
-          <div class="px-5 py-3 bg-[#1C1B18] text-white/80 text-xs flex items-center justify-between gap-2">
-            <span>Clip: <strong id="active-filename" class="text-[#E6C582]">1.mp4</strong> · <span id="active-counter">1 / 9</span></span>
-            <button onclick="toggleMuteMain()" id="mute-toggle-btn" class="underline hover:text-white">
-              Activar sonido del clip
+
+          <!-- Barra de navegación intuitiva justo debajo del clip -->
+          <div class="p-3.5 sm:p-4 bg-[#1C1B18] text-white flex items-center justify-between gap-2.5">
+            <button
+              onclick="prevScene()"
+              class="px-3.5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/20 text-white transition-colors shrink-0"
+            >
+              ← Anterior
+            </button>
+
+            <div class="flex items-center gap-3 text-xs text-white/80">
+              <span id="active-counter" class="font-semibold text-[#E6C582]">1 / 9</span>
+              <button onclick="toggleMuteMain()" id="mute-toggle-btn" class="underline hover:text-white hidden sm:inline">
+                Activar sonido
+              </button>
+            </div>
+
+            <button
+              onclick="nextScene()"
+              class="btn-gold px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5 shrink-0"
+            >
+              <span>Siguiente escena</span>
+              <span>→</span>
+            </button>
+          </div>
+
+          <!-- Botón de sonido visible también en móvil sin saturar -->
+          <div class="sm:hidden px-4 py-2 bg-[#161512] border-t border-white/10 flex items-center justify-between text-xs text-white/75">
+            <span>Reproducción automática activa</span>
+            <button onclick="toggleMuteMain()" id="mute-toggle-btn-mobile" class="text-[#E6C582] font-semibold underline">
+              Activar sonido
             </button>
           </div>
         </div>
 
-        <div class="lg:col-span-5 p-7 sm:p-8 flex flex-col justify-between bg-white space-y-5">
+        <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between bg-white space-y-5">
           <div class="space-y-3">
             <span id="active-badge" class="inline-block text-xs font-bold tracking-widest uppercase text-[#947232] bg-[#F3EFE8] px-3 py-1 rounded-full">
-              Escena 01
+              Escena 01 · Pulso Colectivo
             </span>
             <h3 id="active-title" class="font-editorial text-3xl font-semibold text-[#1C1B18] leading-tight">
               Estadio de béisbol
             </h3>
             <p id="active-desc" class="text-sm sm:text-base text-[#524F48] leading-relaxed">
-              Planos generales y medios de un estadio lleno que capturan cuerpos en sincronía y ambiente sonoro denso.
+              Planos generales y medios de un estadio repleto que capturan cuerpos en sincronía y un ambiente sonoro denso.
             </p>
             <div class="pt-3 border-t border-[#E5DFD5]">
               <p class="text-xs font-bold uppercase tracking-wider text-[#947232] mb-1.5">
                 ¿Por qué la toma?
               </p>
               <p id="active-why" class="text-sm text-[#1C1B18] bg-[#FAF9F6] border border-[#E5DFD5] rounded-xl p-3.5 leading-relaxed">
-                Establece el pulso colectivo inicial del país antes de estrechar el foco hacia la historia del padre y su hija.
+                Abre con la vitalidad colectiva y el ánimo compartido de un país que celebra en comunidad antes de pasar a lo íntimo.
               </p>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Grilla de las 9 Escenas con Preview al Pasar el Cursor -->
+      <!-- Grilla de las 9 Escenas (se reproducen al entrar en pantalla o al tocar) -->
+      <div class="mb-5">
+        <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-[#1C1B18]">
+          Todas las escenas en secuencia
+        </h3>
+        <p class="text-sm text-[#524F48]">Toca cualquier escena para enfocarla en el visor superior.</p>
+      </div>
+
       <div id="scenes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-14"></div>
 
       <!-- Lámina General del Storyboard -->
@@ -388,10 +409,10 @@
     </div>
   </section>
 
-  <!-- 5. QUÉ RECIBE MARCA PAÍS (SIN RADIO) -->
-  <section id="entregables" class="py-20 px-6 border-b border-[#E5DFD5]">
+  <!-- 5. QUÉ RECIBE MARCA PAÍS -->
+  <section id="entregables" class="py-16 sm:py-20 px-5 sm:px-6 border-b border-[#E5DFD5]">
     <div class="max-w-5xl mx-auto">
-      <div class="max-w-2xl mb-14">
+      <div class="max-w-2xl mb-12 sm:mb-14">
         <p class="text-xs font-semibold tracking-[0.2em] uppercase text-[#947232] mb-3">
           04 · Paquete de Producción
         </p>
@@ -400,8 +421,8 @@
         </h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
-        <div class="card-editorial rounded-2xl p-8 flex flex-col justify-between">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
+        <div class="card-editorial rounded-2xl p-7 sm:p-8 flex flex-col justify-between">
           <div>
             <span class="inline-block text-xs font-semibold uppercase tracking-widest text-[#947232] bg-[#F3EFE8] px-3 py-1 rounded-full mb-5">
               Formato Principal
@@ -418,7 +439,7 @@
           </div>
         </div>
 
-        <div class="card-editorial rounded-2xl p-8 flex flex-col justify-between">
+        <div class="card-editorial rounded-2xl p-7 sm:p-8 flex flex-col justify-between">
           <div>
             <span class="inline-block text-xs font-semibold uppercase tracking-widest text-[#947232] bg-[#F3EFE8] px-3 py-1 rounded-full mb-5">
               Ecosistema Digital
@@ -435,7 +456,7 @@
           </div>
         </div>
 
-        <div class="card-editorial rounded-2xl p-8 flex flex-col justify-between">
+        <div class="card-editorial rounded-2xl p-7 sm:p-8 flex flex-col justify-between">
           <div>
             <span class="inline-block text-xs font-semibold uppercase tracking-widest text-[#947232] bg-[#F3EFE8] px-3 py-1 rounded-full mb-5">
               Identidad Gráfica
@@ -456,7 +477,7 @@
   </section>
 
   <!-- 6. CIERRE Y CONTACTO DIRECTO -->
-  <footer class="py-20 px-6 bg-[#F3EFE8]">
+  <footer class="py-16 sm:py-20 px-5 sm:px-6 bg-[#F3EFE8]">
     <div class="max-w-4xl mx-auto text-center space-y-8">
       <p class="text-xs font-semibold tracking-[0.25em] uppercase text-[#947232]">
         Barbarie Entertainment · Dirección Audiovisual
@@ -474,7 +495,7 @@
         <button onclick="openModal()" class="btn-gold text-base font-semibold px-8 py-4 rounded-full">
           Iniciar Preproducción
         </button>
-        <button onclick="copyDossier()" id="copy-btn" class="btn-outline text-base font-semibold px-8 py-4 rounded-full bg-white">
+        <button onclick="copyDossier()" id="copy-btn" class="btn-outline text-base font-semibold px-8 py-4 rounded-full">
           Copiar resumen ejecutivo
         </button>
       </div>
@@ -488,7 +509,7 @@
 
   <!-- MODAL DE APROBACIÓN EJECUTIVA -->
   <div id="approval-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1C1B18]/60 backdrop-blur-sm p-4">
-    <div class="bg-[#FAF9F6] border border-[#E5DFD5] rounded-2xl max-w-md w-full p-8 shadow-2xl relative">
+    <div class="bg-[#FAF9F6] border border-[#E5DFD5] rounded-2xl max-w-md w-full p-7 sm:p-8 shadow-2xl relative">
       <button onclick="closeModal()" aria-label="Cerrar" class="absolute top-5 right-5 text-[#524F48] hover:text-[#1C1B18] text-xl font-semibold">
         ✕
       </button>
@@ -633,11 +654,24 @@
     ];
 
     let currentSceneIdx = 0;
+    let videoObserver = null;
+
+    function forcePlay(video) {
+      if (!video) return;
+      video.muted = true;
+      const p = video.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {});
+      }
+    }
 
     function toggleCoverSound() {
       const vid = document.getElementById('cover-video');
       const btn = document.getElementById('cover-sound-btn');
       vid.muted = !vid.muted;
+      if (!vid.muted) {
+        vid.play().catch(() => {});
+      }
       btn.innerText = vid.muted ? 'Activar sonido' : 'Silenciar';
     }
 
@@ -648,7 +682,7 @@
           onclick="selectScene(${i})"
           class="scene-pill px-3.5 py-2 rounded-full text-xs font-semibold border border-[#D8D0C3] bg-white text-[#1C1B18] transition-all ${i === currentSceneIdx ? 'active' : 'hover:border-[#1C1B18]'}"
         >
-          ${s.num} · ${s.file}
+          Escena ${s.num}
         </button>
       `).join('');
     }
@@ -657,7 +691,7 @@
       const grid = document.getElementById('scenes-grid');
       grid.innerHTML = SCENES.map((s, i) => `
         <article
-          onclick="selectScene(${i})"
+          onclick="selectScene(${i}, true)"
           onmouseenter="hoverPlay(this, true)"
           onmouseleave="hoverPlay(this, false)"
           class="card-editorial rounded-2xl overflow-hidden cursor-pointer flex flex-col justify-between transition-all ${i === currentSceneIdx ? 'ring-2 ring-[#B8924A]' : 'hover:border-[#B8924A]'}"
@@ -669,11 +703,12 @@
                 muted
                 loop
                 playsinline
-                preload="metadata"
+                autoplay
+                preload="auto"
                 class="scene-thumb-video w-full h-full object-cover"
               ></video>
               <span class="absolute top-3 left-3 bg-[#1C1B18]/85 text-white text-[11px] font-bold px-2.5 py-1 rounded-full">
-                Escena ${s.num} · ${s.file}
+                Escena ${s.num}
               </span>
             </div>
             <div class="p-5 space-y-1.5">
@@ -688,24 +723,42 @@
           </div>
         </article>
       `).join('');
+
+      setupAutoplayObserver();
+    }
+
+    function setupAutoplayObserver() {
+      if (videoObserver) videoObserver.disconnect();
+      const thumbs = document.querySelectorAll('video.scene-thumb-video');
+      videoObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          const vid = entry.target;
+          if (entry.isIntersecting) {
+            forcePlay(vid);
+          } else {
+            vid.pause();
+          }
+        });
+      }, { threshold: 0.25 });
+
+      thumbs.forEach(v => videoObserver.observe(v));
     }
 
     function hoverPlay(card, play) {
       const v = card.querySelector('video.scene-thumb-video');
       if (!v) return;
-      if (play) v.play().catch(() => {});
-      else v.pause();
+      if (play) forcePlay(v);
     }
 
-    function selectScene(idx) {
+    function selectScene(idx, scrollToViewer = false) {
       currentSceneIdx = (idx + SCENES.length) % SCENES.length;
       const s = SCENES[currentSceneIdx];
 
       const mainVid = document.getElementById('main-scene-video');
       mainVid.src = s.file;
-      mainVid.play().catch(() => {});
+      mainVid.load();
+      forcePlay(mainVid);
 
-      document.getElementById('active-filename').innerText = s.file;
       document.getElementById('active-counter').innerText = `${currentSceneIdx + 1} / ${SCENES.length}`;
       document.getElementById('active-badge').innerText = s.tag;
       document.getElementById('active-title').innerText = s.title;
@@ -714,6 +767,10 @@
 
       renderPills();
       renderGrid();
+
+      if (scrollToViewer) {
+        document.getElementById('main-scene-video').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
     }
 
     function nextScene() { selectScene(currentSceneIdx + 1); }
@@ -721,9 +778,13 @@
 
     function toggleMuteMain() {
       const v = document.getElementById('main-scene-video');
-      const b = document.getElementById('mute-toggle-btn');
+      const b1 = document.getElementById('mute-toggle-btn');
+      const b2 = document.getElementById('mute-toggle-btn-mobile');
       v.muted = !v.muted;
-      b.innerText = v.muted ? 'Activar sonido del clip' : 'Silenciar clip';
+      if (!v.muted) v.play().catch(() => {});
+      const label = v.muted ? 'Activar sonido' : 'Silenciar';
+      if (b1) b1.innerText = label;
+      if (b2) b2.innerText = label;
     }
 
     function openModal() {
@@ -776,9 +837,20 @@ Spot que construye una transición visual, rítmica y sonora entre el pulso cole
 
     renderPills();
     renderGrid();
-    document.getElementById('cover-video').play().catch(() => {});
-    document.getElementById('main-scene-video').play().catch(() => {});
+    forcePlay(document.getElementById('cover-video'));
+    forcePlay(document.getElementById('main-scene-video'));
+
+    // Respaldo para arrancar videos en iOS/Android al primer toque en pantalla
+    document.addEventListener('touchstart', () => {
+      forcePlay(document.getElementById('cover-video'));
+      forcePlay(document.getElementById('main-scene-video'));
+      document.querySelectorAll('video.scene-thumb-video').forEach(v => {
+        const rect = v.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+          forcePlay(v);
+        }
+      });
+    }, { passive: true });
   </script>
 </body>
 </html>
-
