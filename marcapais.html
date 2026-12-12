@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLEGAMOS Y SEGUIMOS — Propuesta Audiovisual | Marca País Venezuela</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Syne / Cinzel para impacto editorial, Inter para lectura técnica y JetBrains Mono para códigos de tiempo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Tone.js para la demostración interactiva de diseño sonoro y el corte en seco -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Syne', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        cinema: {
+                            black: '#0A0A0C',
+                            surface: '#111115',
+                            elevated: '#18181E',
+                            border: '#26262F',
+                            gold: '#D4AF37',
+                            amber: '#F59E0B',
+                            muted: '#8A8A98'
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'grain': 'grain 8s steps(10) infinite',
+                    },
+                    keyframes: {
+                        grain: {
+                            '0%, 100%': { transform: 'translate(0, 0)' },
+                            '10%': { transform: 'translate(-2%, -2%)' },
+                            '20%': { transform: 'translate(2%, 2%)' },
+                            '30%': { transform: 'translate(-1%, 3%)' },
+                            '40%': { transform: 'translate(3%, -1%)' },
+                            '50%': { transform: 'translate(-2%, 1%)' },
+                            '60%': { transform: 'translate(1%, -3%)' },
+                            '70%': { transform: 'translate(-3%, 2%)' },
+                            '80%': { transform: 'translate(2%, -2%)' },
+                            '90%': { transform: 'translate(-1%, -1%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0A0A0C;
+            color: #F4F4F6;
+            overflow-x: hidden;
+        }
+
+        /* Textura sutil de grano cinematográfico de 35mm */
+        .film-grain {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        .anamorphic-flare {
+            background: linear-gradient(90deg, transparent 0%, rgba(245, 158, 11, 0.08) 35%, rgba(212, 175, 55, 0.35) 50%, rgba(245, 158, 11, 0.08) 65%, transparent 100%);
+        }
+
+        /* Barra de desplazamiento minimalista */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0A0C;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #26262F;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+
+        /* Animación de aparición al hacer scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Aspect Ratio 2.39:1 Anamórfico */
+        .aspect-anamorphic {
+            aspect-ratio: 2.39 / 1;
+        }
+        @media (max-width: 640px) {
+            .aspect-anamorphic {
+                aspect-ratio: 16 / 9;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cinema-gold selection:text-cinema-black">
+
+    <!-- NAVEGACIÓN FIJA MINIMALISTA (ESTILO SALA DE DIRECCIÓN) -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-cinema-black/85 backdrop-blur-md border-b border-cinema-border/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <span class="inline-block w-2 h-2 rounded-full bg-cinema-amber animate-pulse"></span>
+                <span class="font-mono text-xs tracking-widest uppercase text-cinema-muted">
+                    DIRECTOR'S PITCH <span class="text-white/40 mx-1">/</span> <span class="text-cinema-gold font-semibold">MARCA PAÍS VENEZUELA</span>
+                </span>
+            </div>
+
+            <nav class="hidden md:flex items-center gap-8 text-xs font-medium tracking-wider uppercase text-cinema-muted">
+                <a href="#vision" class="hover:text-white transition-colors">Visión Estratégica</a>
+                <a href="#storyboard" class="hover:text-white transition-colors">Desglose del Spot</a>
+                <a href="#tratamiento" class="hover:text-white transition-colors">Tratamiento & Sonido</a>
+                <a href="#entregables" class="hover:text-white transition-colors">Entregables</a>
+            </nav>
+
+            <button onclick="openPitchModal()" class="px-4 py-2 rounded-full bg-cinema-gold/10 hover:bg-cinema-gold text-cinema-gold hover:text-cinema-black border border-cinema-gold/40 text-xs font-mono font-semibold uppercase tracking-wider transition-all duration-300">
+                Aprobar / Agendar
+            </button>
+        </div>
+    </header>
+
+    <!-- 1. HERO SECTION CINEMATOGRÁFICO -->
+    <section class="relative pt-28 pb-20 lg:pt-32 lg:pb-28 border-b border-cinema-border overflow-hidden">
+        <!-- Iluminación ambiental sutil -->
+        <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[80vw] h-[300px] bg-cinema-amber/5 blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Metadatos superiores del proyecto -->
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6 font-mono text-xs text-cinema-muted">
+                <div class="flex items-center gap-3">
+                    <span class="px-2.5 py-1 rounded bg-cinema-elevated border border-cinema-border text-cinema-gold">CAMPAÑA CIERRE 2026</span>
+                    <span>FORMATO: 2.39:1 ANAMORPHIC</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-cinema-amber">● REC</span>
+                    <span id="hero-live-tc" class="text-white/80">00:00:00:00</span>
+                </div>
+            </div>
+
+            <!-- Título Monumental -->
+            <div class="mb-10">
+                <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-8xl tracking-tight uppercase leading-[0.95] text-white mb-4">
+                    LLEGAMOS Y <span class="text-transparent bg-clip-text bg-gradient-to-r from-cinema-gold via-amber-300 to-cinema-amber">SEGUIMOS</span>
+                </h1>
+                <p class="text-lg sm:text-xl text-cinema-muted max-w-3xl font-light leading-relaxed">
+                    Propuesta Audiovisual de Cierre de Año · <strong class="text-white font-medium">Marca País Venezuela</strong>. Una crónica observacional sobre el empuje cotidiano, la resiliencia tangible y el avance resuelto de un país que no detiene su marcha.
+                </p>
+            </div>
+
+            <!-- SIMULADOR VISUAL INTERACTIVO DE PANTALLA ANAMÓRFICA (2.39:1) -->
+            <div class="relative w-full aspect-anamorphic rounded-2xl overflow-hidden border border-cinema-border bg-black shadow-2xl shadow-black/90 group">
+                <!-- Canvas de visualización cinematográfica dinámica -->
+                <canvas id="heroCinemaCanvas" class="w-full h-full block"></canvas>
+
+                <!-- Capa de textura de película y viñeta -->
+                <div class="absolute inset-0 film-grain opacity-40 pointer-events-none animate-grain"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/50 pointer-events-none"></div>
+
+                <!-- Destello anamórfico horizontal sutil -->
+                <div id="heroFlare" class="absolute top-1/2 left-0 right-0 h-[2px] anamorphic-flare opacity-60 transition-opacity duration-500 pointer-events-none"></div>
+
+                <!-- Guías de encuadre (Safe Margins de cámara de cine) -->
+                <div class="absolute inset-4 sm:inset-8 border border-white/10 pointer-events-none flex flex-col justify-between p-3 sm:p-4">
+                    <div class="flex justify-between items-start font-mono text-[10px] sm:text-xs text-white/60">
+                        <div>
+                            <span class="text-cinema-gold font-bold">SCENE 01</span> — <span id="heroSceneLabel">EL PULSO COLECTIVO (ESTADIO / MULTITUD)</span>
+                        </div>
+                        <div class="hidden sm:block">24 FPS · 3200K · ARRI ALEXA MINI LF</div>
+                    </div>
+
+                    <!-- Cruz central de enfoque -->
+                    <div class="self-center opacity-30">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                    </div>
+
+                    <!-- Subtítulo / Guion en tiempo real dentro del visor -->
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                        <div class="max-w-xl">
+                            <p id="heroCaption" class="font-sans text-xs sm:text-sm md:text-base text-white/90 italic bg-black/50 backdrop-blur-sm px-3 py-1.5 rounded border-l-2 border-cinema-gold">
+                                "Veinte segundos de densidad colectiva: estadio, concierto, comercio activo... hasta el corte en seco."
+                            </p>
+                        </div>
+
+                        <!-- Controles interactivos del visor -->
+                        <div class="pointer-events-auto flex items-center gap-2">
+                            <button onclick="toggleHeroSimulation()" id="heroSimBtn" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-cinema-gold hover:text-cinema-black backdrop-blur-md text-white font-mono text-xs transition-all flex items-center gap-2 border border-white/15">
+                                <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                                <span id="heroSimBtnText">Simular Corte 00:20</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tres Pilares Estratégicos + CTA Principal -->
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-4 gap-4 items-stretch">
+                <div class="p-5 rounded-xl bg-cinema-surface border border-cinema-border flex flex-col justify-between">
+                    <span class="font-mono text-[11px] uppercase tracking-widest text-cinema-gold mb-2">01 / Tono Narrativo</span>
+                    <p class="font-display font-bold text-lg text-white">Seco & Observacional</p>
+                    <p class="text-xs text-cinema-muted mt-1">Sin adornos artificiales ni sentimentalismo prefabricado.</p>
+                </div>
+                <div class="p-5 rounded-xl bg-cinema-surface border border-cinema-border flex flex-col justify-between">
+                    <span class="font-mono text-[11px] uppercase tracking-widest text-cinema-gold mb-2">02 / Formato & Pieza</span>
+                    <p class="font-display font-bold text-lg text-white">Spot Cinematográfico · 60s</p>
+                    <p class="text-xs text-cinema-muted mt-1">Narrativa de cierre 2026 con pulso rítmico ascendente.</p>
+                </div>
+                <div class="p-5 rounded-xl bg-cinema-surface border border-cinema-border flex flex-col justify-between">
+                    <span class="font-mono text-[11px] uppercase tracking-widest text-cinema-gold mb-2">03 / Enfoque Central</span>
+                    <p class="font-display font-bold text-lg text-white">Empuje y Continuidad</p>
+                    <p class="text-xs text-cinema-muted mt-1">De la energía multitudinaria a la determinación individual.</p>
+                </div>
+                <a href="#storyboard" class="p-5 rounded-xl bg-gradient-to-br from-cinema-gold to-cinema-amber text-cinema-black flex flex-col justify-between group hover:brightness-110 transition-all shadow-lg shadow-cinema-gold/10">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-black/75">Pitch Deck</span>
+                        <i data-lucide="arrow-down-right" class="w-5 h-5 transform group-hover:translate-x-1 group-hover:translate-y-1 transition-transform"></i>
+                    </div>
+                    <div>
+                        <p class="font-display font-extrabold text-lg leading-tight">Explorar el Pitch</p>
+                        <p class="text-xs font-medium text-black/80 mt-1">Ver desglose plano a plano →</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. SECCIÓN DE VISIÓN ESTRATÉGICA (EL PORQUÉ) -->
+    <section id="vision" class="py-20 lg:py-28 border-b border-cinema-border relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start reveal">
+                <div class="lg:col-span-5">
+                    <span class="font-mono text-xs uppercase tracking-widest text-cinema-gold block mb-3">01 · Visión Estratégica</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white leading-tight mb-6">
+                        La credibilidad nace de mostrar la calle tal como late.
+                    </h2>
+                    <p class="text-cinema-muted leading-relaxed mb-6">
+                        Para cerrar el año 2026, el mensaje de <strong class="text-white">Marca País Venezuela</strong> requiere madurez narrativa. El ciudadano contemporáneo detecta de inmediato el discurso vacío; en cambio, se reconoce en el esfuerzo tangible, en el estadio lleno, en el comercio activo y en la persona que resuelve su jornada con determinación.
+                    </p>
+                    <blockquote class="p-5 rounded-xl bg-cinema-surface border-l-2 border-cinema-gold text-sm text-white/90 italic">
+                        "No necesitamos adornar diciembre para demostrar que avanzamos. Basta con observar con rigor cinematográfico el movimiento real de nuestra gente."
+                    </blockquote>
+                </div>
+
+                <!-- Tarjetas Comparativas -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <!-- Tarjeta 1: Lo Convencional -->
+                    <div class="p-6 sm:p-8 rounded-2xl bg-cinema-surface/60 border border-cinema-border/80 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="px-3 py-1 rounded-full bg-white/5 text-cinema-muted font-mono text-xs">ENFOQUE TRADICIONAL</span>
+                                <i data-lucide="x-circle" class="w-5 h-5 text-red-400/70"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-white/70 mb-4">Clichés de Temporada</h3>
+                            <ul class="space-y-3.5 text-sm text-cinema-muted">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-red-400/70 mt-0.5">—</span>
+                                    <span>Postales estáticas, luces artificiales y sonrisas posadas frente a cámara.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-red-400/70 mt-0.5">—</span>
+                                    <span>Música navideña genérica que diluye la fuerza institucional del mensaje.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-red-400/70 mt-0.5">—</span>
+                                    <span>Discurso grandilocuente desconectado de la experiencia diaria en la ciudad.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-red-400/70 mt-0.5">—</span>
+                                    <span>Percepción publicitaria efímera que se olvida al cambiar de canal.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="mt-8 pt-4 border-t border-cinema-border/50 font-mono text-xs text-cinema-muted">
+                            IMPACTO: BAJA RECORDACIÓN ORGÁNICA
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 2: Nuestra Propuesta -->
+                    <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-b from-cinema-elevated to-cinema-surface border border-cinema-gold/40 shadow-xl shadow-black/50 flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-cinema-gold/10 blur-2xl pointer-events-none"></div>
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="px-3 py-1 rounded-full bg-cinema-gold/15 text-cinema-gold border border-cinema-gold/30 font-mono text-xs font-semibold">NUESTRA PROPUESTA</span>
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-cinema-gold"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-white mb-4">Pulso Real y Determinación</h3>
+                            <ul class="space-y-3.5 text-sm text-white/90">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-cinema-gold mt-0.5">✦</span>
+                                    <span><strong>Transición rítmica:</strong> De la euforia colectiva (estadio/concierto) a la acción íntima y resuelta.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-cinema-gold mt-0.5">✦</span>
+                                    <span><strong>Acción concreta:</strong> Cargar cajas para la familia, sortear la acera, encender el vehículo y avanzar.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-cinema-gold mt-0.5">✦</span>
+                                    <span><strong>Diciembre nocturno real:</strong> Motos, tráfico vivo, locales iluminados y una ciudad en marcha.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-cinema-gold mt-0.5">✦</span>
+                                    <span><strong>Cierre contundente:</strong> Voz en off sobria del propio protagonista: <em>"Llegamos y seguimos."</em></span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="mt-8 pt-4 border-t border-cinema-gold/20 font-mono text-xs text-cinema-gold">
+                            IMPACTO: IDENTIFICACIÓN Y ORGULLO TANGIBLE
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. DESGLOSE INTERACTIVO DEL SPOT (LÍNEA DE TIEMPO CINEMATOGRÁFICA) -->
+    <section id="storyboard" class="py-20 lg:py-28 border-b border-cinema-border bg-cinema-surface/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 reveal">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-widest text-cinema-gold block mb-3">02 · Arquitectura Narrativa (01:00)</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">Línea de Tiempo Cinematográfica</h2>
+                </div>
+                <p class="text-sm text-cinema-muted max-w-md">
+                    Selecciona cada bloque temporal para explorar la puesta en escena, el diseño sonoro y el propósito estratégico plano por plano.
+                </p>
+            </div>
+
+            <!-- Barra de Tiempo Interactiva (Timeline Scrubber) -->
+            <div class="mb-8 reveal">
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 sm:gap-3" id="timelineTabs">
+                    <!-- Los botones se generan/controlan vía JS para sincronización total -->
+                </div>
+                <!-- Barra de progreso visual de 60 segundos -->
+                <div class="mt-4 h-2 w-full bg-cinema-elevated rounded-full overflow-hidden border border-cinema-border p-0.5">
+                    <div id="timelineProgressBar" class="h-full bg-gradient-to-r from-cinema-gold to-cinema-amber rounded-full transition-all duration-500" style="width: 33.3%;"></div>
+                </div>
+            </div>
+
+            <!-- Visor Detallado del Acto Seleccionado -->
+            <div id="actDetailContainer" class="rounded-2xl bg-cinema-surface border border-cinema-border overflow-hidden shadow-2xl reveal">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <!-- Columna Izquierda: Boceto Visual Cinematográfico Generado en SVG/Canvas -->
+                    <div class="lg:col-span-6 bg-black relative min-h-[280px] sm:min-h-[360px] flex flex-col justify-between p-6 border-b lg:border-b-0 lg:border-r border-cinema-border overflow-hidden">
+                        <div class="flex items-center justify-between z-10 font-mono text-xs">
+                            <span id="actBadge" class="px-2.5 py-1 rounded bg-cinema-gold text-cinema-black font-bold">00:00 – 00:20</span>
+                            <span id="actCameraSpec" class="text-white/70">LENTE 35MM ANAMÓRFICO · PLANOS GENERALES</span>
+                        </div>
+
+                        <!-- Ilustración vectorial dinámica del encuadre -->
+                        <div id="actVisualStage" class="my-auto py-6 flex items-center justify-center z-10">
+                            <!-- Se inyecta SVG cinematográfico por acto -->
+                        </div>
+
+                        <div class="z-10 flex items-center justify-between text-xs font-mono text-cinema-muted border-t border-white/10 pt-3">
+                            <span id="actMoodTag">ATMÓSFERA: DENSIDAD COLECTIVA</span>
+                            <div class="flex gap-2">
+                                <button onclick="prevAct()" class="p-1.5 rounded bg-white/5 hover:bg-white/15 text-white transition" title="Acto anterior">
+                                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                                </button>
+                                <button onclick="nextAct()" class="p-1.5 rounded bg-white/5 hover:bg-white/15 text-white transition" title="Siguiente acto">
+                                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Fondo sutil -->
+                        <div class="absolute inset-0 film-grain opacity-30 pointer-events-none"></div>
+                    </div>
+
+                    <!-- Columna Derecha: Desglose Técnico (Visuales, Sonido, Objetivo) -->
+                    <div class="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
+                        <div>
+                            <h3 id="actTitle" class="font-display font-bold text-2xl sm:text-3xl text-white mb-2">
+                                Acto I: El Pulso Colectivo
+                            </h3>
+                            <p id="actSynopsis" class="text-sm text-cinema-gold font-medium mb-6">
+                                Sincronía multitudinaria en tres escenarios emblemáticos de actividad real.
+                            </p>
+
+                            <div class="space-y-5">
+                                <!-- Bloque 1: Visuales / Cámara -->
+                                <div class="p-4 rounded-xl bg-cinema-elevated/70 border border-cinema-border">
+                                    <div class="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-cinema-gold mb-1.5">
+                                        <i data-lucide="video" class="w-3.5 h-3.5"></i>
+                                        <span>Visuales & Composición de Cámara</span>
+                                    </div>
+                                    <p id="actVisualDesc" class="text-sm text-white/85 leading-relaxed">
+                                        Encadenamiento rítmico de planos generales y medios: la marea humana en un estadio de béisbol, la vibración de un concierto masivo y el flujo incesante de un espacio comercial saturado en diciembre. Cuerpos en movimiento sincronizado.
+                                    </p>
+                                </div>
+
+                                <!-- Bloque 2: Diseño Sonoro -->
+                                <div class="p-4 rounded-xl bg-cinema-elevated/70 border border-cinema-border">
+                                    <div class="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-cinema-amber mb-1.5">
+                                        <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                                        <span>Diseño Sonoro (SFX & Música)</span>
+                                    </div>
+                                    <p id="actSoundDesc" class="text-sm text-white/85 leading-relaxed">
+                                        Ambiente sonoro denso y envolvente: vítores del estadio, graves profundos del concierto y murmullo comercial superpuestos en un crescendo controlado que satura el espacio acústico hasta el límite del segundo 20.
+                                    </p>
+                                </div>
+
+                                <!-- Bloque 3: Objetivo Narrativo -->
+                                <div class="p-4 rounded-xl bg-cinema-elevated/70 border border-cinema-border">
+                                    <div class="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-emerald-400 mb-1.5">
+                                        <i data-lucide="target" class="w-3.5 h-3.5"></i>
+                                        <span>Objetivo Narrativo & Estratégico</span>
+                                    </div>
+                                    <p id="actObjectiveDesc" class="text-sm text-white/85 leading-relaxed">
+                                        Establecer desde el primer cuadro que Venezuela es un país en plena actividad social, cultural y económica. La multitud representa la fuerza agregada antes de individualizar la historia.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sinopsis literal destacada -->
+                        <div class="mt-6 pt-5 border-t border-cinema-border flex items-center justify-between text-xs text-cinema-muted">
+                            <span>Referencia de Guion Literario</span>
+                            <span id="actStepIndicator" class="font-mono text-white">BLOQUE 1 DE 5</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. TRATAMIENTO AUDIOVISUAL Y DISEÑO SONORO (MOODBOARD TÉCNICO + LABORATORIO DE CORTE EN SECO) -->
+    <section id="tratamiento" class="py-20 lg:py-28 border-b border-cinema-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12 reveal">
+                <span class="font-mono text-xs uppercase tracking-widest text-cinema-gold block mb-3">03 · Propuesta Estética & Sensorial</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mb-4">
+                    Tratamiento Audiovisual y Arquitectura Sonora
+                </h2>
+                <p class="text-cinema-muted leading-relaxed">
+                    La fuerza emocional del spot reside en el contraste técnico: una fotografía nocturna cálida y orgánica combinada con una ingeniería de sonido quirúrgica donde el silencio pesa tanto como la multitud.
+                </p>
+            </div>
+
+            <!-- Selector de Pestañas del Moodboard Técnico -->
+            <div class="flex flex-wrap gap-3 mb-8 reveal">
+                <button onclick="switchTreatmentTab('fotografia')" id="tabBtnFotografia" class="px-5 py-2.5 rounded-full font-mono text-xs uppercase tracking-wider font-semibold transition-all bg-cinema-gold text-cinema-black">
+                    Dirección de Fotografía
+                </button>
+                <button onclick="switchTreatmentTab('sonido')" id="tabBtnSonido" class="px-5 py-2.5 rounded-full font-mono text-xs uppercase tracking-wider font-semibold transition-all bg-cinema-elevated text-cinema-muted border border-cinema-border hover:text-white">
+                    Arquitectura Sonora
+                </button>
+            </div>
+
+            <!-- Contenido Dinámico del Moodboard Técnico -->
+            <div id="treatmentContent" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch reveal">
+                <!-- Panel de Especificaciones (Izquierda) -->
+                <div class="lg:col-span-7 space-y-4" id="treatmentCardsContainer">
+                    <!-- Se actualiza dinámicamente entre Fotografía y Sonido -->
+                </div>
+
+                <!-- Laboratorio Interactivo del "Corte en Seco" (Segundo 00:20) -->
+                <div class="lg:col-span-5 rounded-2xl bg-cinema-surface border border-cinema-border p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="font-mono text-xs uppercase tracking-widest text-cinema-amber flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-cinema-amber animate-ping"></span>
+                                Laboratorio Sonoro · 00:20
+                            </span>
+                            <span id="audioEngineStatus" class="font-mono text-[11px] px-2 py-0.5 rounded bg-cinema-elevated text-cinema-muted border border-cinema-border">
+                                LISTO PARA PROBAR
+                            </span>
+                        </div>
+
+                        <h3 class="font-display font-bold text-xl text-white mb-2">
+                            El "Corte en Seco" del Segundo 20
+                        </h3>
+                        <p class="text-xs sm:text-sm text-cinema-muted leading-relaxed mb-6">
+                            Experimenta la transición acústica clave del guion: de la saturación densa de la multitud a la ruptura total en el segundo 00:20, dando paso al sonido crudo de los pasos y el pulso sobrio que acompaña al protagonista.
+                        </p>
+
+                        <!-- Visualizador de Onda Sonora en Canvas -->
+                        <div class="relative rounded-xl bg-black border border-cinema-border p-4 mb-6">
+                            <canvas id="waveformCanvas" class="w-full h-32 block"></canvas>
+                            <div class="flex justify-between items-center mt-2 font-mono text-[11px]">
+                                <span id="wavePhaseLabel" class="text-cinema-gold">FASE 1: DENSIDAD COLECTIVA (00:00 - 00:19)</span>
+                                <span id="waveDbLabel" class="text-cinema-muted">-6 dB LUFS</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <button onclick="runSoundCutDemo()" id="soundDemoBtn" class="w-full py-3.5 px-5 rounded-xl bg-cinema-gold hover:bg-cinema-amber text-cinema-black font-mono text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg shadow-cinema-gold/10">
+                            <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                            <span>Ejecutar Transición Sonora (8s Demo)</span>
+                        </button>
+                        <p class="text-[11px] text-center text-cinema-muted">
+                            *Simulación sintetizada en tiempo real del diseño sonoro y el pulso musical ascendente.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. ENTREGABLES Y ECOSISTEMA DE CAMPAÑA -->
+    <section id="entregables" class="py-20 lg:py-28 bg-cinema-surface/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="font-mono text-xs uppercase tracking-widest text-cinema-gold block mb-3">04 · Propuesta Comercial & Despliegue</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mb-4">
+                    Ecosistema Integral de Campaña
+                </h2>
+                <p class="text-cinema-muted">
+                    Una producción diseñada como matriz audiovisual multiplataforma para maximizar el alcance institucional de Marca País Venezuela durante todo el cierre de año 2026 y el arranque de 2027.
+                </p>
+            </div>
+
+            <!-- Grid de Entregables -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16 reveal">
+                <!-- Entregable 1 -->
+                <div class="p-6 rounded-2xl bg-cinema-surface border border-cinema-border hover:border-cinema-gold/50 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-11 h-11 rounded-xl bg-cinema-gold/10 border border-cinema-gold/30 flex items-center justify-center text-cinema-gold mb-5">
+                            <i data-lucide="film" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-mono text-[11px] text-cinema-gold uppercase">Pieza Matriz</span>
+                        <h3 class="font-display font-bold text-lg text-white mt-1 mb-3">Master Cinematográfico</h3>
+                        <p class="text-sm text-cinema-muted leading-relaxed">
+                            Versión Director's Cut de <strong>60 segundos</strong> y versión televisiva/digital de <strong>45 segundos</strong> en resolución 4K DCI (2.39:1 y 16:9) con mezcla final Dolby / Broadcast.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-cinema-border font-mono text-xs text-white/70">
+                        TV · CINE · YOUTUBE · EVENTOS
+                    </div>
+                </div>
+
+                <!-- Entregable 2 -->
+                <div class="p-6 rounded-2xl bg-cinema-surface border border-cinema-border hover:border-cinema-gold/50 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-11 h-11 rounded-xl bg-cinema-gold/10 border border-cinema-gold/30 flex items-center justify-center text-cinema-gold mb-5">
+                            <i data-lucide="smartphone" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-mono text-[11px] text-cinema-gold uppercase">Ecosistema Social</span>
+                        <h3 class="font-display font-bold text-lg text-white mt-1 mb-3">Adaptaciones Verticales</h3>
+                        <p class="text-sm text-cinema-muted leading-relaxed">
+                            Reencuadre nativo <strong>9:16</strong> (no simple recorte) para Instagram Reels, TikTok y YouTube Shorts. Incluye 3 micro-píldoras temáticas de 15 segundos.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-cinema-border font-mono text-xs text-white/70">
+                        REELS · TIKTOK · SHORTS
+                    </div>
+                </div>
+
+                <!-- Entregable 3 -->
+                <div class="p-6 rounded-2xl bg-cinema-surface border border-cinema-border hover:border-cinema-gold/50 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-11 h-11 rounded-xl bg-cinema-gold/10 border border-cinema-gold/30 flex items-center justify-center text-cinema-gold mb-5">
+                            <i data-lucide="radio" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-mono text-[11px] text-cinema-gold uppercase">Identidad Acústica</span>
+                        <h3 class="font-display font-bold text-lg text-white mt-1 mb-3">Cápsulas Sonoras</h3>
+                        <p class="text-sm text-cinema-muted leading-relaxed">
+                            Cuñas radiales y piezas para Spotify/audio digital de <strong>30s y 20s</strong> aprovechando la potencia narrativa del corte en seco y la locución íntima.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-cinema-border font-mono text-xs text-white/70">
+                        RADIO NACIONAL · SPOTIFY · PODCAST
+                    </div>
+                </div>
+
+                <!-- Entregable 4 -->
+                <div class="p-6 rounded-2xl bg-cinema-surface border border-cinema-border hover:border-cinema-gold/50 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-11 h-11 rounded-xl bg-cinema-gold/10 border border-cinema-gold/30 flex items-center justify-center text-cinema-gold mb-5">
+                            <i data-lucide="camera" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-mono text-[11px] text-cinema-gold uppercase">Gráfica & Prensa</span>
+                        <h3 class="font-display font-bold text-lg text-white mt-1 mb-3">Key Visuals de Campaña</h3>
+                        <p class="text-sm text-cinema-muted leading-relaxed">
+                            Fotografía fija de alto contraste capturada en set durante el rodaje nocturno. Banco de 15 imágenes editoriales para vallas digitales, prensa y RRSS.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-cinema-border font-mono text-xs text-white/70">
+                        OOH · PRENSA · BANNERS
+                    </div>
+                </div>
+            </div>
+
+            <!-- Banner de Cierre y Llamado a la Acción (CTA) -->
+            <div class="rounded-3xl bg-gradient-to-r from-cinema-elevated via-cinema-surface to-cinema-elevated border border-cinema-gold/40 p-8 sm:p-12 lg:p-16 text-center relative overflow-hidden reveal">
+                <div class="absolute inset-0 anamorphic-flare opacity-25 pointer-events-none"></div>
+                <div class="relative z-10 max-w-3xl mx-auto">
+                    <span class="font-mono text-xs uppercase tracking-[0.25em] text-cinema-gold block mb-4">
+                        CIERRE DE AÑO 2026 · MARCA PAÍS VENEZUELA
+                    </span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight mb-6">
+                        "Llegamos y seguimos."
+                    </h2>
+                    <p class="text-base sm:text-lg text-cinema-muted mb-8 leading-relaxed">
+                        Estamos listos para activar la preproducción, locaciones nocturnas y casting observacional. Agendemos la sesión ejecutiva para revisar cronograma de rodaje y presupuesto cerrado.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <button onclick="openPitchModal()" class="w-full sm:w-auto px-8 py-4 rounded-full bg-cinema-gold hover:bg-cinema-amber text-cinema-black font-mono text-xs sm:text-sm font-bold uppercase tracking-wider transition-all shadow-xl shadow-cinema-gold/20 flex items-center justify-center gap-2">
+                            <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                            <span>Agendar Presentación / Aprobar Preproducción</span>
+                        </button>
+                        <button onclick="copyPitchSummary()" id="copySummaryBtn" class="w-full sm:w-auto px-6 py-4 rounded-full bg-white/5 hover:bg-white/10 text-white border border-cinema-border font-mono text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="copy" class="w-4 h-4 text-cinema-gold"></i>
+                            <span>Copiar Sinopsis Ejecutiva</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER MINIMALISTA -->
+    <footer class="py-10 border-t border-cinema-border text-xs text-cinema-muted">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="font-mono">
+                <span class="text-white font-semibold">LLEGAMOS Y SEGUIMOS</span> · Propuesta Creativa & Producción Audiovisual
+            </div>
+            <div class="font-mono text-center sm:text-right">
+                Presentación Confidencial para <span class="text-cinema-gold">Marca País Venezuela</span> · Diciembre 2026
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL INTERACTIVO DE APROBACIÓN / AGENDA EJECUTIVA -->
+    <div id="pitchModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+        <div class="w-full max-w-lg rounded-2xl bg-cinema-surface border border-cinema-gold/40 p-6 sm:p-8 shadow-2xl relative animate-fade-in">
+            <button onclick="closePitchModal()" class="absolute top-5 right-5 text-cinema-muted hover:text-white transition">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div id="modalFormState">
+                <span class="font-mono text-[11px] uppercase tracking-widest text-cinema-gold">Siguiente Paso · Producción</span>
+                <h3 class="font-display font-bold text-2xl text-white mt-1 mb-2">
+                    Activar Preproducción
+                </h3>
+                <p class="text-xs sm:text-sm text-cinema-muted mb-6">
+                    Completa los datos del comité evaluador de Marca País Venezuela para coordinar la mesa técnica y el plan de rodaje de diciembre.
+                </p>
+
+                <form onsubmit="handlePitchSubmit(event)" class="space-y-4">
+                    <div>
+                        <label class="block font-mono text-xs text-white/80 mb-1.5">Nombre y Cargo del Tomador de Decisión</label>
+                        <input type="text" required placeholder="Ej. Dirección Ejecutiva / Coordinación de Comunicaciones" class="w-full px-4 py-3 rounded-xl bg-cinema-black border border-cinema-border text-sm text-white focus:outline-none focus:border-cinema-gold">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block font-mono text-xs text-white/80 mb-1.5">Correo Institucional</label>
+                            <input type="email" required placeholder="nombre@marcapais.gob.ve" class="w-full px-4 py-3 rounded-xl bg-cinema-black border border-cinema-border text-sm text-white focus:outline-none focus:border-cinema-gold">
+                        </div>
+                        <div>
+                            <label class="block font-mono text-xs text-white/80 mb-1.5">Acción Solicitada</label>
+                            <select class="w-full px-4 py-3 rounded-xl bg-cinema-black border border-cinema-border text-sm text-white focus:outline-none focus:border-cinema-gold">
+                                <option value="reunion">Agendar Presentación Ejecutiva</option>
+                                <option value="luzverde">Luz Verde a Preproducción & Casting</option>
+                                <option value="presupuesto">Solicitar Desglose Presupuestario</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block font-mono text-xs text-white/80 mb-1.5">Notas o Requerimientos Específicos (Opcional)</label>
+                        <textarea rows="3" placeholder="Ej. Fechas tentativas de lanzamiento, locaciones prioritarias o versiones adicionales..." class="w-full px-4 py-3 rounded-xl bg-cinema-black border border-cinema-border text-sm text-white focus:outline-none focus:border-cinema-gold"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-cinema-gold hover:bg-cinema-amber text-cinema-black font-mono text-xs font-bold uppercase tracking-wider transition-all mt-2">
+                        Confirmar Solicitud Ejecutiva
+                    </button>
+                </form>
+            </div>
+
+            <!-- Estado de Confirmación dentro del Modal (Sin alert) -->
+            <div id="modalSuccessState" class="hidden text-center py-6">
+                <div class="w-14 h-14 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="check" class="w-7 h-7"></i>
+                </div>
+                <h4 class="font-display font-bold text-2xl text-white mb-2">Solicitud Registrada</h4>
+                <p class="text-sm text-cinema-muted mb-6">
+                    Nuestro productor ejecutivo ha recibido la notificación para presentar el dossier técnico y cronograma de <strong class="text-white">"Llegamos y seguimos"</strong> al equipo de Marca País Venezuela.
+                </p>
+                <button onclick="closePitchModal()" class="px-6 py-2.5 rounded-full bg-cinema-elevated hover:bg-cinema-gold hover:text-cinema-black border border-cinema-border font-mono text-xs uppercase transition-all">
+                    Volver al Pitch Deck
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICACIÓN FLOTANTE (Reemplazo elegante de alert) -->
+    <div id="toastBanner" class="fixed bottom-6 right-6 z-50 translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="px-5 py-3.5 rounded-xl bg-cinema-elevated border border-cinema-gold/50 shadow-2xl flex items-center gap-3 text-xs font-mono text-white">
+            <i data-lucide="check-circle" class="w-4 h-4 text-cinema-gold"></i>
+            <span id="toastMessage">Sinopsis copiada al portapapeles.</span>
+        </div>
+    </div>
+
+    <script>
+        // Inicializar iconos Lucide
+        lucide.createIcons();
+
+        // ==========================================
+        // 1. DATOS DEL STORYBOARD INTERACTIVO (5 ACTOS)
+        // ==========================================
+        const storyboardActs = [
+            {
+                id: 0,
+                tabLabel: "00:00 – 00:20",
+                tabTitle: "El Pulso Colectivo",
+                timecode: "00:00 – 00:20",
+                cameraSpec: "LENTE 35MM ANAMÓRFICO · PLANOS GENERALES Y MEDIOS",
+                moodTag: "ATMÓSFERA: DENSIDAD Y SINCRONÍA",
+                title: "Acto I: El Pulso Colectivo",
+                synopsis: "Estadio de béisbol, concierto masivo y espacio comercial saturado en diciembre.",
+                visualDesc: "Durante los primeros veinte segundos, la pieza encadena planos generales y medios de un estadio de béisbol repleto, un concierto masivo y un espacio comercial saturado. Capturamos cuerpos en sincronía, gestos compartidos y el ritmo frenético de la temporada.",
+                soundDesc: "Ambiente sonoro denso y envolvente: rugido de las gradas, graves de música en vivo y el bullicio comercial superpuestos en capas que crecen en intensidad hasta el segundo 20.",
+                objectiveDesc: "Proyectar de entrada un país vivo, activo y en movimiento colectivo, evitando postales pasivas y apostando por energía ciudadana real.",
+                progress: 20,
+                svg: `
+                    <svg viewBox="0 0 400 180" class="w-full max-w-md h-auto">
+                        <!-- Horizonte de estadio / multitud -->
+                        <defs>
+                            <radialGradient id="crowdGlow" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.4"/>
+                                <stop offset="100%" stop-color="#0A0A0C" stop-opacity="0"/>
+                            </radialGradient>
+                        </defs>
+                        <ellipse cx="200" cy="95" rx="170" ry="65" fill="url(#crowdGlow)"/>
+                        <!-- Reflectores de estadio -->
+                        <circle cx="80" cy="35" r="4" fill="#FDE68A"/>
+                        <circle cx="320" cy="35" r="4" fill="#FDE68A"/>
+                        <line x1="80" y1="35" x2="170" y2="110" stroke="#F59E0B" stroke-opacity="0.25" stroke-width="18"/>
+                        <line x1="320" y1="35" x2="230" y2="110" stroke="#F59E0B" stroke-opacity="0.25" stroke-width="18"/>
+                        <!-- Siluetas de multitud sincronizada -->
+                        <g fill="#D4AF37" fill-opacity="0.85">
+                            <circle cx="70" cy="120" r="6"/><rect x="64" y="128" width="12" height="24" rx="4"/>
+                            <circle cx="105" cy="115" r="6"/><rect x="99" y="123" width="12" height="28" rx="4"/>
+                            <circle cx="140" cy="122" r="6"/><rect x="134" y="130" width="12" height="22" rx="4"/>
+                            <circle cx="175" cy="112" r="7"/><rect x="168" y="121" width="14" height="30" rx="4"/>
+                            <circle cx="215" cy="114" r="7"/><rect x="208" y="123" width="14" height="28" rx="4"/>
+                            <circle cx="255" cy="120" r="6"/><rect x="249" y="128" width="12" height="24" rx="4"/>
+                            <circle cx="290" cy="115" r="6"/><rect x="284" y="123" width="12" height="28" rx="4"/>
+                            <circle cx="325" cy="122" r="6"/><rect x="319" y="130" width="12" height="22" rx="4"/>
+                        </g>
+                        <text x="200" y="170" text-anchor="middle" fill="#8A8A98" font-family="JetBrains Mono" font-size="10">ESTADIO · CONCIERTO · COMERCIO ACTIVO</text>
+                    </svg>
+                `
+            },
+            {
+                id: 1,
+                tabLabel: "00:20",
+                tabTitle: "El Corte en Seco",
+                timecode: "00:20 EXACT",
+                cameraSpec: "CORTE DIRECTO · TRANSICIÓN DE ESCALA",
+                moodTag: "ATMÓSFERA: RUPTURA QUIRÚRGICA",
+                title: "Punto de Giro: El Corte en Seco",
+                synopsis: "Ruptura sonora total. El ruido masivo desaparece en un instante.",
+                visualDesc: "Al llegar exactamente al segundo veinte, el montaje corta de golpe la amplitud multitudinaria para estrechar el encuadre hacia un plano cerrado sobre el protagonista en movimiento.",
+                soundDesc: "Silencio abrupto. Todo el ambiente denso de los primeros veinte segundos se corta en seco, dejando únicamente la respiración, el roce de las bolsas y el primer paso firme sobre el concreto.",
+                objectiveDesc: "Generar un gancho sensorial inmediato en el espectador y trasladar la épica colectiva hacia la responsabilidad y el empuje del individuo.",
+                progress: 35,
+                svg: `
+                    <svg viewBox="0 0 400 180" class="w-full max-w-md h-auto">
+                        <!-- Onda sonora que se corta en seco a la mitad -->
+                        <path d="M 30 90 L 45 55 L 60 125 L 75 40 L 90 140 L 105 50 L 120 130 L 135 45 L 150 135 L 165 60 L 180 120 L 195 90" fill="none" stroke="#F59E0B" stroke-width="2.5"/>
+                        <!-- Línea vertical de corte en seco -->
+                        <line x1="200" y1="25" x2="200" y2="155" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="4 4"/>
+                        <!-- Línea plana / silencio quirúrgico -->
+                        <line x1="200" y1="90" x2="370" y2="90" stroke="#D4AF37" stroke-width="2"/>
+                        <circle cx="200" cy="90" r="6" fill="#FFFFFF"/>
+                        <text x="115" y="25" text-anchor="middle" fill="#F59E0B" font-family="JetBrains Mono" font-size="9">SATURACIÓN</text>
+                        <text x="285" y="25" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono" font-size="9">CORTE EN SECO 00:20</text>
+                        <text x="200" y="170" text-anchor="middle" fill="#8A8A98" font-family="JetBrains Mono" font-size="10">DEL RUIDO MASIVO AL FOCO ÍNTIMO</text>
+                    </svg>
+                `
+            },
+            {
+                id: 2,
+                tabLabel: "00:21 – 00:40",
+                tabTitle: "La Determinación",
+                timecode: "00:21 – 00:40",
+                cameraSpec: "CÁMARA EN MANO · SEGUIMIENTO DINÁMICO",
+                moodTag: "ATMÓSFERA: ACCIÓN CONCRETA",
+                title: "Acto II: La Determinación",
+                synopsis: "Salida con bolsas y cajas, agilidad en la acera, carga en el vehículo y arranque.",
+                visualDesc: "El foco se estrecha en la acción física: el protagonista sale de la zona de compras cargando bolsas y cajas para su familia, esquiva con agilidad el flujo peatonal en una acera concurrida, acomoda la carga en el vehículo y arranca.",
+                soundDesc: "Diseño sonoro crudo y táctil: el peso de las cajas al entrar en la maletera, el cierre seco de la puerta, el encendido del motor y el inicio de un pulso musical minimalista y sobrio.",
+                objectiveDesc: "Dignificar el esfuerzo cotidiano del ciudadano que trabaja, provee para su familia y resuelve sin detenerse ante el ritmo exigente de la ciudad.",
+                progress: 60,
+                svg: `
+                    <svg viewBox="0 0 400 180" class="w-full max-w-md h-auto">
+                        <!-- Líneas de perspectiva de acera / movimiento -->
+                        <line x1="40" y1="145" x2="360" y2="145" stroke="#26262F" stroke-width="2"/>
+                        <!-- Protagonista avanzando con cajas -->
+                        <circle cx="155" cy="65" r="10" fill="#D4AF37"/>
+                        <path d="M 155 78 L 150 115 L 135 145 M 150 115 L 170 145" stroke="#D4AF37" stroke-width="4" stroke-linecap="round" fill="none"/>
+                        <!-- Cajas y bolsas sostenidas -->
+                        <rect x="162" y="82" width="26" height="22" rx="3" fill="#F59E0B" fill-opacity="0.85"/>
+                        <rect x="166" y="66" width="20" height="15" rx="2" fill="#FDE68A" fill-opacity="0.85"/>
+                        <!-- Silueta estilizada del vehículo esperando -->
+                        <path d="M 235 125 L 250 100 L 315 100 L 335 125 L 345 125 L 345 140 L 225 140 L 225 125 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="2"/>
+                        <circle cx="252" cy="140" r="8" fill="#0A0A0C" stroke="#D4AF37" stroke-width="2"/>
+                        <circle cx="320" cy="140" r="8" fill="#0A0A0C" stroke="#D4AF37" stroke-width="2"/>
+                        <!-- Flechas de dirección -->
+                        <path d="M 195 95 L 218 95" stroke="#D4AF37" stroke-width="2" stroke-dasharray="3 3"/>
+                        <text x="200" y="170" text-anchor="middle" fill="#8A8A98" font-family="JetBrains Mono" font-size="10">ACERA CONCURRIDA · CARGA · ARRANQUE</text>
+                    </svg>
+                `
+            },
+            {
+                id: 3,
+                tabLabel: "00:41 – 00:55",
+                tabTitle: "El Tránsito Urbano",
+                timecode: "00:41 – 00:55",
+                cameraSpec: "RIG VEHICULAR · BOKEH NOCTURNO ANAMÓRFICO",
+                moodTag: "ATMÓSFERA: NOCHE ENCENDIDA",
+                title: "Acto III: El Tránsito Urbano",
+                synopsis: "Motos, peatones, locales iluminados e incorporación al flujo principal.",
+                visualDesc: "El recorrido atraviesa el movimiento urbano —motos que pasan con agilidad, peatones cruzando, locales comerciales iluminados y tráfico nocturno de diciembre— hasta incorporarse con aplomo al flujo principal en una noche encendida.",
+                soundDesc: "Textura sonora urbana integrada: motores, pasos, ráfagas de tránsito nocturno de diciembre y el pulso musical que crece con sobriedad, ganando cuerpo y determinación sin perder el tono seco.",
+                objectiveDesc: "Mostrar una Venezuela nocturna, iluminada y productiva. La incorporación fluida a la autopista o avenida principal simboliza el rumbo claro hacia adelante.",
+                progress: 82,
+                svg: `
+                    <svg viewBox="0 0 400 180" class="w-full max-w-md h-auto">
+                        <!-- Autopista nocturna en perspectiva -->
+                        <polygon points="160,75 240,75 370,150 30,150" fill="#18181E" stroke="#26262F" stroke-width="1.5"/>
+                        <line x1="200" y1="75" x2="200" y2="150" stroke="#D4AF37" stroke-width="2" stroke-dasharray="8 8"/>
+                        <!-- Luces bokeh urbanas de diciembre -->
+                        <circle cx="70" cy="60" r="8" fill="#F59E0B" fill-opacity="0.35"/>
+                        <circle cx="95" cy="52" r="5" fill="#FDE68A" fill-opacity="0.5"/>
+                        <circle cx="315" cy="58" r="9" fill="#F59E0B" fill-opacity="0.35"/>
+                        <circle cx="340" cy="68" r="6" fill="#EF4444" fill-opacity="0.4"/>
+                        <!-- Estelas de luces de tráfico -->
+                        <path d="M 135 120 Q 170 95 185 80" stroke="#F59E0B" stroke-width="3" fill="none" stroke-linecap="round"/>
+                        <path d="M 265 120 Q 230 95 215 80" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <text x="200" y="170" text-anchor="middle" fill="#8A8A98" font-family="JetBrains Mono" font-size="10">MOTOS · LOCALES ILUMINADOS · FLUJO PRINCIPAL</text>
+                    </svg>
+                `
+            },
+            {
+                id: 4,
+                tabLabel: "00:56 – 01:00",
+                tabTitle: "Cierre y Continuidad",
+                timecode: "00:56 – 01:00",
+                cameraSpec: "PLANO FINAL · VOZ EN OFF · CORTE A NEGRO",
+                moodTag: "ATMÓSFERA: PRESENCIA Y CONTINUIDAD",
+                title: "Cierre: Presencia y Continuidad",
+                synopsis: "Voz en off seca del protagonista: 'Llegamos y seguimos' y corte a negro.",
+                visualDesc: "El protagonista ya integrado en el flujo principal nocturno, con mirada serena y resuelta hacia el frente. El movimiento de la ciudad se refleja en el parabrisas antes de un corte seco a negro con el sello institucional de Marca País Venezuela.",
+                soundDesc: "El pulso musical alcanza su punto más firme y sobrio, se detiene de golpe dejando limpia la voz en off del propio actor, cercana y sin grandilocuencia: 'Llegamos y seguimos.' Corte a negro.",
+                objectiveDesc: "Sintetizar en tres palabras la narrativa país de cierre de año: superamos los retos del 2026 ('Llegamos') y mantenemos el impulso productivo hacia el futuro ('y seguimos').",
+                progress: 100,
+                svg: `
+                    <svg viewBox="0 0 400 180" class="w-full max-w-md h-auto">
+                        <rect x="40" y="25" width="320" height="120" rx="8" fill="#050507" stroke="#D4AF37" stroke-opacity="0.5" stroke-width="1.5"/>
+                        <text x="200" y="82" text-anchor="middle" fill="#FFFFFF" font-family="Syne" font-weight="800" font-size="20" letter-spacing="2">"LLEGAMOS Y SEGUIMOS."</text>
+                        <line x1="140" y1="98" x2="260" y2="98" stroke="#D4AF37" stroke-width="1.5"/>
+                        <text x="200" y="118" text-anchor="middle" fill="#D4AF37" font-family="JetBrains Mono" font-size="9" letter-spacing="3">MARCA PAÍS VENEZUELA</text>
+                        <text x="200" y="170" text-anchor="middle" fill="#8A8A98" font-family="JetBrains Mono" font-size="10">VOZ EN OFF SECA · CORTE A NEGRO</text>
+                    </svg>
+                `
+            }
+        ];
+
+        let currentActIndex = 0;
+
+        function renderTimelineTabs() {
+            const container = document.getElementById('timelineTabs');
+            container.innerHTML = storyboardActs.map((act, idx) => {
+                const isActive = idx === currentActIndex;
+                return `
+                    <button onclick="selectAct(${idx})" class="p-3.5 rounded-xl text-left border transition-all duration-300 ${
+                        isActive
+                        ? 'bg-cinema-elevated border-cinema-gold shadow-lg shadow-cinema-gold/10'
+                        : 'bg-cinema-surface/60 border-cinema-border hover:border-white/30'
+                    }">
+                        <span class="block font-mono text-[11px] ${isActive ? 'text-cinema-gold font-bold' : 'text-cinema-muted'}">
+                            ${act.tabLabel}
+                        </span>
+                        <span class="block font-display font-bold text-xs sm:text-sm mt-1 truncate ${isActive ? 'text-white' : 'text-white/70'}">
+                            ${act.tabTitle}
+                        </span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectAct(index) {
+            currentActIndex = index;
+            const act = storyboardActs[index];
+
+            renderTimelineTabs();
+
+            document.getElementById('timelineProgressBar').style.width = `${act.progress}%`;
+            document.getElementById('actBadge').textContent = act.timecode;
+            document.getElementById('actCameraSpec').textContent = act.cameraSpec;
+            document.getElementById('actMoodTag').textContent = act.moodTag;
+            document.getElementById('actTitle').textContent = act.title;
+            document.getElementById('actSynopsis').textContent = act.synopsis;
+            document.getElementById('actVisualDesc').textContent = act.visualDesc;
+            document.getElementById('actSoundDesc').textContent = act.soundDesc;
+            document.getElementById('actObjectiveDesc').textContent = act.objectiveDesc;
+            document.getElementById('actStepIndicator').textContent = `BLOQUE ${index + 1} DE ${storyboardActs.length}`;
+            document.getElementById('actVisualStage').innerHTML = act.svg;
+        }
+
+        function nextAct() {
+            selectAct((currentActIndex + 1) % storyboardActs.length);
+        }
+
+        function prevAct() {
+            selectAct((currentActIndex - 1 + storyboardActs.length) % storyboardActs.length);
+        }
+
+        // Inicializar Storyboard
+        selectAct(0);
+
+        // ==========================================
+        // 2. MOODBOARD TÉCNICO (FOTOGRAFÍA VS SONIDO)
+        // ==========================================
+        const treatmentData = {
+            fotografia: [
+                {
+                    code: "OPTICS // 2.39:1 ANAMORPHIC",
+                    title: "Lentes Anamórficos & Horizontes Amplios",
+                    desc: "Captura en formato panorámico 2.39:1 para abarcar tanto la densidad de las multitudes como la profundidad de las avenidas nocturnas, generando destellos horizontales cálidos en los faros y luminarias de diciembre."
+                },
+                {
+                    code: "LIGHTING // NATURAL & URBAN AMBER",
+                    title: "Iluminación Nocturna Real de Diciembre",
+                    desc: "Sin esquemas artificiales de estudio. Aprovechamos las luces reales de los locales comerciales, vitrinas, letreros urbanos y faros de vehículos para construir un contraste rico entre sombras profundas y tonos ámbar/dorados."
+                },
+                {
+                    code: "CAMERA // OBSERVATIONAL HANDHELD",
+                    title: "Cámara Observacional y Seguimiento Físico",
+                    desc: "Transición desde planos generales estables en el estadio hacia cámara en mano ágil que acompaña el peso de las cajas, el paso rápido en la acera y el montaje vehicular fluido en movimiento."
+                }
+            ],
+            sonido: [
+                {
+                    code: "STAGE 01 // ACOUSTIC DENSITY",
+                    title: "Saturación Ambiental Estratificada (00:00 - 00:19)",
+                    desc: "Diseño multicapa que entrelaza el clamor de un juego de béisbol, subgraves de concierto y murmullos de comercio activo, creando una masa sonora física que prepara el impacto del corte."
+                },
+                {
+                    code: "STAGE 02 // HARD CUT & FOLEY",
+                    title: "Silencio Quirúrgico y Foley Crudo (00:20)",
+                    desc: "El corte en seco elimina toda reverberación colectiva. Cada sonido cotidiano —el roce del cartón, los pasos, el seguro de la maletera, el arranque del motor— adquiere protagonismo táctil."
+                },
+                {
+                    code: "STAGE 03 // SOBER PULSE & VOICEOVER",
+                    title: "Pulso Musical Sobrio y Voz en Off Íntima",
+                    desc: "Una base rítmica minimalista asciende con contención durante el trayecto nocturno, deteniéndose justo antes del cierre para dejar limpia y cercana la voz del protagonista: 'Llegamos y seguimos.'"
+                }
+            ]
+        };
+
+        function switchTreatmentTab(tab) {
+            const btnFoto = document.getElementById('tabBtnFotografia');
+            const btnSonido = document.getElementById('tabBtnSonido');
+            const container = document.getElementById('treatmentCardsContainer');
+
+            if (tab === 'fotografia') {
+                btnFoto.className = "px-5 py-2.5 rounded-full font-mono text-xs uppercase tracking-wider font-semibold transition-all bg-cinema-gold text-cinema-black";
+                btnSonido.className = "px-5 py-2.5 rounded-full font-mono text-xs uppercase tracking-wider font-semibold transition-all bg-cinema-elevated text-cinema-muted border border-cinema-border hover:text-white";
+            } else {
+                btnSonido.className = "px-5 py-2.5 rounded-full font-mono text-xs uppercase tracking-wider font-semibold transition-all bg-cinema-gold text-cinema-black";
+                btnFoto.className = "px-5 py-2.5 rounded-full font-mono text-xs uppercase tracking-wider font-semibold transition-all bg-cinema-elevated text-cinema-muted border border-cinema-border hover:text-white";
+            }
+
+            container.innerHTML = treatmentData[tab].map(item => `
+                <div class="p-6 rounded-2xl bg-cinema-surface border border-cinema-border hover:border-cinema-gold/30 transition-all">
+                    <span class="font-mono text-[11px] text-cinema-gold tracking-wider block mb-1.5">${item.code}</span>
+                    <h4 class="font-display font-bold text-lg text-white mb-2">${item.title}</h4>
+                    <p class="text-sm text-cinema-muted leading-relaxed">${item.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        // Inicializar Moodboard
+        switchTreatmentTab('fotografia');
+
+        // ==========================================
+        // 3. SIMULADOR VISUAL EN CANVAS (HERO 2.39:1)
+        // ==========================================
+        const heroCanvas = document.getElementById('heroCinemaCanvas');
+        const heroCtx = heroCanvas.getContext('2d');
+        let heroMode = 'collective'; // 'collective' o 'individual'
+        let heroParticles = [];
+
+        function resizeHeroCanvas() {
+            const rect = heroCanvas.getBoundingClientRect();
+            heroCanvas.width = rect.width * window.devicePixelRatio;
+            heroCanvas.height = rect.height * window.devicePixelRatio;
+            heroCtx.scale(window.devicePixelRatio, window.devicePixelRatio);
+            initHeroParticles(rect.width, rect.height);
+        }
+
+        function initHeroParticles(w, h) {
+            heroParticles = [];
+            const count = 65;
+            for (let i = 0; i < count; i++) {
+                heroParticles.push({
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    r: Math.random() * 3 + 1,
+                    vx: (Math.random() - 0.5) * 1.5,
+                    vy: (Math.random() - 0.5) * 1.5,
+                    alpha: Math.random() * 0.7 + 0.2,
+                    color: Math.random() > 0.3 ? '#F59E0B' : '#D4AF37'
+                });
+            }
+        }
+
+        function animateHeroCanvas() {
+            const rect = heroCanvas.getBoundingClientRect();
+            const w = rect.width;
+            const h = rect.height;
+
+            heroCtx.clearRect(0, 0, w, h);
+
+            // Fondo cinematográfico degradado
+            const bgGrad = heroCtx.createRadialGradient(w * 0.5, h * 0.5, 10, w * 0.5, h * 0.5, w * 0.7);
+            if (heroMode === 'collective') {
+                bgGrad.addColorStop(0, '#231A0C');
+                bgGrad.addColorStop(1, '#070709');
+            } else {
+                bgGrad.addColorStop(0, '#14171F');
+                bgGrad.addColorStop(1, '#050507');
+            }
+            heroCtx.fillStyle = bgGrad;
+            heroCtx.fillRect(0, 0, w, h);
+
+            if (heroMode === 'collective') {
+                // Simulación de multitud sincronizada y luces de estadio/concierto
+                heroParticles.forEach(p => {
+                    p.x += p.vx * 1.8;
+                    p.y += Math.sin(Date.now() * 0.005 + p.x * 0.02) * 0.8;
+                    if (p.x < 0) p.x = w;
+                    if (p.x > w) p.x = 0;
+
+                    heroCtx.beginPath();
+                    heroCtx.arc(p.x, p.y, p.r * 2.2, 0, Math.PI * 2);
+                    heroCtx.fillStyle = p.color;
+                    heroCtx.globalAlpha = p.alpha * 0.55;
+                    heroCtx.fill();
+                });
+            } else {
+                // Simulación del recorrido nocturno resuelto (líneas de avance urbano y luces bokeh)
+                heroParticles.forEach((p, idx) => {
+                    p.x -= (2.5 + (idx % 4)); // Movimiento hacia adelante
+                    if (p.x < -20) p.x = w + 20;
+
+                    // Estelas luminosas urbanas
+                    heroCtx.beginPath();
+                    heroCtx.moveTo(p.x, p.y);
+                    heroCtx.lineTo(p.x + 28, p.y);
+                    heroCtx.strokeStyle = idx % 5 === 0 ? '#EF4444' : '#F59E0B';
+                    heroCtx.lineWidth = p.r * 0.9;
+                    heroCtx.globalAlpha = p.alpha * 0.7;
+                    heroCtx.stroke();
+                });
+
+                // Punto focal central: el vehículo/protagonista avanzando con aplomo
+                heroCtx.globalAlpha = 0.9;
+                heroCtx.beginPath();
+                heroCtx.arc(w * 0.5, h * 0.52, 6, 0, Math.PI * 2);
+                heroCtx.fillStyle = '#FFFFFF';
+                heroCtx.fill();
+            }
+
+            heroCtx.globalAlpha = 1;
+            requestAnimationFrame(animateHeroCanvas);
+        }
+
+        function toggleHeroSimulation() {
+            const label = document.getElementById('heroSceneLabel');
+            const caption = document.getElementById('heroCaption');
+            const btnText = document.getElementById('heroSimBtnText');
+            const flare = document.getElementById('heroFlare');
+
+            if (heroMode === 'collective') {
+                heroMode = 'individual';
+                label.textContent = "ACTO II-III · ACCIÓN CONCRETA Y TRÁNSITO NOCTURNO";
+                caption.textContent = "\"Corte en seco (00:20). Carga en el vehículo, arranque y avance resuelto en una noche encendida.\"";
+                btnText.textContent = "Volver a Pulso Colectivo";
+                flare.style.opacity = "0.95";
+            } else {
+                heroMode = 'collective';
+                label.textContent = "ACTO I · EL PULSO COLECTIVO (ESTADIO / MULTITUD)";
+                caption.textContent = "\"Veinte segundos de densidad colectiva: estadio, concierto, comercio activo... hasta el corte en seco.\"";
+                btnText.textContent = "Simular Corte 00:20";
+                flare.style.opacity = "0.5";
+            }
+        }
+
+        // Reloj de Timecode en vivo en el Hero
+        let tcFrames = 0;
+        setInterval(() => {
+            tcFrames++;
+            const frames = tcFrames % 24;
+            const totalSeconds = Math.floor(tcFrames / 24) % 60;
+            const tcDisplay = `00:00:${String(totalSeconds).padStart(2, '0')}:${String(frames).padStart(2, '0')}`;
+            const el = document.getElementById('hero-live-tc');
+            if (el) el.textContent = tcDisplay;
+        }, 1000 / 24);
+
+        window.addEventListener('resize', resizeHeroCanvas);
+        resizeHeroCanvas();
+        animateHeroCanvas();
+
+        // ==========================================
+        // 4. LABORATORIO SONORO INTERACTIVO (TONE.JS + WAVEFORM)
+        // ==========================================
+        const waveCanvas = document.getElementById('waveformCanvas');
+        const waveCtx = waveCanvas.getContext('2d');
+        let waveState = 'idle'; // 'idle', 'crowd', 'silence', 'pulse'
+        let isDemoRunning = false;
+
+        function drawWaveform() {
+            const rect = waveCanvas.getBoundingClientRect();
+            if (waveCanvas.width !== rect.width) {
+                waveCanvas.width = rect.width;
+                waveCanvas.height = rect.height;
+            }
+            const w = waveCanvas.width;
+            const h = waveCanvas.height;
+            const mid = h / 2;
+
+            waveCtx.clearRect(0, 0, w, h);
+
+            // Línea base
+            waveCtx.strokeStyle = '#26262F';
+            waveCtx.lineWidth = 1;
+            waveCtx.beginPath();
+            waveCtx.moveTo(0, mid);
+            waveCtx.lineTo(w, mid);
+            waveCtx.stroke();
+
+            waveCtx.beginPath();
+            for (let x = 0; x < w; x += 3) {
+                let amp = 2;
+                if (waveState === 'crowd') {
+                    amp = (Math.sin(x * 0.08 + Date.now() * 0.02) * 28) + (Math.random() - 0.5) * 32;
+                    waveCtx.strokeStyle = '#F59E0B';
+                } else if (waveState === 'silence') {
+                    amp = (Math.random() - 0.5) * 2; // Silencio quirúrgico
+                    waveCtx.strokeStyle = '#FFFFFF';
+                } else if (waveState === 'pulse') {
+                    const beat = Math.abs(Math.sin(Date.now() * 0.006));
+                    amp = Math.sin(x * 0.04 - Date.now() * 0.01) * (22 * beat);
+                    waveCtx.strokeStyle = '#D4AF37';
+                } else {
+                    amp = Math.sin(x * 0.03 + Date.now() * 0.003) * 8;
+                    waveCtx.strokeStyle = '#D4AF37';
+                }
+
+                const y = mid + amp;
+                if (x === 0) waveCtx.moveTo(x, y);
+                else waveCtx.lineTo(x, y);
+            }
+            waveCtx.lineWidth = 2;
+            waveCtx.stroke();
+
+            requestAnimationFrame(drawWaveform);
+        }
+        drawWaveform();
+
+        async function runSoundCutDemo() {
+            if (isDemoRunning) return;
+            isDemoRunning = true;
+
+            const btn = document.getElementById('soundDemoBtn');
+            const status = document.getElementById('audioEngineStatus');
+            const phaseLabel = document.getElementById('wavePhaseLabel');
+            const dbLabel = document.getElementById('waveDbLabel');
+
+            btn.disabled = true;
+            btn.classList.add('opacity-60');
+
+            try {
+                await Tone.start();
+
+                // Fase 1: Ruido de multitud denso (0 a 3s)
+                waveState = 'crowd';
+                status.textContent = "REPRODUCIENDO FASE 1";
+                status.className = "font-mono text-[11px] px-2 py-0.5 rounded bg-cinema-amber/20 text-cinema-amber border border-cinema-amber/40";
+                phaseLabel.textContent = "00:00 - 00:19 · DENSIDAD COLECTIVA (ESTADIO/CONCIERTO)";
+                dbLabel.textContent = "-4.5 dB LUFS";
+
+                const crowdNoise = new Tone.Noise("pink").start();
+                const filter = new Tone.AutoFilter({ frequency: 2.5, baseFrequency: 180, octaves: 3 }).toDestination().start();
+                const gain = new Tone.Gain(0.18).connect(filter);
+                crowdNoise.connect(gain);
+
+                // Fase 2: Corte en seco al segundo 3.2 (simula el segundo 00:20)
+                setTimeout(() => {
+                    crowdNoise.stop();
+                    crowdNoise.dispose();
+                    filter.dispose();
+
+                    waveState = 'silence';
+                    status.textContent = "CORTE EN SECO (00:20)";
+                    status.className = "font-mono text-[11px] px-2 py-0.5 rounded bg-white/20 text-white border border-white/40";
+                    phaseLabel.textContent = "00:20 · CORTE EN SECO (SILENCIO QUIRÚRGICO)";
+                    dbLabel.textContent = "-48.0 dB (SILENCIO)";
+                }, 3200);
+
+                // Fase 3: Pulso sobrio y firme en ascenso (4.2s a 8s)
+                setTimeout(() => {
+                    waveState = 'pulse';
+                    status.textContent = "PULSO SOBRIO ACTIVO";
+                    status.className = "font-mono text-[11px] px-2 py-0.5 rounded bg-cinema-gold/20 text-cinema-gold border border-cinema-gold/40";
+                    phaseLabel.textContent = "00:21 - 01:00 · DETERMINACIÓN Y PULSO EN ASCENSO";
+                    dbLabel.textContent = "-9.0 dB LUFS";
+
+                    const synth = new Tone.MembraneSynth({
+                        pitchDecay: 0.04,
+                        octaves: 3,
+                        envelope: { attack: 0.005, decay: 0.25, sustain: 0 }
+                    }).toDestination();
+                    synth.volume.value = -10;
+
+                    let step = 0;
+                    const pulseInterval = setInterval(() => {
+                        synth.triggerAttackRelease(step % 2 === 0 ? "C2" : "G1", "8n");
+                        step++;
+                        if (step >= 7) {
+                            clearInterval(pulseInterval);
+                            setTimeout(() => synth.dispose(), 400);
+                        }
+                    }, 480);
+                }, 4300);
+
+                // Restaurar estado al terminar la demo
+                setTimeout(() => {
+                    waveState = 'idle';
+                    status.textContent = "DEMO COMPLETADA";
+                    status.className = "font-mono text-[11px] px-2 py-0.5 rounded bg-cinema-elevated text-cinema-muted border border-cinema-border";
+                    phaseLabel.textContent = "FASE 1: DENSIDAD COLECTIVA (00:00 - 00:19)";
+                    dbLabel.textContent = "-6 dB LUFS";
+                    btn.disabled = false;
+                    btn.classList.remove('opacity-60');
+                    isDemoRunning = false;
+                }, 8200);
+
+            } catch (e) {
+                // Fallback visual si el navegador restringe WebAudio
+                waveState = 'crowd';
+                setTimeout(() => { waveState = 'silence'; }, 2500);
+                setTimeout(() => { waveState = 'pulse'; }, 3500);
+                setTimeout(() => {
+                    waveState = 'idle';
+                    btn.disabled = false;
+                    btn.classList.remove('opacity-60');
+                    isDemoRunning = false;
+                }, 6500);
+            }
+        }
+
+        // ==========================================
+        // 5. MODAL EJECUTIVO, COPIADO Y SCROLL REVEAL
+        // ==========================================
+        function openPitchModal() {
+            const modal = document.getElementById('pitchModal');
+            document.getElementById('modalFormState').classList.remove('hidden');
+            document.getElementById('modalSuccessState').classList.add('hidden');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePitchModal() {
+            const modal = document.getElementById('pitchModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handlePitchSubmit(e) {
+            e.preventDefault();
+            document.getElementById('modalFormState').classList.add('hidden');
+            document.getElementById('modalSuccessState').classList.remove('hidden');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toastBanner');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+
+        function copyPitchSummary() {
+            const textToCopy = `PROPUESTA AUDIOVISUAL MARCA PAÍS VENEZUELA — "LLEGAMOS Y SEGUIMOS" (CIERRE 2026)\n\nSpot cinematográfico que construye una transición visual, rítmica y sonora entre el pulso colectivo de las multitudes (estadio de béisbol, concierto masivo, espacio comercial) y el avance resuelto de un individuo tras un corte en seco al segundo 20. Sostenido por un tono seco y observacional, culmina en una noche urbana encendida con la voz en off: "Llegamos y seguimos."`;
+
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = textToCopy;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextarea);
+
+            showToast("Sinopsis ejecutiva copiada para compartir con el comité.");
+        }
+
+        // IntersectionObserver para animaciones suaves al hacer scroll
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>
