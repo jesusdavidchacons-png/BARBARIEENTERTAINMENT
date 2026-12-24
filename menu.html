@@ -70,16 +70,32 @@
       display: none;
       box-shadow: 0 12px 30px rgba(0,0,0,0.55);
     }
-    #video-preview-modal.is-fullscreen {
-      padding: 0 !important;
-      background: #000 !important;
-    }
-    #video-preview-modal.is-fullscreen #video-preview-box {
-      max-width: 100vw !important;
+    #video-preview-modal.is-fullscreen,
+    #video-preview-modal.is-fullscreen #video-preview-box,
+    #video-preview-modal.is-fullscreen #video-preview-stage,
+    #video-preview-modal.is-fullscreen #video-preview-player,
+    #video-preview-modal.is-fullscreen #video-preview-img {
+      position: fixed !important;
+      inset: 0 !important;
       width: 100vw !important;
       height: 100vh !important;
+      max-width: 100vw !important;
+      max-height: 100vh !important;
+      margin: 0 !important;
+      padding: 0 !important;
       border-radius: 0 !important;
       border: none !important;
+      z-index: 99999 !important;
+    }
+    #video-preview-close-float {
+      display: none;
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 100000;
+    }
+    #video-preview-modal.is-fullscreen #video-preview-close-float {
+      display: flex;
     }
   </style>
 </head>
@@ -469,6 +485,9 @@
 
   <!-- MODAL VIDEO PANTALLA COMPLETA (TABLET) -->
   <div id="video-preview-modal" onclick="if(event.target===this) cerrarVideoModal()" class="fixed inset-0 bg-black/95 backdrop-blur-md z-[80] flex items-center justify-center p-3 sm:p-6 opacity-0 pointer-events-none transition-opacity duration-200">
+    <button id="video-preview-close-float" type="button" onclick="cerrarVideoModal()" class="bg-black/80 hover:bg-red-600 text-white text-xs font-bold px-3.5 py-2 rounded-full border border-white/25 items-center gap-1.5 cursor-pointer shadow-xl">
+      <i class="fa-solid fa-xmark"></i> Cerrar
+    </button>
     <div id="video-preview-box" class="relative w-full max-w-4xl bg-[#090a10] border border-brand-border rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
       <div class="flex items-center justify-between px-4 py-3 bg-[#11131f] border-b border-brand-border/70 gap-3">
         <div class="flex items-center gap-2 min-w-0">
@@ -564,36 +583,71 @@
       }
     }
 
-    async function abrirVideoModal(title, videoRaw, fallbackImgRaw = "") {
+    function forzarFullscreenElemento(box, player) {
+      if (player && typeof player.webkitEnterFullscreen === "function") {
+        try {
+          player.webkitEnterFullscreen();
+          return;
+        } catch {}
+      }
+      const req = box?.requestFullscreen?.() || box?.webkitRequestFullscreen?.();
+      if (req && typeof req.catch === "function") {
+        req.catch(() => {});
+      }
+    }
+
+    function abrirVideoModal(title, videoRaw, fallbackImgRaw = "") {
       const modal = document.getElementById("video-preview-modal");
+      const box = document.getElementById("video-preview-box");
       const titleEl = document.getElementById("video-preview-title");
       const player = document.getElementById("video-preview-player");
       const imgEl = document.getElementById("video-preview-img");
-      if (!modal || !player || !imgEl) return;
+      if (!modal || !box || !player || !imgEl) return;
 
       titleEl.textContent = title || "Vista Previa";
       modal.classList.remove("opacity-0", "pointer-events-none");
+      modal.classList.add("is-fullscreen");
 
-      const hasVideo = videoRaw && await verificarVideoDisponible(videoRaw);
-      if (hasVideo) {
-        imgEl.classList.add("hidden");
-        imgEl.removeAttribute("src");
-        player.classList.remove("hidden");
-        player.src = toAbsoluteMediaUrl(videoRaw);
-        player.currentTime = 0;
-        player.muted = false;
-        player.play().catch(() => {
-          player.muted = true;
-          player.play().catch(() => {});
-        });
-      } else {
+      if (!videoRaw) {
+        player.onerror = null;
         player.pause();
         player.removeAttribute("src");
         player.classList.add("hidden");
         imgEl.src = toAbsoluteMediaUrl(fallbackImgRaw);
         imgEl.alt = title || "Producto";
         imgEl.classList.remove("hidden");
+        return;
       }
+
+      imgEl.classList.add("hidden");
+      imgEl.removeAttribute("src");
+      player.classList.remove("hidden");
+
+      const videoUrl = toAbsoluteMediaUrl(videoRaw);
+      player.onerror = () => {
+        player.onerror = null;
+        player.pause();
+        player.removeAttribute("src");
+        player.classList.add("hidden");
+        imgEl.src = toAbsoluteMediaUrl(fallbackImgRaw);
+        imgEl.alt = title || "Producto";
+        imgEl.classList.remove("hidden");
+      };
+
+      player.src = videoUrl;
+      player.currentTime = 0;
+      player.muted = false;
+      player.defaultMuted = false;
+      player.volume = 1.0;
+
+      forzarFullscreenElemento(box, player);
+
+      player.play().catch(() => {
+        player.muted = true;
+        player.defaultMuted = true;
+        player.play().catch(() => {});
+        showTvToast("🔊 Toca el ícono de sonido del video si quedó silenciado");
+      });
     }
 
     function toggleVideoFullscreen() {
@@ -602,23 +656,13 @@
       const player = document.getElementById("video-preview-player");
       if (!modal || !box) return;
 
-      const target = (!player.classList.contains("hidden") && player.webkitEnterFullscreen) ? player : box;
       if (document.fullscreenElement || document.webkitFullscreenElement) {
         (document.exitFullscreen?.() || document.webkitExitFullscreen?.() || Promise.resolve()).catch(() => {});
         modal.classList.remove("is-fullscreen");
         return;
       }
-
-      if (target === player && player.webkitEnterFullscreen) {
-        try { player.webkitEnterFullscreen(); return; } catch {}
-      }
-
-      const req = box.requestFullscreen?.() || box.webkitRequestFullscreen?.();
-      if (req && req.catch) {
-        req.catch(() => modal.classList.toggle("is-fullscreen"));
-      } else {
-        modal.classList.toggle("is-fullscreen");
-      }
+      modal.classList.add("is-fullscreen");
+      forzarFullscreenElemento(box, !player.classList.contains("hidden") ? player : null);
     }
 
     function cerrarVideoModal() {
@@ -629,6 +673,7 @@
       }
       modal.classList.remove("is-fullscreen");
       modal.classList.add("opacity-0", "pointer-events-none");
+      player.onerror = null;
       player.pause();
       player.removeAttribute("src");
     }
