@@ -551,6 +551,7 @@
     const MENU_BASE_URL = "https://barbariestudios.com/";
 
     const _videoExistsCache = new Map();
+    let _closingVideoModal = false;
 
     function showTvToast(msg) {
       const t = document.getElementById("tv-toast");
@@ -604,12 +605,14 @@
       const imgEl = document.getElementById("video-preview-img");
       if (!modal || !box || !player || !imgEl) return;
 
+      _closingVideoModal = false;
       titleEl.textContent = title || "Vista Previa";
       modal.classList.remove("opacity-0", "pointer-events-none");
       modal.classList.add("is-fullscreen");
 
       if (!videoRaw) {
         player.onerror = null;
+        player.onended = null;
         player.pause();
         player.removeAttribute("src");
         player.classList.add("hidden");
@@ -625,7 +628,9 @@
 
       const videoUrl = toAbsoluteMediaUrl(videoRaw);
       player.onerror = () => {
+        if (_closingVideoModal) return;
         player.onerror = null;
+        player.onended = null;
         player.pause();
         player.removeAttribute("src");
         player.classList.add("hidden");
@@ -633,6 +638,14 @@
         imgEl.alt = title || "Producto";
         imgEl.classList.remove("hidden");
       };
+
+      player.onended = () => {
+        cerrarVideoModal();
+      };
+
+      player.addEventListener("webkitendfullscreen", () => {
+        cerrarVideoModal();
+      }, { once: true });
 
       player.src = videoUrl;
       player.currentTime = 0;
@@ -666,17 +679,46 @@
     }
 
     function cerrarVideoModal() {
+      if (_closingVideoModal) return;
+      _closingVideoModal = true;
+
       const modal = document.getElementById("video-preview-modal");
       const player = document.getElementById("video-preview-player");
-      if (document.fullscreenElement || document.webkitFullscreenElement) {
-        (document.exitFullscreen?.() || document.webkitExitFullscreen?.() || Promise.resolve()).catch(() => {});
+      const imgEl = document.getElementById("video-preview-img");
+
+      if (player) {
+        player.onerror = null;
+        player.onended = null;
+        try { player.pause(); } catch {}
+        try { player.removeAttribute("src"); player.load(); } catch {}
       }
-      modal.classList.remove("is-fullscreen");
-      modal.classList.add("opacity-0", "pointer-events-none");
-      player.onerror = null;
-      player.pause();
-      player.removeAttribute("src");
+
+      if (document.fullscreenElement || document.webkitFullscreenElement) {
+        const exitPromise = document.exitFullscreen?.() || document.webkitExitFullscreen?.();
+        if (exitPromise && typeof exitPromise.catch === "function") {
+          exitPromise.catch(() => {});
+        }
+      }
+
+      if (imgEl) {
+        imgEl.classList.add("hidden");
+        imgEl.removeAttribute("src");
+      }
+
+      if (modal) {
+        modal.classList.remove("is-fullscreen");
+        modal.classList.add("opacity-0", "pointer-events-none");
+      }
+
+      document.body.style.overflow = "";
     }
+
+    document.addEventListener("fullscreenchange", () => {
+      if (!document.fullscreenElement) cerrarVideoModal();
+    });
+    document.addEventListener("webkitfullscreenchange", () => {
+      if (!document.webkitFullscreenElement) cerrarVideoModal();
+    });
 
     function verHeroVideo() {
       const title = document.getElementById("hero-plato-titulo")?.textContent?.trim() || "Plato Insignia";
