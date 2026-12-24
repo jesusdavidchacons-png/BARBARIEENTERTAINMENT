@@ -70,6 +70,17 @@
       display: none;
       box-shadow: 0 12px 30px rgba(0,0,0,0.55);
     }
+    #video-preview-modal.is-fullscreen {
+      padding: 0 !important;
+      background: #000 !important;
+    }
+    #video-preview-modal.is-fullscreen #video-preview-box {
+      max-width: 100vw !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      border-radius: 0 !important;
+      border: none !important;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-brand-orange selection:text-white">
@@ -292,6 +303,9 @@
             <button id="btn-hero-ordenar" onclick="ordenarHeroPlato()" class="bg-white hover:bg-zinc-200 text-brand-dark font-extrabold px-5 py-3 rounded-2xl flex items-center gap-2 active:scale-95 transition-all shadow-lg cursor-pointer">
               <i class="fa-solid fa-plus"></i> Ordenar Plato
             </button>
+            <button type="button" onclick="verHeroVideo()" class="bg-white/10 hover:bg-white/20 text-white font-extrabold px-5 py-3 rounded-2xl flex items-center gap-2 active:scale-95 transition-all shadow-lg cursor-pointer">
+              <i class="fa-solid fa-play"></i> Ver Video
+            </button>
             <button type="button" onclick="anunciarHeroEnTV()" class="bg-brand-orange hover:bg-orange-500 text-white font-extrabold px-5 py-3 rounded-2xl flex items-center gap-2 active:scale-95 transition-all shadow-lg cursor-pointer">
               <i class="fa-solid fa-tv"></i> Anunciar en TV
             </button>
@@ -453,6 +467,30 @@
     </div>
   </aside>
 
+  <!-- MODAL VIDEO PANTALLA COMPLETA (TABLET) -->
+  <div id="video-preview-modal" onclick="if(event.target===this) cerrarVideoModal()" class="fixed inset-0 bg-black/95 backdrop-blur-md z-[80] flex items-center justify-center p-3 sm:p-6 opacity-0 pointer-events-none transition-opacity duration-200">
+    <div id="video-preview-box" class="relative w-full max-w-4xl bg-[#090a10] border border-brand-border rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
+      <div class="flex items-center justify-between px-4 py-3 bg-[#11131f] border-b border-brand-border/70 gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <i class="fa-solid fa-film text-brand-orange shrink-0"></i>
+          <h4 id="video-preview-title" class="text-sm sm:text-base font-black text-white font-heading truncate">Vista Previa</h4>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="toggleVideoFullscreen()" class="bg-white/10 hover:bg-white/20 text-white text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5 cursor-pointer">
+            <i class="fa-solid fa-expand"></i> Pantalla completa
+          </button>
+          <button type="button" onclick="cerrarVideoModal()" class="bg-red-600 hover:bg-red-500 text-white text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5 cursor-pointer">
+            <i class="fa-solid fa-xmark"></i> Cerrar
+          </button>
+        </div>
+      </div>
+      <div id="video-preview-stage" class="relative flex-1 bg-black flex items-center justify-center min-h-[260px]">
+        <video id="video-preview-player" controls playsinline class="w-full h-full max-h-[82vh] object-contain bg-black"></video>
+        <img id="video-preview-img" alt="" class="hidden w-full h-full max-h-[82vh] object-contain bg-black" />
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL DETALLES -->
   <div id="dish-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300">
     <div id="dish-modal-content" class="bg-brand-card border border-brand-border rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl transform scale-95 transition-transform duration-300"></div>
@@ -524,6 +562,82 @@
         _videoExistsCache.set(url, false);
         return false;
       }
+    }
+
+    async function abrirVideoModal(title, videoRaw, fallbackImgRaw = "") {
+      const modal = document.getElementById("video-preview-modal");
+      const titleEl = document.getElementById("video-preview-title");
+      const player = document.getElementById("video-preview-player");
+      const imgEl = document.getElementById("video-preview-img");
+      if (!modal || !player || !imgEl) return;
+
+      titleEl.textContent = title || "Vista Previa";
+      modal.classList.remove("opacity-0", "pointer-events-none");
+
+      const hasVideo = videoRaw && await verificarVideoDisponible(videoRaw);
+      if (hasVideo) {
+        imgEl.classList.add("hidden");
+        imgEl.removeAttribute("src");
+        player.classList.remove("hidden");
+        player.src = toAbsoluteMediaUrl(videoRaw);
+        player.currentTime = 0;
+        player.muted = false;
+        player.play().catch(() => {
+          player.muted = true;
+          player.play().catch(() => {});
+        });
+      } else {
+        player.pause();
+        player.removeAttribute("src");
+        player.classList.add("hidden");
+        imgEl.src = toAbsoluteMediaUrl(fallbackImgRaw);
+        imgEl.alt = title || "Producto";
+        imgEl.classList.remove("hidden");
+      }
+    }
+
+    function toggleVideoFullscreen() {
+      const modal = document.getElementById("video-preview-modal");
+      const box = document.getElementById("video-preview-box");
+      const player = document.getElementById("video-preview-player");
+      if (!modal || !box) return;
+
+      const target = (!player.classList.contains("hidden") && player.webkitEnterFullscreen) ? player : box;
+      if (document.fullscreenElement || document.webkitFullscreenElement) {
+        (document.exitFullscreen?.() || document.webkitExitFullscreen?.() || Promise.resolve()).catch(() => {});
+        modal.classList.remove("is-fullscreen");
+        return;
+      }
+
+      if (target === player && player.webkitEnterFullscreen) {
+        try { player.webkitEnterFullscreen(); return; } catch {}
+      }
+
+      const req = box.requestFullscreen?.() || box.webkitRequestFullscreen?.();
+      if (req && req.catch) {
+        req.catch(() => modal.classList.toggle("is-fullscreen"));
+      } else {
+        modal.classList.toggle("is-fullscreen");
+      }
+    }
+
+    function cerrarVideoModal() {
+      const modal = document.getElementById("video-preview-modal");
+      const player = document.getElementById("video-preview-player");
+      if (document.fullscreenElement || document.webkitFullscreenElement) {
+        (document.exitFullscreen?.() || document.webkitExitFullscreen?.() || Promise.resolve()).catch(() => {});
+      }
+      modal.classList.remove("is-fullscreen");
+      modal.classList.add("opacity-0", "pointer-events-none");
+      player.pause();
+      player.removeAttribute("src");
+    }
+
+    function verHeroVideo() {
+      const title = document.getElementById("hero-plato-titulo")?.textContent?.trim() || "Plato Insignia";
+      const heroData = dishesData.find(d => d.id === "churrasco-solomo");
+      const imgSrc = document.getElementById("hero-plato-img")?.getAttribute("src") || "";
+      abrirVideoModal(title, heroData?.video || "", imgSrc);
     }
 
     async function anunciarEnTV({ title, type = "image", url, durationSec, rotation }) {
@@ -603,22 +717,38 @@
         const container = document.getElementById(id);
         if (!container) return;
         Array.from(container.children).forEach((card, idx) => {
-          if (card.querySelector(".tv-announce-btn")) return;
+          if (card.querySelector(".tv-actions-row")) return;
           const videoUrl = getVideo(idx);
           const imgUrl = getImg(idx);
           if (!videoUrl && !imgUrl) return;
           const title = getName(idx);
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "tv-announce-btn mt-3 w-full bg-white/10 hover:bg-brand-orange text-white text-xs font-bold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 transition cursor-pointer";
-          btn.innerHTML = videoUrl
-            ? `<i class="fa-solid fa-film"></i> Anunciar Video / Foto`
-            : `<i class="fa-solid fa-tv"></i> Anunciar en TV`;
-          btn.onclick = (e) => {
+
+          const row = document.createElement("div");
+          row.className = "tv-actions-row mt-3 grid grid-cols-2 gap-2";
+
+          const btnPreview = document.createElement("button");
+          btnPreview.type = "button";
+          btnPreview.className = "tv-preview-btn bg-white/5 hover:bg-white/15 text-zinc-200 text-xs font-bold py-2 px-2.5 rounded-xl flex items-center justify-center gap-1.5 border border-brand-border/70 transition cursor-pointer";
+          btnPreview.innerHTML = `<i class="fa-solid fa-play"></i> Ver Video`;
+          btnPreview.onclick = (e) => {
+            e.stopPropagation();
+            abrirVideoModal(title, videoUrl, imgUrl);
+          };
+
+          const btnTv = document.createElement("button");
+          btnTv.type = "button";
+          btnTv.className = "tv-announce-btn bg-white/10 hover:bg-brand-orange text-white text-xs font-bold py-2 px-2.5 rounded-xl flex items-center justify-center gap-1.5 transition cursor-pointer";
+          btnTv.innerHTML = videoUrl
+            ? `<i class="fa-solid fa-film"></i> TV (15s)`
+            : `<i class="fa-solid fa-tv"></i> TV`;
+          btnTv.onclick = (e) => {
             e.stopPropagation();
             anunciarItemConFallback({ title, video: videoUrl, image: imgUrl });
           };
-          card.appendChild(btn);
+
+          row.appendChild(btnPreview);
+          row.appendChild(btnTv);
+          card.appendChild(row);
         });
       });
     }
