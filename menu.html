@@ -134,8 +134,8 @@
             <option value="all">Todas las TVs</option>
           </select>
           <select id="tv-duration-select" class="bg-brand-card border border-brand-border rounded-lg px-2.5 py-1 text-zinc-200">
-            <option value="15">15s</option>
-            <option value="30" selected>30s</option>
+            <option value="15" selected>15s</option>
+            <option value="30">30s</option>
             <option value="60">60s</option>
             <option value="120">2m</option>
           </select>
@@ -493,6 +493,8 @@
     const HARU_API_KEY = "haru2026tv";
     const MENU_BASE_URL = "https://barbariestudios.com/";
 
+    const _videoExistsCache = new Map();
+
     function showTvToast(msg) {
       const t = document.getElementById("tv-toast");
       if (!t) return;
@@ -509,12 +511,28 @@
       return MENU_BASE_URL + encodeURI(s.replace(/^\/+/, ""));
     }
 
+    async function verificarVideoDisponible(videoRaw) {
+      if (!videoRaw) return false;
+      const url = toAbsoluteMediaUrl(videoRaw);
+      if (_videoExistsCache.has(url)) return _videoExistsCache.get(url);
+      try {
+        const res = await fetch(url, { method: "HEAD", cache: "no-store" });
+        const ok = res.ok;
+        _videoExistsCache.set(url, ok);
+        return ok;
+      } catch {
+        _videoExistsCache.set(url, false);
+        return false;
+      }
+    }
+
     async function anunciarEnTV({ title, type = "image", url, durationSec, rotation }) {
       const target = document.getElementById("tv-target-select")?.value || "tv1";
-      const dur = Number(durationSec ?? document.getElementById("tv-duration-select")?.value ?? 30);
+      const defaultDur = type === "video" ? 15 : 30;
+      const dur = Number(durationSec ?? document.getElementById("tv-duration-select")?.value ?? defaultDur);
       const rot = Number(rotation ?? document.getElementById("tv-rotation-select")?.value ?? 0);
       const finalUrl = toAbsoluteMediaUrl(url);
-      if (!finalUrl) return showTvToast("⚠️ Este ítem no tiene imagen para enviar");
+      if (!finalUrl) return showTvToast("⚠️ Este ítem no tiene media para enviar");
 
       const tvList = target === "all" ? ["tv1", "tv2", "tv3", "tv4"] : [target];
 
@@ -530,10 +548,20 @@
           })
         ));
         if (results.some(r => !r.ok)) throw new Error("HTTP error");
-        showTvToast(`📺 Anunciando "${title}" en ${target.toUpperCase()} (${dur}s)`);
-      } catch {
-        showTvToast("❌ No se pudo enviar el anuncio a la TV");
+        showTvToast(`📺 Anunciando ${type === "video" ? "video" : "foto"} "${title}" en ${target.toUpperCase()} (${dur}s)`);
+      } catch (err) {
+        showTvToast(`❌ ${err?.message || "No se pudo enviar el anuncio a la TV"}`);
       }
+    }
+
+    async function anunciarItemConFallback({ title, video, image }) {
+      if (video && await verificarVideoDisponible(video)) {
+        return anunciarEnTV({ title, type: "video", url: video, durationSec: 15 });
+      }
+      if (image) {
+        return anunciarEnTV({ title, type: "image", url: image });
+      }
+      showTvToast("⚠️ Este ítem no tiene video ni foto para enviar");
     }
 
     async function volverARutinaTV() {
@@ -548,43 +576,47 @@
         ));
         if (results.some(r => !r.ok)) throw new Error("HTTP error");
         showTvToast(`↩️ ${target.toUpperCase()} volvió a su rutina`);
-      } catch {
-        showTvToast("❌ No se pudo restaurar la TV");
+      } catch (err) {
+        showTvToast(`❌ ${err?.message || "No se pudo restaurar la TV"}`);
       }
     }
 
     function anunciarHeroEnTV() {
       const title = document.getElementById("hero-plato-titulo")?.textContent?.trim() || "Plato Insignia";
+      const heroData = dishesData.find(d => d.id === "churrasco-solomo");
       const imgSrc = document.getElementById("hero-plato-img")?.getAttribute("src") || "";
-      anunciarEnTV({ title, type: "image", url: imgSrc });
+      anunciarItemConFallback({ title, video: heroData?.video || "", image: imgSrc });
     }
 
     function attachTvButtonsToGrids() {
       const grids = [
-        { id: "grid-promos", getName: (i) => promosNavidadData[i]?.title || "Promo", getImg: (i) => promosNavidadData[i]?.file || promosNavidadData[i]?.fallback },
-        { id: "grid-hamburguesas", getName: (i) => burgersData[i]?.title || "Burger", getImg: (i) => burgersData[i]?.file || burgersData[i]?.fallback },
-        { id: "grid-restaurant", getName: (i) => dishesData[i]?.title || "Plato", getImg: (i) => dishesData[i]?.file || dishesData[i]?.fallback },
-        { id: "grid-pizzas", getName: (i) => pizzasData[i]?.name || "Pizza", getImg: (i) => pizzasData[i]?.fallback },
-        { id: "grid-cocteles", getName: (i) => coctelesData[i]?.name || "Cóctel", getImg: (i) => coctelesData[i]?.file || coctelesData[i]?.fallback },
-        { id: "grid-bebidas", getName: (i) => bebidasData[i]?.name || "Bebida", getImg: (i) => bebidasData[i]?.file || "" },
-        { id: "grid-helados", getName: (i) => heladosData[i]?.name || "Helado", getImg: (i) => heladosData[i]?.file || heladosData[i]?.fallback }
+        { id: "grid-promos", getName: (i) => promosNavidadData[i]?.title || "Promo", getImg: (i) => promosNavidadData[i]?.file || promosNavidadData[i]?.fallback, getVideo: (i) => promosNavidadData[i]?.video || "" },
+        { id: "grid-hamburguesas", getName: (i) => burgersData[i]?.title || "Burger", getImg: (i) => burgersData[i]?.file || burgersData[i]?.fallback, getVideo: (i) => burgersData[i]?.video || "" },
+        { id: "grid-restaurant", getName: (i) => dishesData[i]?.title || "Plato", getImg: (i) => dishesData[i]?.file || dishesData[i]?.fallback, getVideo: (i) => dishesData[i]?.video || "" },
+        { id: "grid-pizzas", getName: (i) => pizzasData[i]?.name || "Pizza", getImg: (i) => pizzasData[i]?.fallback, getVideo: (i) => pizzasData[i]?.video || "" },
+        { id: "grid-cocteles", getName: (i) => coctelesData[i]?.name || "Cóctel", getImg: (i) => coctelesData[i]?.file || coctelesData[i]?.fallback, getVideo: (i) => coctelesData[i]?.video || "" },
+        { id: "grid-bebidas", getName: (i) => bebidasData[i]?.name || "Bebida", getImg: (i) => bebidasData[i]?.file || "", getVideo: (i) => bebidasData[i]?.video || "" },
+        { id: "grid-helados", getName: (i) => heladosData[i]?.name || "Helado", getImg: (i) => heladosData[i]?.file || heladosData[i]?.fallback, getVideo: (i) => heladosData[i]?.video || "" }
       ];
 
-      grids.forEach(({ id, getName, getImg }) => {
+      grids.forEach(({ id, getName, getImg, getVideo }) => {
         const container = document.getElementById(id);
         if (!container) return;
         Array.from(container.children).forEach((card, idx) => {
           if (card.querySelector(".tv-announce-btn")) return;
+          const videoUrl = getVideo(idx);
           const imgUrl = getImg(idx);
-          if (!imgUrl) return;
+          if (!videoUrl && !imgUrl) return;
           const title = getName(idx);
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "tv-announce-btn mt-3 w-full bg-white/10 hover:bg-brand-orange text-white text-xs font-bold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 transition cursor-pointer";
-          btn.innerHTML = `<i class="fa-solid fa-tv"></i> Anunciar en TV`;
+          btn.innerHTML = videoUrl
+            ? `<i class="fa-solid fa-film"></i> Anunciar Video / Foto`
+            : `<i class="fa-solid fa-tv"></i> Anunciar en TV`;
           btn.onclick = (e) => {
             e.stopPropagation();
-            anunciarEnTV({ title, type: "image", url: imgUrl });
+            anunciarItemConFallback({ title, video: videoUrl, image: imgUrl });
           };
           card.appendChild(btn);
         });
@@ -626,60 +658,60 @@
     }
 
     let promosNavidadData = [
-      { id: 'promo-1', numero: '1#', title: 'Combo Burger & Parque', items: ['Bacon Kubrick', 'Papas a la francesa', 'Refresco personal', 'Helado soft', 'Entrada al parque (Tiempo libre)'], price: 40000, badge: 'Individual Completo', file: 'Bacon cubrick.jpg', fallback: 'https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=800&auto=format&fit=crop' },
-      { id: 'promo-2', numero: '2#', title: 'Dúo Pizza & Parque', items: ['Pizza margarita mediana', '2 Refrescos', '2 Helados soft', 'Entrada al parque (Tiempo libre)'], price: 50000, badge: 'Dúo Familiar', file: 'PIZZAS.jpg', fallback: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=800&auto=format&fit=crop' },
-      { id: 'promo-3', numero: '3#', title: 'Super Familiar Festivo', items: ['Pizza margarita familiar', 'Litro de refresco', '3 Helados soft', 'Entrada al parque (Tiempo libre)'], price: 90000, badge: 'Familiar Premium', file: 'PIZZAS.jpg', fallback: 'https://images.unsplash.com/photo-1579684947550-22e945225d9a?q=80&w=800&auto=format&fit=crop' }
+      { id: 'promo-1', numero: '1#', title: 'Combo Burger & Parque', items: ['Bacon Kubrick', 'Papas a la francesa', 'Refresco personal', 'Helado soft', 'Entrada al parque (Tiempo libre)'], price: 40000, badge: 'Individual Completo', file: 'Bacon cubrick.jpg', video: 'Bacon cubrick.mp4', fallback: 'https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=800&auto=format&fit=crop' },
+      { id: 'promo-2', numero: '2#', title: 'Dúo Pizza & Parque', items: ['Pizza margarita mediana', '2 Refrescos', '2 Helados soft', 'Entrada al parque (Tiempo libre)'], price: 50000, badge: 'Dúo Familiar', file: 'PIZZAS.jpg', video: 'PIZZAS.mp4', fallback: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=800&auto=format&fit=crop' },
+      { id: 'promo-3', numero: '3#', title: 'Super Familiar Festivo', items: ['Pizza margarita familiar', 'Litro de refresco', '3 Helados soft', 'Entrada al parque (Tiempo libre)'], price: 90000, badge: 'Familiar Premium', file: 'PIZZAS.jpg', video: 'PIZZAS.mp4', fallback: 'https://images.unsplash.com/photo-1579684947550-22e945225d9a?q=80&w=800&auto=format&fit=crop' }
     ];
 
     let burgersData = [
-      { id: 'vino-burger', title: 'Al Vino Burger', file: 'al vino burguer.jpg', fallback: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=800&auto=format&fit=crop', subtitle: 'Al vino burguer + Papas a la francesa 30K', ingredients: 'Muchacho al vino madurado, queso crema, cebolla caramelizada, vegetales frescos, papas rufles crujientes.', price: 30000 },
-      { id: 'bacon-kubrick', title: 'Bacon Kubrick', file: 'Bacon cubrick.jpg', fallback: 'https://images.unsplash.com/photo-1586190848861-99aa4a171e90?q=80&w=800&auto=format&fit=crop', subtitle: 'Bacon Kubrick + Papas a la francesa 30K', ingredients: 'Croqueta de solomillo, tocineta crujiente, relish de pepinillo, vegetales frescos, queso cheddar fundido, papas francesas.', price: 30000 },
-      { id: 'pollo-crispy', title: 'Pollo Crispy', file: 'Pollo crispy.jpg', fallback: 'https://images.unsplash.com/photo-1625813506062-0aeb1d7a094b?q=80&w=800&auto=format&fit=crop', subtitle: 'Pollo Crispy + Papas a la francesa 30K', ingredients: 'Suprema de pollo crujiente rebozada, tocineta, queso crema, vegetales frescos de temporada, salsas de la casa, papas.', price: 30000 },
-      { id: 'mar-tierra', title: 'Mar y Tierra', file: 'Mar y tierra.jpg', fallback: 'https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=800&auto=format&fit=crop', subtitle: 'Mar y Tierra + Papas a la francesa 55K', ingredients: 'Camarones seleccionados, suprema de pollo, queso crema, vegetales frescos, salsas de la casa, papas a la francesa.', price: 55000 }
+      { id: 'vino-burger', title: 'Al Vino Burger', file: 'al vino burguer.jpg', video: 'al vino burguer.mp4', fallback: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=800&auto=format&fit=crop', subtitle: 'Al vino burguer + Papas a la francesa 30K', ingredients: 'Muchacho al vino madurado, queso crema, cebolla caramelizada, vegetales frescos, papas rufles crujientes.', price: 30000 },
+      { id: 'bacon-kubrick', title: 'Bacon Kubrick', file: 'Bacon cubrick.jpg', video: 'Bacon cubrick.mp4', fallback: 'https://images.unsplash.com/photo-1586190848861-99aa4a171e90?q=80&w=800&auto=format&fit=crop', subtitle: 'Bacon Kubrick + Papas a la francesa 30K', ingredients: 'Croqueta de solomillo, tocineta crujiente, relish de pepinillo, vegetales frescos, queso cheddar fundido, papas francesas.', price: 30000 },
+      { id: 'pollo-crispy', title: 'Pollo Crispy', file: 'Pollo crispy.jpg', video: 'Pollo crispy.mp4', fallback: 'https://images.unsplash.com/photo-1625813506062-0aeb1d7a094b?q=80&w=800&auto=format&fit=crop', subtitle: 'Pollo Crispy + Papas a la francesa 30K', ingredients: 'Suprema de pollo crujiente rebozada, tocineta, queso crema, vegetales frescos de temporada, salsas de la casa, papas.', price: 30000 },
+      { id: 'mar-tierra', title: 'Mar y Tierra', file: 'Mar y tierra.jpg', video: 'Mar y tierra.mp4', fallback: 'https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=800&auto=format&fit=crop', subtitle: 'Mar y Tierra + Papas a la francesa 55K', ingredients: 'Camarones seleccionados, suprema de pollo, queso crema, vegetales frescos, salsas de la casa, papas a la francesa.', price: 55000 }
     ];
 
     let dishesData = [
-      { id: 'pasticho', title: 'Pasticho Tradicional', file: 'pasticho.jpg', fallback: 'https://images.unsplash.com/photo-1574894709920-11b28e7367e3?q=80&w=800&auto=format&fit=crop', subtitle: 'Pasticho personal horneado al momento 25K', ingredients: 'Láminas de pasta artesanal, salsa bolognesa de la casa, bechamel cremosa y abundante queso gratinado.', price: 25000, type: 'simple' },
-      { id: 'meunier', title: 'Pechuga a la Meuniér', file: 'Pechuga a la Meunier.jpg', fallback: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?q=80&w=800&auto=format&fit=crop', subtitle: 'Pechuga a la Meunier + Ensalada de la casa 35K', ingredients: 'Suprema de pollo, Ensalada cesar, Papas a la francesa', price: 35000, type: 'simple' },
-      { id: 'parrilla', title: 'Parrilla Mixta', file: 'Parrilla.jpg', fallback: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=800&auto=format&fit=crop', subtitle: 'Solomo, Pechuga, Cochino, Salsas, Papas a la francesa', ingredients: 'Solomo madurado, pechuga, cochino, salsas caseras, papas a la francesa.', type: 'portion', portions: [{ name: 'Personal (+ Papas)', price: 35000 }, { name: 'Mediana (+ Papas)', price: 60000 }, { name: 'Grande (+ Papas)', price: 95000 }] },
-      { id: 'cazuela-mariscos', title: 'Cazuela de Mariscos', file: 'Cazuela de Mariscos.jpg', fallback: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?q=80&w=800&auto=format&fit=crop', subtitle: 'Camarones, Calamares, Langostino, Almejas, Chipichipi', ingredients: 'Camarones, calamares, langostino, almejas, chipichipi en bisque criollo + pan tostado al horno.', type: 'portion', portions: [{ name: 'Mediana (+ Pan tostado)', price: 45000 }, { name: 'Grande (+ Pan tostado)', price: 75000 }] },
-      { id: 'ceviche', title: 'Ceviche Peruano', file: 'ceviche peruano.jpg', fallback: 'https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?q=80&w=800&auto=format&fit=crop', subtitle: 'Ceviche peruano + tostones de la casa 45K', ingredients: 'Pescado fresco marinado en leche de tigre, camarones, cebolla morada, cilantro y tostones crujientes.', price: 45000, type: 'simple' },
-      { id: 'churrasco-solomo', title: 'Churrasco de Solomo', file: 'Churrasco de Solomo.jpg', fallback: 'https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=800&auto=format&fit=crop', subtitle: 'Churrasco de Solomo + Ensalada de la casa 45K', ingredients: 'Solomo madurado a la brasa, ensalada fresca, papas fritas doradas.', price: 45000, type: 'simple' }
+      { id: 'pasticho', title: 'Pasticho Tradicional', file: 'pasticho.jpg', video: 'pasticho.mp4', fallback: 'https://images.unsplash.com/photo-1574894709920-11b28e7367e3?q=80&w=800&auto=format&fit=crop', subtitle: 'Pasticho personal horneado al momento 25K', ingredients: 'Láminas de pasta artesanal, salsa bolognesa de la casa, bechamel cremosa y abundante queso gratinado.', price: 25000, type: 'simple' },
+      { id: 'meunier', title: 'Pechuga a la Meuniér', file: 'Pechuga a la Meunier.jpg', video: 'Pechuga a la Meunier.mp4', fallback: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?q=80&w=800&auto=format&fit=crop', subtitle: 'Pechuga a la Meunier + Ensalada de la casa 35K', ingredients: 'Suprema de pollo, Ensalada cesar, Papas a la francesa', price: 35000, type: 'simple' },
+      { id: 'parrilla', title: 'Parrilla Mixta', file: 'Parrilla.jpg', video: 'Parrilla.mp4', fallback: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=800&auto=format&fit=crop', subtitle: 'Solomo, Pechuga, Cochino, Salsas, Papas a la francesa', ingredients: 'Solomo madurado, pechuga, cochino, salsas caseras, papas a la francesa.', type: 'portion', portions: [{ name: 'Personal (+ Papas)', price: 35000 }, { name: 'Mediana (+ Papas)', price: 60000 }, { name: 'Grande (+ Papas)', price: 95000 }] },
+      { id: 'cazuela-mariscos', title: 'Cazuela de Mariscos', file: 'Cazuela de Mariscos.jpg', video: 'Cazuela de Mariscos.mp4', fallback: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?q=80&w=800&auto=format&fit=crop', subtitle: 'Camarones, Calamares, Langostino, Almejas, Chipichipi', ingredients: 'Camarones, calamares, langostino, almejas, chipichipi en bisque criollo + pan tostado al horno.', type: 'portion', portions: [{ name: 'Mediana (+ Pan tostado)', price: 45000 }, { name: 'Grande (+ Pan tostado)', price: 75000 }] },
+      { id: 'ceviche', title: 'Ceviche Peruano', file: 'ceviche peruano.jpg', video: 'ceviche peruano.mp4', fallback: 'https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?q=80&w=800&auto=format&fit=crop', subtitle: 'Ceviche peruano + tostones de la casa 45K', ingredients: 'Pescado fresco marinado en leche de tigre, camarones, cebolla morada, cilantro y tostones crujientes.', price: 45000, type: 'simple' },
+      { id: 'churrasco-solomo', title: 'Churrasco de Solomo', file: 'Churrasco de Solomo.jpg', video: 'Churrasco de Solomo.mp4', fallback: 'https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=800&auto=format&fit=crop', subtitle: 'Churrasco de Solomo + Ensalada de la casa 45K', ingredients: 'Solomo madurado a la brasa, ensalada fresca, papas fritas doradas.', price: 45000, type: 'simple' }
     ];
 
     let pizzasData = [
-      { id: 'pizza-margarita', name: 'Pizza Margarita', fallback: 'https://images.unsplash.com/photo-1604382355076-af4b0eb60143?q=80&w=800&auto=format&fit=crop', ingredients: 'Queso mozzarella, jamón, cebolla, pimentón', mediana: 35000, grande: 55000 },
-      { id: 'pizza-hawaina', name: 'Pizza Hawaina', fallback: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=800&auto=format&fit=crop', ingredients: 'Queso mozzarella, piña dorada, jamón, cebolla, pimentón', mediana: 45000, grande: 70000 },
-      { id: 'pizza-italiana', name: 'Pizza Italiana', fallback: 'https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?q=80&w=800&auto=format&fit=crop', ingredients: 'Queso mozzarella, pepperoni, jamón, cebolla, pimentón', mediana: 48000, grande: 74000 },
-      { id: 'pizza-ranchera', name: 'Pizza Ranchera', fallback: 'https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?q=80&w=800&auto=format&fit=crop', ingredients: 'Queso mozzarella, chorizo parrillero, pollo, jamón, cebolla, pimentón', mediana: 48000, grande: 74000 },
-      { id: 'pizza-wins', name: 'Pizza Wins', fallback: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=800&auto=format&fit=crop', ingredients: 'Queso mozzarella, pollo, jamón, pepperoni, tocineta, maíz, champiñón, pimentón, cebolla', mediana: 55000, grande: 85000 }
+      { id: 'pizza-margarita', name: 'Pizza Margarita', video: 'Pizza Margarita.mp4', fallback: 'https://images.unsplash.com/photo-1604382355076-af4b0eb60143?q=80&w=800&auto=format&fit=crop', ingredients: 'Queso mozzarella, jamón, cebolla, pimentón', mediana: 35000, grande: 55000 },
+      { id: 'pizza-hawaina', name: 'Pizza Hawaina', video: 'Pizza Hawaina.mp4', fallback: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=800&auto=format&fit=crop', ingredients: 'Queso mozzarella, piña dorada, jamón, cebolla, pimentón', mediana: 45000, grande: 70000 },
+      { id: 'pizza-italiana', name: 'Pizza Italiana', video: 'Pizza Italiana.mp4', fallback: 'https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?q=80&w=800&auto=format&fit=crop', ingredients: 'Queso mozzarella, pepperoni, jamón, cebolla, pimentón', mediana: 48000, grande: 74000 },
+      { id: 'pizza-ranchera', name: 'Pizza Ranchera', video: 'Pizza Ranchera.mp4', fallback: 'https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?q=80&w=800&auto=format&fit=crop', ingredients: 'Queso mozzarella, chorizo parrillero, pollo, jamón, cebolla, pimentón', mediana: 48000, grande: 74000 },
+      { id: 'pizza-wins', name: 'Pizza Wins', video: 'Pizza Wins.mp4', fallback: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=800&auto=format&fit=crop', ingredients: 'Queso mozzarella, pollo, jamón, pepperoni, tocineta, maíz, champiñón, pimentón, cebolla', mediana: 55000, grande: 85000 }
     ];
 
     let coctelesData = [
-      { id: 'laguna-azul', name: 'Laguna Azul', desc: 'Vodka, curaçao azul, limón y soda refrescante.', price: 18000, file: 'laguna azul.jpg', fallback: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=600&auto=format&fit=crop' },
-      { id: 'mai-tai', name: 'Mai Tai', desc: 'Ron añejo y blanco, licor de naranja, amaretto y jugo tropical.', price: 18000, file: 'mai tai.jpg', fallback: 'https://images.unsplash.com/photo-1536935338788-846bb9981813?q=80&w=600&auto=format&fit=crop' },
-      { id: 'mojito-cubano', name: 'Mojito Cubano', desc: 'Ron blanco, hierbabuena fresca, azúcar de caña y lima.', price: 18000, file: 'mojito.jpg', fallback: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?q=80&w=600&auto=format&fit=crop' },
-      { id: 'cuba-libre', name: 'Cuba Libre', desc: 'Ron dorado, refresco cola, limón y hielo frappé.', price: 18000, file: 'cuba libre.jpg', fallback: 'https://images.unsplash.com/photo-1556881286-fc6915169721?q=80&w=600&auto=format&fit=crop' },
-      { id: 'laguna-roja', name: 'Laguna Roja', desc: 'Bebida vibrante de frutos rojos, vodka y licor dulce.', price: 18000, file: 'laguna roja.jpg', fallback: 'https://images.unsplash.com/photo-1551538827-9c037cb4f32a?q=80&w=600&auto=format&fit=crop' }
+      { id: 'laguna-azul', name: 'Laguna Azul', desc: 'Vodka, curaçao azul, limón y soda refrescante.', price: 18000, file: 'laguna azul.jpg', video: 'laguna azul.mp4', fallback: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=600&auto=format&fit=crop' },
+      { id: 'mai-tai', name: 'Mai Tai', desc: 'Ron añejo y blanco, licor de naranja, amaretto y jugo tropical.', price: 18000, file: 'mai tai.jpg', video: 'mai tai.mp4', fallback: 'https://images.unsplash.com/photo-1536935338788-846bb9981813?q=80&w=600&auto=format&fit=crop' },
+      { id: 'mojito-cubano', name: 'Mojito Cubano', desc: 'Ron blanco, hierbabuena fresca, azúcar de caña y lima.', price: 18000, file: 'mojito.jpg', video: 'mojito.mp4', fallback: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?q=80&w=600&auto=format&fit=crop' },
+      { id: 'cuba-libre', name: 'Cuba Libre', desc: 'Ron dorado, refresco cola, limón y hielo frappé.', price: 18000, file: 'cuba libre.jpg', video: 'cuba libre.mp4', fallback: 'https://images.unsplash.com/photo-1556881286-fc6915169721?q=80&w=600&auto=format&fit=crop' },
+      { id: 'laguna-roja', name: 'Laguna Roja', desc: 'Bebida vibrante de frutos rojos, vodka y licor dulce.', price: 18000, file: 'laguna roja.jpg', video: 'laguna roja.mp4', fallback: 'https://images.unsplash.com/photo-1551538827-9c037cb4f32a?q=80&w=600&auto=format&fit=crop' }
     ];
 
     let bebidasData = [
-      { id: 'granizado', name: 'Granizado de Frutas', detail: 'Frappé con pulpa fresca a elección', price: 10000, file: '', icon: 'fa-blender' },
-      { id: 'refresco-personal', name: 'Refresco Personal', detail: 'Botella individual fría', price: 5000, file: '', icon: 'fa-bottle-droplet' },
-      { id: 'agua-mineral', name: 'Agua Mineral 600ml', detail: 'Agua pura sin gas', price: 5000, file: '', icon: 'fa-bottle-water' },
-      { id: 'refresco-litro', name: 'Refresco de Litro', detail: 'Formato familiar para compartir', price: 10000, file: '', icon: 'fa-champagne-glasses' }
+      { id: 'granizado', name: 'Granizado de Frutas', detail: 'Frappé con pulpa fresca a elección', price: 10000, file: '', video: '', icon: 'fa-blender' },
+      { id: 'refresco-personal', name: 'Refresco Personal', detail: 'Botella individual fría', price: 5000, file: '', video: '', icon: 'fa-bottle-droplet' },
+      { id: 'agua-mineral', name: 'Agua Mineral 600ml', detail: 'Agua pura sin gas', price: 5000, file: '', video: '', icon: 'fa-bottle-water' },
+      { id: 'refresco-litro', name: 'Refresco de Litro', detail: 'Formato familiar para compartir', price: 10000, file: '', video: '', icon: 'fa-champagne-glasses' }
     ];
 
     let heladosData = [
-      { id: 'flips', name: 'Flips', file: 'FLIPS.jpg', altFile: '', fallback: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?q=80&w=800&auto=format&fit=crop', type: 'special', price: 12000, desc: 'Cremoso helado con cobertura abundante de cereal Flips de chocolate.' },
-      { id: 'pirulin', name: 'Pirulin', file: 'PIRULIN.jpg', altFile: '', fallback: 'https://images.unsplash.com/photo-1570197788417-0e82375c9371?q=80&w=800&auto=format&fit=crop', type: 'special', price: 13000, desc: 'Base artesanal con crujientes barquillas rellenas de avellana Pirulin.' },
-      { id: 'oreo', name: 'Oreo', file: 'OREO.jpg', altFile: '', fallback: 'https://images.unsplash.com/photo-1587314168485-3236d6710814?q=80&w=800&auto=format&fit=crop', type: 'special', price: 12000, desc: 'Helado cremoso combinado con trozos y polvo crocante de galleta Oreo.' },
-      { id: 'kiwi', name: 'Kiwi', file: 'KIWI.jpg', altFile: '', fallback: 'https://images.unsplash.com/photo-1505394033641-40c6ad1178d7?q=80&w=800&auto=format&fit=crop', type: 'fruit', clasico: 15000, junior: 12000, desc: 'Elaborado con pulpa natural de kiwi fresco. Toque cítrico y dulce.' },
-      { id: 'fresa', name: 'Fresa', file: 'FRESA..jpg', altFile: 'FRESA.jpg', fallback: 'https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?q=80&w=800&auto=format&fit=crop', type: 'fruit', clasico: 12000, junior: 9000, desc: 'Fresas selectas trituradas en crema suave. Un clásico irresistible.' },
-      { id: 'guanabana', name: 'Guanábana', file: 'GUANABANA.jpg', altFile: '', fallback: 'https://images.unsplash.com/photo-1528825871115-3581a5387919?q=80&w=800&auto=format&fit=crop', type: 'fruit', clasico: 13000, junior: 10000, desc: 'Guanábana pura de textura sedosa y sabor tropical inconfundible.' },
-      { id: 'pina', name: 'Piña', file: 'PIÑA.jpg', altFile: 'PINA.jpg', fallback: 'https://images.unsplash.com/photo-1550258987-190a2d41a8ba?q=80&w=800&auto=format&fit=crop', type: 'fruit', clasico: 13000, junior: 10000, desc: 'Piña madura seleccionada con notas refrescantes de verano.' },
-      { id: 'mora', name: 'Mora', file: 'MORA.jpg', altFile: '', fallback: 'https://images.unsplash.com/photo-1629385597457-61c479424e86?q=80&w=800&auto=format&fit=crop', type: 'fruit', clasico: 12000, junior: 9000, desc: 'Moras andinas silvestres con equilibrio exacto de acidez.' },
-      { id: 'cereza', name: 'Cereza', file: 'CEREZA.jpg', altFile: '', fallback: 'https://images.unsplash.com/photo-1559181567-c3190ca9959b?q=80&w=800&auto=format&fit=crop', type: 'fruit', clasico: 15000, junior: 12000, desc: 'Intenso helado de cerezas con syrup natural y color vibrante.' }
+      { id: 'flips', name: 'Flips', file: 'FLIPS.jpg', video: 'FLIPS.mp4', altFile: '', fallback: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?q=80&w=800&auto=format&fit=crop', type: 'special', price: 12000, desc: 'Cremoso helado con cobertura abundante de cereal Flips de chocolate.' },
+      { id: 'pirulin', name: 'Pirulin', file: 'PIRULIN.jpg', video: 'PIRULIN.mp4', altFile: '', fallback: 'https://images.unsplash.com/photo-1570197788417-0e82375c9371?q=80&w=800&auto=format&fit=crop', type: 'special', price: 13000, desc: 'Base artesanal con crujientes barquillas rellenas de avellana Pirulin.' },
+      { id: 'oreo', name: 'Oreo', file: 'OREO.jpg', video: 'OREO.mp4', altFile: '', fallback: 'https://images.unsplash.com/photo-1587314168485-3236d6710814?q=80&w=800&auto=format&fit=crop', type: 'special', price: 12000, desc: 'Helado cremoso combinado con trozos y polvo crocante de galleta Oreo.' },
+      { id: 'kiwi', name: 'Kiwi', file: 'KIWI.jpg', video: 'KIWI.mp4', altFile: '', fallback: 'https://images.unsplash.com/photo-1505394033641-40c6ad1178d7?q=80&w=800&auto=format&fit=crop', type: 'fruit', clasico: 15000, junior: 12000, desc: 'Elaborado con pulpa natural de kiwi fresco. Toque cítrico y dulce.' },
+      { id: 'fresa', name: 'Fresa', file: 'FRESA..jpg', video: 'FRESA..mp4', altFile: 'FRESA.jpg', fallback: 'https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?q=80&w=800&auto=format&fit=crop', type: 'fruit', clasico: 12000, junior: 9000, desc: 'Fresas selectas trituradas en crema suave. Un clásico irresistible.' },
+      { id: 'guanabana', name: 'Guanábana', file: 'GUANABANA.jpg', video: 'GUANABANA.mp4', altFile: '', fallback: 'https://images.unsplash.com/photo-1528825871115-3581a5387919?q=80&w=800&auto=format&fit=crop', type: 'fruit', clasico: 13000, junior: 10000, desc: 'Guanábana pura de textura sedosa y sabor tropical inconfundible.' },
+      { id: 'pina', name: 'Piña', file: 'PIÑA.jpg', video: 'PIÑA.mp4', altFile: 'PINA.jpg', fallback: 'https://images.unsplash.com/photo-1550258987-190a2d41a8ba?q=80&w=800&auto=format&fit=crop', type: 'fruit', clasico: 13000, junior: 10000, desc: 'Piña madura seleccionada con notas refrescantes de verano.' },
+      { id: 'mora', name: 'Mora', file: 'MORA.jpg', video: 'MORA.mp4', altFile: '', fallback: 'https://images.unsplash.com/photo-1629385597457-61c479424e86?q=80&w=800&auto=format&fit=crop', type: 'fruit', clasico: 12000, junior: 9000, desc: 'Moras andinas silvestres con equilibrio exacto de acidez.' },
+      { id: 'cereza', name: 'Cereza', file: 'CEREZA.jpg', video: 'CEREZA.mp4', altFile: '', fallback: 'https://images.unsplash.com/photo-1559181567-c3190ca9959b?q=80&w=800&auto=format&fit=crop', type: 'fruit', clasico: 15000, junior: 12000, desc: 'Intenso helado de cerezas con syrup natural y color vibrante.' }
     ];
 
     let precioParqueActual = 20000;
@@ -774,7 +806,7 @@
             } else {
               const catLimpia = (item.category || '').toLowerCase();
               if (catLimpia.includes('bebida') && precio > 0) {
-                bebidasData.push({ id: 'beb-dyn-' + Date.now(), name: item.name, detail: item.detail || 'Bebida fría', price: precio, file: tieneFotoValida ? item.image : '', icon: 'fa-bottle-water' });
+                bebidasData.push({ id: 'beb-dyn-' + Date.now(), name: item.name, detail: item.detail || 'Bebida fría', price: precio, file: tieneFotoValida ? item.image : '', video: '', icon: 'fa-bottle-water' });
                 return;
               }
             }
