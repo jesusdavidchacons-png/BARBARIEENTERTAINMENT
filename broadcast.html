@@ -725,18 +725,40 @@
       }
 
       .pdf-link-box {
-        margin-top: 14px;
-        padding: 10px 12px;
-        border: 1px solid #E5E7EB;
-        background: #F9FAFB;
-        border-radius: 6px;
-        font-size: 9pt;
+        margin-top: 16px;
+        padding: 14px 16px;
+        border: 1.5px solid #D97706;
+        border-left: 5px solid #EAB308;
+        background: linear-gradient(90deg, #FFFBEB 0%, #FEF3C7 100%);
+        border-radius: 8px;
+        font-size: 9.5pt;
       }
 
-      .pdf-link-box a {
-        color: #B45309;
+      .pdf-link-kicker {
+        font-family: 'Montserrat', Arial, sans-serif;
+        font-size: 7.5pt;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #92400E;
+        margin-bottom: 4px;
+      }
+
+      .pdf-link-intro {
+        color: #1F2937;
+        margin-bottom: 8px;
+      }
+
+      .pdf-link-cta {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 6px;
+        background: #111827;
+        color: #FACC15 !important;
+        font-family: 'Montserrat', Arial, sans-serif;
         font-weight: 700;
-        text-decoration: underline;
+        font-size: 9.2pt;
+        text-decoration: none !important;
       }
 
       .pdf-signatures {
@@ -794,7 +816,7 @@
         <div class="hero-stats">
           <div class="stat-card">
             <div class="stat-num gold">$10,000 USD</div>
-            <div class="stat-label">Cobertura integral llave en mano</div>
+            <div class="stat-label">Cobertura integral de transmisión</div>
           </div>
           <div class="stat-card">
             <div class="stat-num">5 Cámaras</div>
@@ -982,8 +1004,8 @@
 
     <section id="inversion" class="block">
       <div class="container">
-        <span class="eyebrow">Inversión Llave en Mano</span>
-        <h2 class="sec-title">Propuesta Económica Integral</h2>
+        <span class="eyebrow">Producción Integral</span>
+        <h2 class="sec-title">Propuesta Económica</h2>
         <p class="sec-lead">
           Presupuesto único y cerrado que integra captura aérea y terrestre, transmisión Clean Feed hacia planta y ecosistema digital en la nube para el programa en vivo.
         </p>
@@ -1072,7 +1094,7 @@
             <td>Acceso Web en Vivo</td>
           </tr>
           <tr class="pdf-total-row">
-            <td colspan="2">INVERSIÓN TOTAL LLAVE EN MANO</td>
+            <td colspan="2">INVERSIÓN TOTAL — COBERTURA INTEGRAL</td>
             <td>$10,000 USD</td>
           </tr>
         </tbody>
@@ -1080,9 +1102,13 @@
     </div>
 
     <div class="pdf-link-box">
-      <strong>Ver versión web interactiva y simulador Multiview:</strong><br />
-      Para explorar la experiencia interactiva completa y revisar el simulador de señal limpia vs. estudio, visite:<br />
-      <a href="https://www.barbariestudios.com/broadcast.html">https://www.barbariestudios.com/broadcast.html</a>
+      <div class="pdf-link-kicker">Propuesta Interactiva Completa</div>
+      <p class="pdf-link-intro">
+        Este documento resume el alcance ejecutivo. Para conocer la propuesta a fondo, probar en vivo el simulador Multiview de las 5 señales, comparar el <strong>Clean Feed</strong> frente a la vista de estudio y revisar cada detalle técnico, abra nuestra plataforma:
+      </p>
+      <a class="pdf-link-cta" href="https://www.barbariestudios.com/broadcast.html">
+        Explorar propuesta completa → www.barbariestudios.com/broadcast.html
+      </a>
     </div>
 
     <div class="pdf-signatures">
@@ -1181,7 +1207,6 @@
       window.print();
     }
 
-    // Reloj de carrera simulado
     let secondsTotal = 2 * 3600 + 41 * 60 + 15;
     setInterval(() => {
       secondsTotal++;
@@ -1191,7 +1216,6 @@
       document.getElementById('raceClock').textContent = `${h}:${m}:${s}`;
     }, 1000);
 
-    // Canvas animado para dar vida al visor PGM
     const canvas = document.getElementById('pgmCanvas');
     const ctx = canvas.getContext('2d');
 
@@ -1223,7 +1247,6 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
 
-      // Líneas de movimiento y relieve
       ctx.strokeStyle = isAerial ? 'rgba(234, 179, 8, 0.22)' : 'rgba(255, 255, 255, 0.12)';
       ctx.lineWidth = isAerial ? 1.8 : 1.1;
 
@@ -1236,7 +1259,6 @@
         ctx.stroke();
       }
 
-      // Guía sutil central de cámara (safe frame)
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
       ctx.lineWidth = 1;
       ctx.strokeRect(22, 22, w - 44, h - 44);
@@ -1248,3 +1270,4 @@
   </script>
 </body>
 </html>
+
