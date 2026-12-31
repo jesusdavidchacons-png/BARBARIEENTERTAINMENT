@@ -23,7 +23,7 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
 
     body {
       background: var(--bg);
@@ -31,6 +31,7 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     .container {
@@ -44,7 +45,7 @@
       top: 0;
       z-index: 40;
       backdrop-filter: blur(14px);
-      background: rgba(11, 13, 16, 0.82);
+      background: rgba(11, 13, 16, 0.85);
       border-bottom: 1px solid var(--border);
     }
 
@@ -52,18 +53,19 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 68px;
-      gap: 16px;
+      min-height: 68px;
+      padding: 8px 0;
+      gap: 12px;
     }
 
     .brand {
       font-family: 'Montserrat', sans-serif;
       font-weight: 800;
-      letter-spacing: 0.1em;
-      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      font-size: 0.84rem;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       white-space: nowrap;
     }
 
@@ -73,6 +75,7 @@
       border-radius: 50%;
       background: var(--gold);
       box-shadow: 0 0 12px var(--gold);
+      flex-shrink: 0;
     }
 
     .nav-links {
@@ -95,7 +98,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 10px 18px;
+      padding: 11px 18px;
       border-radius: 999px;
       font-weight: 600;
       font-size: 0.86rem;
@@ -104,6 +107,7 @@
       text-decoration: none;
       transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
       white-space: nowrap;
+      max-width: 100%;
     }
 
     .btn:active { transform: scale(0.98); }
@@ -128,7 +132,7 @@
 
     /* HERO */
     .hero {
-      padding: 84px 0 64px;
+      padding: 72px 0 56px;
       background:
         radial-gradient(60% 55% at 70% 15%, rgba(234, 179, 8, 0.12), transparent 65%),
         radial-gradient(45% 45% at 15% 80%, rgba(255, 255, 255, 0.04), transparent 70%);
@@ -137,9 +141,9 @@
 
     .eyebrow {
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--gold);
       margin-bottom: 14px;
@@ -148,25 +152,26 @@
 
     h1.hero-title {
       font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(3.2rem, 8vw, 6.2rem);
+      font-size: clamp(2.8rem, 11vw, 6.2rem);
       line-height: 0.94;
       letter-spacing: 0.02em;
       max-width: 920px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
+      overflow-wrap: anywhere;
     }
 
     .hero-sub {
       color: var(--muted);
-      font-size: clamp(1rem, 1.8vw, 1.18rem);
+      font-size: clamp(0.96rem, 2.2vw, 1.16rem);
       max-width: 680px;
-      margin-bottom: 32px;
+      margin-bottom: 28px;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 44px;
+      margin-bottom: 38px;
     }
 
     .hero-stats {
@@ -180,11 +185,12 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 18px;
+      min-width: 0;
     }
 
     .stat-num {
       font-family: 'Montserrat', sans-serif;
-      font-size: 1.45rem;
+      font-size: clamp(1.15rem, 2.4vw, 1.45rem);
       font-weight: 800;
       color: var(--text);
       font-variant-numeric: tabular-nums;
@@ -201,13 +207,13 @@
 
     /* SECTIONS */
     section.block {
-      padding: 72px 0;
+      padding: 64px 0;
       border-bottom: 1px solid var(--border);
     }
 
     h2.sec-title {
       font-family: 'Montserrat', sans-serif;
-      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      font-size: clamp(1.45rem, 5vw, 2.3rem);
       font-weight: 800;
       letter-spacing: -0.02em;
       margin-bottom: 10px;
@@ -216,8 +222,8 @@
     .sec-lead {
       color: var(--muted);
       max-width: 680px;
-      margin-bottom: 34px;
-      font-size: 0.98rem;
+      margin-bottom: 30px;
+      font-size: 0.96rem;
     }
 
     .grid-3 {
@@ -236,7 +242,8 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 24px;
+      padding: 22px;
+      min-width: 0;
     }
 
     .card h3 {
@@ -286,7 +293,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 12px 16px;
+      padding: 12px 14px;
       margin-bottom: 16px;
     }
 
@@ -294,10 +301,11 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
+      min-width: 0;
     }
 
     .dot-live {
@@ -306,6 +314,7 @@
       border-radius: 50%;
       background: var(--red);
       box-shadow: 0 0 10px var(--red);
+      flex-shrink: 0;
     }
 
     .mode-switch {
@@ -315,15 +324,16 @@
       border-radius: 999px;
       padding: 4px;
       gap: 4px;
+      max-width: 100%;
     }
 
     .mode-btn {
       border: 0;
       background: transparent;
       color: var(--muted);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
-      padding: 7px 14px;
+      padding: 7px 13px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.2s;
@@ -342,13 +352,17 @@
       align-items: stretch;
     }
 
+    .sim-grid > div {
+      min-width: 0;
+    }
+
     .pgm-wrap {
       position: relative;
       border-radius: 18px;
       overflow: hidden;
       border: 1px solid var(--border);
       background: #090B0E;
-      min-height: 360px;
+      min-height: 350px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -369,33 +383,33 @@
       flex-direction: column;
       justify-content: space-between;
       height: 100%;
-      min-height: 360px;
-      padding: 18px;
-      background: linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.08) 45%, rgba(0,0,0,0.72) 100%);
+      min-height: 350px;
+      padding: 16px;
+      background: linear-gradient(180deg, rgba(0,0,0,0.52) 0%, rgba(0,0,0,0.08) 45%, rgba(0,0,0,0.74) 100%);
     }
 
     .hud-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .chip-group {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
     .chip {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
-      padding: 6px 10px;
+      letter-spacing: 0.05em;
+      padding: 5px 9px;
       border-radius: 8px;
-      background: rgba(11, 13, 16, 0.78);
+      background: rgba(11, 13, 16, 0.8);
       border: 1px solid rgba(255,255,255,0.12);
       color: var(--text);
       font-variant-numeric: tabular-nums;
@@ -418,62 +432,69 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
     .hud-caption {
-      background: rgba(11, 13, 16, 0.78);
+      background: rgba(11, 13, 16, 0.82);
       border: 1px solid rgba(255,255,255,0.12);
       border-radius: 12px;
-      padding: 14px 16px;
-      max-width: 460px;
+      padding: 12px 14px;
+      max-width: 440px;
       backdrop-filter: blur(8px);
+      min-width: 0;
     }
 
     .hud-caption .kicker {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
       letter-spacing: 0.12em;
       color: var(--gold);
       text-transform: uppercase;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .hud-caption h4 {
       font-family: 'Montserrat', sans-serif;
-      font-size: 1.05rem;
-      margin-bottom: 4px;
+      font-size: 0.98rem;
+      margin-bottom: 3px;
     }
 
     .hud-caption p {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: #D1D5DB;
     }
 
     .telemetry-box {
       display: grid;
-      grid-template-columns: repeat(3, minmax(92px, 1fr));
-      gap: 12px;
-      background: rgba(11, 13, 16, 0.82);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      background: rgba(11, 13, 16, 0.85);
       border: 1px solid rgba(255,255,255,0.12);
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 11px 12px;
       backdrop-filter: blur(8px);
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .telemetry-item {
+      min-width: 0;
     }
 
     .telemetry-item span.t-label {
       display: block;
-      font-size: 0.66rem;
+      font-size: 0.62rem;
       color: var(--muted);
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       margin-bottom: 2px;
     }
 
     .telemetry-value {
       font-family: 'Montserrat', sans-serif;
-      font-size: 1.02rem;
+      font-size: 0.94rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
@@ -515,6 +536,7 @@
       color: var(--text);
       cursor: pointer;
       transition: border-color 0.2s, background 0.2s;
+      min-width: 0;
     }
 
     .cam-btn:hover { border-color: rgba(255,255,255,0.25); }
@@ -533,7 +555,7 @@
     }
 
     .cam-btn .c-name {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
       margin-top: 2px;
     }
@@ -547,6 +569,7 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
+      min-width: 0;
     }
 
     .data-panel h3 {
@@ -556,6 +579,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .data-row {
@@ -583,12 +607,12 @@
       background: linear-gradient(135deg, rgba(234,179,8,0.12), rgba(18,22,29,0.95));
       border: 1px solid rgba(234,179,8,0.35);
       border-radius: 20px;
-      padding: 32px;
+      padding: 28px;
     }
 
     .price-total {
       font-family: 'Montserrat', sans-serif;
-      font-size: clamp(2.4rem, 5vw, 3.4rem);
+      font-size: clamp(2.1rem, 8vw, 3.4rem);
       font-weight: 800;
       color: var(--gold);
       line-height: 1;
@@ -601,6 +625,7 @@
       color: var(--muted);
       font-size: 0.84rem;
       text-align: center;
+      overflow-wrap: anywhere;
     }
 
     footer.site-footer a {
@@ -618,12 +643,58 @@
       .hero-stats, .grid-3, .grid-2, .sim-grid { grid-template-columns: 1fr; }
       .cam-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .nav-links { display: none; }
+      .telemetry-box { max-width: 100%; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-inner .btn {
+        padding: 9px 13px;
+        font-size: 0.78rem;
+      }
+
+      .brand {
+        font-size: 0.74rem;
+        letter-spacing: 0.05em;
+      }
+
+      .hero {
+        padding: 48px 0 40px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .mode-switch {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .mode-btn {
+        padding: 8px 8px;
+        font-size: 0.72rem;
+        text-align: center;
+      }
+
+      .cam-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .price-box {
+        padding: 22px;
+      }
+
+      .price-box .btn {
+        width: 100%;
+      }
     }
 
     @media print {
       @page {
         size: letter portrait;
-        margin: 14mm;
+        margin: 13mm;
       }
 
       body {
@@ -640,7 +711,7 @@
         font-family: 'Inter', Arial, sans-serif;
         color: #111827;
         font-size: 10.5pt;
-        line-height: 1.45;
+        line-height: 1.48;
       }
 
       .pdf-header {
@@ -671,21 +742,15 @@
         color: #374151;
       }
 
-      .pdf-meta a {
-        color: #B45309;
-        font-weight: 700;
-        text-decoration: underline;
-      }
-
       .pdf-title {
         font-family: 'Montserrat', Arial, sans-serif;
-        font-size: 15pt;
+        font-size: 16pt;
         font-weight: 800;
-        margin: 10px 0 6px;
+        margin: 10px 0 8px;
       }
 
       .pdf-section {
-        margin-top: 14px;
+        margin-top: 16px;
       }
 
       .pdf-section h3 {
@@ -703,13 +768,13 @@
         width: 100%;
         border-collapse: collapse;
         margin-top: 6px;
-        font-size: 9.5pt;
+        font-size: 9.6pt;
       }
 
       table.pdf-table th,
       table.pdf-table td {
         border: 1px solid #D1D5DB;
-        padding: 7px 9px;
+        padding: 8px 10px;
         text-align: left;
       }
 
@@ -721,59 +786,63 @@
       .pdf-total-row td {
         background: #FEF3C7;
         font-weight: 800;
-        font-size: 10.5pt;
+        font-size: 11pt;
       }
 
-      .pdf-link-box {
-        margin-top: 16px;
-        padding: 14px 16px;
-        border: 1.5px solid #D97706;
-        border-left: 5px solid #EAB308;
-        background: linear-gradient(90deg, #FFFBEB 0%, #FEF3C7 100%);
-        border-radius: 8px;
-        font-size: 9.5pt;
+      /* CTA GRANDE Y PROTAGONISTA EN EL PDF */
+      .pdf-cta-banner {
+        margin-top: 24px;
+        padding: 22px 24px;
+        border: 3px solid #D97706;
+        border-radius: 12px;
+        background: #FFFBEB;
+        text-align: center;
       }
 
-      .pdf-link-kicker {
+      .pdf-cta-eyebrow {
         font-family: 'Montserrat', Arial, sans-serif;
-        font-size: 7.5pt;
+        font-size: 9pt;
         font-weight: 800;
         text-transform: uppercase;
-        letter-spacing: 0.1em;
-        color: #92400E;
-        margin-bottom: 4px;
+        letter-spacing: 0.14em;
+        color: #B45309;
+        margin-bottom: 6px;
       }
 
-      .pdf-link-intro {
-        color: #1F2937;
+      .pdf-cta-heading {
+        font-family: 'Montserrat', Arial, sans-serif;
+        font-size: 15pt;
+        font-weight: 800;
+        color: #111827;
         margin-bottom: 8px;
       }
 
-      .pdf-link-cta {
-        display: inline-block;
-        padding: 6px 12px;
-        border-radius: 6px;
+      .pdf-cta-copy {
+        font-size: 10pt;
+        color: #374151;
+        max-width: 540px;
+        margin: 0 auto 16px;
+      }
+
+      .pdf-cta-button {
+        display: block;
+        width: 100%;
+        padding: 15px 18px;
+        border-radius: 9px;
         background: #111827;
         color: #FACC15 !important;
         font-family: 'Montserrat', Arial, sans-serif;
-        font-weight: 700;
-        font-size: 9.2pt;
+        font-size: 12.5pt;
+        font-weight: 800;
+        letter-spacing: 0.02em;
         text-decoration: none !important;
       }
 
-      .pdf-signatures {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 18px;
-        margin-top: 38px;
-        text-align: center;
-        font-size: 8.5pt;
-      }
-
-      .sig-line {
-        border-top: 1px solid #111827;
-        padding-top: 6px;
-        color: #374151;
+      .pdf-cta-url {
+        margin-top: 9px;
+        font-size: 9pt;
+        font-weight: 600;
+        color: #4B5563;
       }
     }
   </style>
@@ -1035,7 +1104,7 @@
     </footer>
   </div>
 
-  <!-- DOCUMENTO FORMAL PARA DESCARGA PDF -->
+  <!-- DOCUMENTO DE PRESENTACIÓN PARA PDF (SIN FIRMAS) -->
   <article id="pdf-document">
     <div class="pdf-header">
       <div>
@@ -1045,20 +1114,20 @@
       <div class="pdf-meta">
         <div><strong>Fecha:</strong> 31 de diciembre de 2026</div>
         <div><strong>Evento:</strong> 6 de enero de 2027</div>
-        <div><strong>Web:</strong> <a href="https://www.barbariestudios.com/broadcast.html">www.barbariestudios.com/broadcast.html</a></div>
+        <div><strong>Documento:</strong> Presentación Ejecutiva</div>
       </div>
     </div>
 
     <div class="pdf-title">Propuesta Técnica y Comercial — Clásico Internacional Venezuela Renace</div>
     <p>
-      <strong>Dirigido a:</strong> Venezolana de Televisión (VTV / ITV) y Ministerio del Deporte de la República Bolivariana de Venezuela.<br />
-      <strong>Objeto:</strong> Levantamiento de señal en vivo con estándar broadcast internacional en San Cristóbal, Estado Táchira, combinando entrega de <strong>Clean Feed</strong> (señal limpia sin gráficos) para la planta televisora y un <strong>ecosistema informativo en la nube</strong> para el estudio en vivo.
+      <strong>Presentación para:</strong> Venezolana de Televisión (VTV / ITV) y Ministerio del Deporte.<br />
+      <strong>Enfoque:</strong> Levantamiento de señal en vivo en San Cristóbal, Estado Táchira, con entrega de <strong>Clean Feed</strong> (señal limpia sin gráficos) para planta televisiva y un <strong>ecosistema informativo en la nube</strong> para el programa en estudio.
     </p>
 
     <div class="pdf-section">
       <h3>1. Justificación Estratégica</h3>
       <p>
-        La edición del 6 de enero del Clásico Venezuela Renace representa una vitrina deportiva y cultural clave para el país. Un despliegue multicámara con narrativa aérea profesional permite proyectar una estética a la altura de las grandes vueltas internacionales, fortaleciendo la audiencia de VTV y la proyección institucional del Ministerio del Deporte.
+        El clásico del 6 de enero abre el calendario ciclístico con alta proyección nacional. Una cobertura multicámara con narrativa aérea de estándar internacional potencia la pantalla de VTV y el posicionamiento institucional del Ministerio del Deporte.
       </p>
     </div>
 
@@ -1101,26 +1170,16 @@
       </table>
     </div>
 
-    <div class="pdf-link-box">
-      <div class="pdf-link-kicker">Propuesta Interactiva Completa</div>
-      <p class="pdf-link-intro">
-        Este documento resume el alcance ejecutivo. Para conocer la propuesta a fondo, probar en vivo el simulador Multiview de las 5 señales, comparar el <strong>Clean Feed</strong> frente a la vista de estudio y revisar cada detalle técnico, abra nuestra plataforma:
+    <div class="pdf-cta-banner">
+      <div class="pdf-cta-eyebrow">Experiencia Interactiva Completa</div>
+      <div class="pdf-cta-heading">Conozca la propuesta a fondo en nuestra web</div>
+      <p class="pdf-cta-copy">
+        Este PDF es solo un resumen ejecutivo. Abra nuestra plataforma interactiva para probar el simulador Multiview de las 5 cámaras, comparar el <strong>Clean Feed</strong> frente a la vista de estudio y revisar toda la justificación del proyecto.
       </p>
-      <a class="pdf-link-cta" href="https://www.barbariestudios.com/broadcast.html">
-        Explorar propuesta completa → www.barbariestudios.com/broadcast.html
+      <a class="pdf-cta-button" href="https://www.barbariestudios.com/broadcast.html">
+        ABRIR PROPUESTA INTERACTIVA EN LA WEB →
       </a>
-    </div>
-
-    <div class="pdf-signatures">
-      <div class="sig-line">
-        <strong>BARBARIE ENTERTAINMENT</strong><br />Dirección de Producción
-      </div>
-      <div class="sig-line">
-        <strong>Venezolana de Televisión (VTV)</strong><br />Dirección / Aprobación
-      </div>
-      <div class="sig-line">
-        <strong>Ministerio del Deporte</strong><br />Coordinación Institucional
-      </div>
+      <div class="pdf-cta-url">https://www.barbariestudios.com/broadcast.html</div>
     </div>
   </article>
 
@@ -1261,7 +1320,7 @@
 
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
       ctx.lineWidth = 1;
-      ctx.strokeRect(22, 22, w - 44, h - 44);
+      ctx.strokeRect(20, 20, Math.max(0, w - 40), Math.max(0, h - 40));
 
       requestAnimationFrame(drawFrame);
     }
