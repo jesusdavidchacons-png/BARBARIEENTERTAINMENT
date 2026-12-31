@@ -93,8 +93,9 @@
   </div>
 
   <script>
-    const KEY = "barbarie_chats_v2";
+    const KEY = "barbarie_chats_v3";
     const NOMBRES = { jose: "José", greizon: "Greizon", jesus: "Jesús" };
+    const DEFAULT_WORKER = "[https://decantador-barbarie.jesusdavid-chacons.workers.dev](https://decantador-barbarie.jesusdavid-chacons.workers.dev)";
 
     const defaultChats = {
       jose: [{ role: "assistant", text: "Hola José. ¿Qué enfoque de cámara, encuadres o coordinación en campo quieres proponer?" }],
@@ -105,6 +106,37 @@
     const saved = JSON.parse(localStorage.getItem(KEY) || "null");
     let chats = saved?.chats || structuredClone(defaultChats);
     let actual = "jose";
+
+    function cleanUrl(raw) {
+      let u = String(raw || "").trim().replace(/^\[|\]$/g, "");
+      if (!u.startsWith("http")) u = DEFAULT_WORKER;
+      return u.replace(/\/+$/, "");
+    }
+
+    async function postWorker(payload) {
+      const inp = document.getElementById("workerUrl");
+      const url = cleanUrl(inp.value);
+      inp.value = url;
+
+      const r = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      const rawText = await r.text();
+      let data;
+      try {
+        data = JSON.parse(rawText);
+      } catch {
+        const snippet = rawText.replace(/\s+/g, " ").slice(0, 120);
+        throw new Error(`HTTP ${r.status} no-JSON: ${snippet}`);
+      }
+      if (!r.ok || data.error) {
+        throw new Error(data.error || `HTTP ${r.status}`);
+      }
+      return data;
+    }
 
     function save() {
       localStorage.setItem(KEY, JSON.stringify({ chats }));
@@ -133,7 +165,6 @@
       const text = inp.value.trim();
       if (!text) return;
 
-      const url = document.getElementById("workerUrl").value.trim();
       const proyecto = document.getElementById("proyecto").value.trim();
       const btn = document.getElementById("btnSend");
 
@@ -146,18 +177,12 @@
       setStatus(`Gemini respondiendo a ${NOMBRES[actual]}...`);
 
       try {
-        const r = await fetch(url, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            modo: "chat",
-            proyecto,
-            socio: NOMBRES[actual],
-            mensajes: chats[actual]
-          })
+        const data = await postWorker({
+          modo: "chat",
+          proyecto,
+          socio: NOMBRES[actual],
+          mensajes: chats[actual]
         });
-        const data = await r.json();
-        if (!r.ok || data.error) throw new Error(data.error || `HTTP ${r.status}`);
 
         chats[actual].push({ role: "assistant", text: data.reply || "Sin respuesta." });
         save();
@@ -174,7 +199,6 @@
     }
 
     async function granAnalisis() {
-      const url = document.getElementById("workerUrl").value.trim();
       const proyecto = document.getElementById("proyecto").value.trim();
       const btn = document.getElementById("btnAnalisis");
 
@@ -182,13 +206,7 @@
       setStatus("El Gran Gemini está analizando los 3 chats...");
 
       try {
-        const r = await fetch(url, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ modo: "analisis", proyecto, chats })
-        });
-        const data = await r.json();
-        if (!r.ok || data.error) throw new Error(data.error || `HTTP ${r.status}`);
+        const data = await postWorker({ modo: "analisis", proyecto, chats });
 
         document.getElementById("concepto").textContent = data.concepto_central || "—";
         document.getElementById("resumen").innerHTML =
