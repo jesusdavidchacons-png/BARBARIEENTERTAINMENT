@@ -3,77 +3,88 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sala de 3 Hilos + Concepto Vivo | BARBARIE</title>
+  <title>Sala de Chats · BARBARIE ENTERTAINMENT</title>
   <style>
     :root {
-      --bg: #0b0d10; --panel: #13171f; --card: #1a202c; --border: rgba(255,255,255,.09);
-      --text: #f3f4f6; --muted: #9ca3af; --gold: #eab308;
+      --bg:#0b0d10; --panel:#12161e; --card:#191f2b; --border:rgba(255,255,255,.1);
+      --text:#f3f4f6; --muted:#9ca3af; --gold:#eab308; --ai:#1e293b;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, sans-serif; padding: 20px; }
-    .wrap { max-width: 1240px; margin: 0 auto; }
-    .top { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-    .top input { background: var(--panel); border: 1px solid var(--border); color: var(--text); padding: 9px 12px; border-radius: 10px; min-width: 240px; }
-    .btn { background: var(--gold); color: #0b0d10; border: 0; padding: 10px 16px; border-radius: 999px; font-weight: 700; cursor: pointer; }
-    .btn:disabled { opacity: .55; cursor: wait; }
-    .grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 16px; }
-    .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
-    .tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
-    .tab { background: var(--card); color: var(--muted); border: 1px solid var(--border); padding: 8px 14px; border-radius: 999px; cursor: pointer; font-weight: 600; }
-    .tab.active { background: var(--gold); color: #0b0d10; border-color: var(--gold); }
-    .msgs { display: flex; flex-direction: column; gap: 8px; min-height: 260px; max-height: 360px; overflow: auto; margin-bottom: 12px; }
-    .msg { background: var(--card); padding: 10px 12px; border-radius: 12px; font-size: .92rem; }
-    .msg small { color: var(--gold); font-weight: 700; display: block; margin-bottom: 2px; }
-    .composer { display: flex; gap: 8px; }
-    .composer input { flex: 1; background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 10px; }
-    .box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
-    .box h3 { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--gold); margin-bottom: 6px; }
-    ul { padding-left: 18px; font-size: .9rem; color: #e5e7eb; }
-    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,sans-serif; padding:18px; }
+    .wrap { max-width:1240px; margin:0 auto; }
+    .top { display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center; margin-bottom:16px; }
+    .top input { background:var(--panel); border:1px solid var(--border); color:var(--text); padding:9px 12px; border-radius:10px; min-width:220px; }
+    .btn { background:var(--gold); color:#0b0d10; border:0; padding:10px 16px; border-radius:999px; font-weight:700; cursor:pointer; }
+    .btn.ghost { background:var(--card); color:var(--text); border:1px solid var(--border); }
+    .btn:disabled { opacity:.55; cursor:wait; }
+    .grid { display:grid; grid-template-columns:1.2fr .8fr; gap:16px; }
+    .panel { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:16px; }
+    .tabs { display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap; }
+    .tab { background:var(--card); color:var(--muted); border:1px solid var(--border); padding:9px 16px; border-radius:999px; cursor:pointer; font-weight:700; }
+    .tab.active { background:var(--gold); color:#0b0d10; border-color:var(--gold); }
+    .chat-box { display:flex; flex-direction:column; gap:9px; height:390px; overflow:auto; padding-right:4px; margin-bottom:12px; }
+    .bubble { max-width:86%; padding:10px 13px; border-radius:14px; font-size:.92rem; line-height:1.45; white-space:pre-wrap; }
+    .bubble.user { align-self:flex-end; background:rgba(234,179,8,.16); border:1px solid rgba(234,179,8,.35); }
+    .bubble.assistant { align-self:flex-start; background:var(--ai); border:1px solid var(--border); }
+    .bubble small { display:block; font-size:.72rem; color:var(--gold); font-weight:700; margin-bottom:3px; }
+    .composer { display:flex; gap:8px; }
+    .composer input { flex:1; background:var(--card); border:1px solid var(--border); color:var(--text); padding:11px 13px; border-radius:10px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:10px; }
+    .card h3 { font-size:.76rem; text-transform:uppercase; letter-spacing:.08em; color:var(--gold); margin-bottom:6px; }
+    ul { padding-left:18px; font-size:.89rem; color:#e5e7eb; }
+    .err { color:#fca5a5; }
+    @media (max-width:920px) { .grid { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="top">
       <div>
-        <h1 style="font-size:1.35rem;">Mesa de Socios · 3 Hilos + Concepto Vivo</h1>
-        <small id="estado" style="color:var(--muted);">Listo para decantar con Gemini.</small>
+        <h1 style="font-size:1.35rem;">Sala Privada por Socio + Gran Gemini</h1>
+        <small id="status" style="color:var(--muted);">Elige un chat y habla con Gemini. Luego pulsa Gran Análisis.</small>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <input id="proyecto" value="Clásico Venezuela Renace" />
-        <input id="workerUrl" value="https://decantador-barbarie.jesusdavid-chacons.workers.dev" />
-        <button class="btn" id="btnDecantar" onclick="decantar()">Decantar con Gemini</button>
+        <input id="workerUrl" value="[https://decantador-barbarie.jesusdavid-chacons.workers.dev](https://decantador-barbarie.jesusdavid-chacons.workers.dev)" />
+        <button class="btn ghost" onclick="limpiarTodo()">Limpiar</button>
+        <button class="btn" id="btnAnalisis" onclick="granAnalisis()">Gran Análisis de los 3</button>
       </div>
     </div>
 
     <div class="grid">
       <section class="panel">
         <div class="tabs">
-          <button class="tab active" data-s="socio1" onclick="setSocio('socio1', this)">Socio 1 (Dirección)</button>
-          <button class="tab" data-s="socio2" onclick="setSocio('socio2', this)">Socio 2 (Campo)</button>
-          <button class="tab" data-s="socio3" onclick="setSocio('socio3', this)">Socio 3 (Labs/Cloud)</button>
+          <button class="tab active" data-who="jose" onclick="switchTab('jose', this)">Chat José</button>
+          <button class="tab" data-who="greizon" onclick="switchTab('greizon', this)">Chat Greizon</button>
+          <button class="tab" data-who="jesus" onclick="switchTab('jesus', this)">Chat Jesús</button>
         </div>
-        <div class="msgs" id="msgs"></div>
+
+        <div class="chat-box" id="chatBox"></div>
+
         <div class="composer">
-          <input id="texto" placeholder="Escribe tu idea para este hilo..." onkeydown="if(event.key==='Enter') enviar()" />
-          <button class="btn" onclick="enviar()">Enviar</button>
+          <input id="inputMsg" placeholder="Escribe para hablar con Gemini en este chat..." onkeydown="if(event.key==='Enter') sendChat()" />
+          <button class="btn" id="btnSend" onclick="sendChat()">Enviar</button>
         </div>
       </section>
 
       <aside class="panel">
-        <div class="box">
-          <h3>Concepto Central (Ronda <span id="ronda">0</span>)</h3>
-          <p id="concepto" style="font-size:.93rem;">Aún sin decantar. Agrega ideas en los hilos y pulsa "Decantar con Gemini".</p>
+        <div class="card">
+          <h3>Concepto Central (Gran Gemini)</h3>
+          <p id="concepto" style="font-size:.92rem;">Aún no se ha ejecutado el análisis cruzado.</p>
         </div>
-        <div class="box">
-          <h3>Lectura por Socio</h3>
-          <p id="resumenSocios" style="font-size:.88rem; color:var(--muted);">—</p>
+        <div class="card">
+          <h3>Qué piensa cada uno</h3>
+          <p id="resumen" style="font-size:.87rem; color:var(--muted); line-height:1.5;">—</p>
         </div>
-        <div class="box">
+        <div class="card">
+          <h3>Coincidencias</h3>
+          <ul id="coincidencias"><li>—</li></ul>
+        </div>
+        <div class="card">
           <h3>Tensiones / Huecos</h3>
           <ul id="tensiones"><li>—</li></ul>
         </div>
-        <div class="box">
+        <div class="card">
           <h3>Decisiones para Cerrar</h3>
           <ul id="decisiones"><li>—</li></ul>
         </div>
@@ -82,90 +93,142 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "barbarie_sala_v1";
-    const defaultHilos = {
-      socio1: [{ autor: "Socio 1", texto: "Queremos Clean Feed 1080p60 y 2 cámaras aéreas con estética de gran vuelta." }],
-      socio2: [{ autor: "Socio 2", texto: "3 cámaras en salida, meta y podio con respaldo SRT." }],
-      socio3: [{ autor: "Socio 3", texto: "Dashboard en la nube para el estudio sin tocar la señal limpia." }]
+    const KEY = "barbarie_chats_v2";
+    const NOMBRES = { jose: "José", greizon: "Greizon", jesus: "Jesús" };
+
+    const defaultChats = {
+      jose: [{ role: "assistant", text: "Hola José. ¿Qué enfoque de cámara, encuadres o coordinación en campo quieres proponer?" }],
+      greizon: [{ role: "assistant", text: "Hola Greizon. Cuéntame tu visión de dirección, ritmo visual o edición para este proyecto." }],
+      jesus: [{ role: "assistant", text: "Hola Jesús. ¿Qué exigencias de señal Clean Feed, nube o cierre comercial debemos amarrar?" }]
     };
 
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-    let hilos = saved?.hilos || defaultHilos;
-    let actual = "socio1";
-    let ronda = saved?.ronda || 0;
-    let conceptoAnterior = saved?.conceptoAnterior || null;
+    const saved = JSON.parse(localStorage.getItem(KEY) || "null");
+    let chats = saved?.chats || structuredClone(defaultChats);
+    let actual = "jose";
 
-    function guardarLocal() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ hilos, ronda, conceptoAnterior }));
+    function save() {
+      localStorage.setItem(KEY, JSON.stringify({ chats }));
     }
 
-    function setSocio(id, btn) {
-      actual = id;
+    function switchTab(who, btn) {
+      actual = who;
       document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t === btn));
-      renderMsgs();
+      renderChat();
     }
 
-    function renderMsgs() {
-      const box = document.getElementById("msgs");
-      box.innerHTML = (hilos[actual] || []).map(m => `<div class="msg"><small>${m.autor}</small>${escapeHtml(m.texto)}</div>`).join("");
+    function renderChat() {
+      const box = document.getElementById("chatBox");
+      const list = chats[actual] || [];
+      box.innerHTML = list.map(m => `
+        <div class="bubble ${m.role}">
+          <small>${m.role === "user" ? NOMBRES[actual] : "Gemini"}</small>
+          ${esc(m.text)}
+        </div>
+      `).join("");
       box.scrollTop = box.scrollHeight;
     }
 
-    function enviar() {
-      const inp = document.getElementById("texto");
-      const val = inp.value.trim();
-      if (!val) return;
-      hilos[actual].push({ autor: actual.toUpperCase(), texto: val });
-      inp.value = "";
-      guardarLocal();
-      renderMsgs();
-    }
+    async function sendChat() {
+      const inp = document.getElementById("inputMsg");
+      const text = inp.value.trim();
+      if (!text) return;
 
-    async function decantar() {
-      const btn = document.getElementById("btnDecantar");
-      const estado = document.getElementById("estado");
       const url = document.getElementById("workerUrl").value.trim();
       const proyecto = document.getElementById("proyecto").value.trim();
+      const btn = document.getElementById("btnSend");
+
+      chats[actual].push({ role: "user", text });
+      inp.value = "";
+      save();
+      renderChat();
 
       btn.disabled = true;
-      estado.textContent = "Gemini está atando las ideas de los 3 socios...";
+      setStatus(`Gemini respondiendo a ${NOMBRES[actual]}...`);
 
       try {
         const r = await fetch(url, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ proyecto, hilos, conceptoAnterior })
+          body: JSON.stringify({
+            modo: "chat",
+            proyecto,
+            socio: NOMBRES[actual],
+            mensajes: chats[actual]
+          })
         });
-        const out = await r.json();
-        if (!r.ok || out.error) throw new Error(out.error || "Error en Worker");
+        const data = await r.json();
+        if (!r.ok || data.error) throw new Error(data.error || `HTTP ${r.status}`);
 
-        ronda++;
-        document.getElementById("ronda").textContent = ronda;
-        conceptoAnterior = out.concepto_central;
-        guardarLocal();
-
-        document.getElementById("concepto").textContent = out.concepto_central || "—";
-        document.getElementById("resumenSocios").innerHTML =
-          `<strong>S1:</strong> ${escapeHtml(out.resumen_socios?.socio1 || "—")}<br>` +
-          `<strong>S2:</strong> ${escapeHtml(out.resumen_socios?.socio2 || "—")}<br>` +
-          `<strong>S3:</strong> ${escapeHtml(out.resumen_socios?.socio3 || "—")}`;
-        document.getElementById("tensiones").innerHTML = (out.tensiones || []).map(x => `<li>${escapeHtml(x)}</li>`).join("") || "<li>Ninguna</li>";
-        document.getElementById("decisiones").innerHTML = (out.decisiones_clave || []).map(x => `<li>${escapeHtml(x)}</li>`).join("") || "<li>Listo</li>";
-        estado.textContent = `Ronda ${ronda} decantada con éxito.`;
-      } catch (err) {
-        estado.textContent = `Error: ${err.message}`;
+        chats[actual].push({ role: "assistant", text: data.reply || "Sin respuesta." });
+        save();
+        renderChat();
+        setStatus(`Chat de ${NOMBRES[actual]} actualizado.`);
+      } catch (e) {
+        chats[actual].push({ role: "assistant", text: `Error: ${e.message}` });
+        save();
+        renderChat();
+        setStatus(`Error en chat: ${e.message}`, true);
       } finally {
         btn.disabled = false;
       }
     }
 
-    function escapeHtml(s) {
+    async function granAnalisis() {
+      const url = document.getElementById("workerUrl").value.trim();
+      const proyecto = document.getElementById("proyecto").value.trim();
+      const btn = document.getElementById("btnAnalisis");
+
+      btn.disabled = true;
+      setStatus("El Gran Gemini está analizando los 3 chats...");
+
+      try {
+        const r = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ modo: "analisis", proyecto, chats })
+        });
+        const data = await r.json();
+        if (!r.ok || data.error) throw new Error(data.error || `HTTP ${r.status}`);
+
+        document.getElementById("concepto").textContent = data.concepto_central || "—";
+        document.getElementById("resumen").innerHTML =
+          `<strong>José:</strong> ${esc(data.resumen_socios?.jose || "—")}<br>` +
+          `<strong>Greizon:</strong> ${esc(data.resumen_socios?.greizon || "—")}<br>` +
+          `<strong>Jesús:</strong> ${esc(data.resumen_socios?.jesus || "—")}`;
+        fillList("coincidencias", data.coincidencias);
+        fillList("tensiones", data.tensiones);
+        fillList("decisiones", data.decisiones_clave);
+        setStatus("Análisis cruzado de los 3 chats listo.");
+      } catch (e) {
+        setStatus(`Error en Gran Análisis: ${e.message}`, true);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function fillList(id, arr) {
+      const el = document.getElementById(id);
+      el.innerHTML = (Array.isArray(arr) && arr.length ? arr : ["—"]).map(x => `<li>${esc(x)}</li>`).join("");
+    }
+
+    function limpiarTodo() {
+      chats = structuredClone(defaultChats);
+      save();
+      renderChat();
+      setStatus("Chats reiniciados.");
+    }
+
+    function setStatus(msg, isErr = false) {
+      const el = document.getElementById("status");
+      el.textContent = msg;
+      el.className = isErr ? "err" : "";
+    }
+
+    function esc(s) {
       return String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     }
 
-    document.getElementById("ronda").textContent = ronda;
-    if (conceptoAnterior) document.getElementById("concepto").textContent = conceptoAnterior;
-    renderMsgs();
+    renderChat();
   </script>
 </body>
 </html>
