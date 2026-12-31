@@ -1,1000 +1,1250 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Clásico Internacional Venezuela Renace — Propuesta Broadcast VTV & Ministerio del Deporte</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
-          },
-          colors: {
-            obsidian: '#0B0D10',
-            surface: '#14181F',
-            surfaceHover: '#1A2029',
-            maillot: '#EAB308',
-            maillotSoft: '#FEF08A',
-            ink: '#F5F7FA',
-            muted: '#94A3B8',
-          },
-          boxShadow: {
-            glow: '0 0 40px -10px rgba(234, 179, 8, 0.22)',
-          }
-        }
-      }
-    };
-  </script>
+  <title>Clásico Venezuela Renace — Propuesta Broadcast | BARBARIE ENTERTAINMENT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg: #0B0D10;
+      --surface: #12161D;
+      --surface-2: #181D26;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #F4F5F7;
+      --muted: #9AA3B2;
+      --gold: #EAB308;
+      --gold-soft: rgba(234, 179, 8, 0.14);
+      --red: #EF4444;
+      --green: #22C55E;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
     body {
-      background-color: #0B0D10;
-      color: #F5F7FA;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
     }
 
-    /* Subtle grid background for broadcast aesthetic */
-    .broadcast-grid {
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      background-size: 48px 48px;
+    .container {
+      width: min(1180px, 92%);
+      margin: 0 auto;
     }
 
-    /* Live indicator pulse */
-    @keyframes livePulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.9); }
-    }
-    .live-dot {
-      animation: livePulse 1.6s ease-in-out infinite;
-    }
-
-    /* Subtle scanline overlay for multiview monitor */
-    .monitor-scanlines {
-      background: repeating-linear-gradient(
-        0deg,
-        rgba(0, 0, 0, 0.08) 0px,
-        rgba(0, 0, 0, 0.08) 1px,
-        transparent 1px,
-        transparent 3px
-      );
+    /* NAV */
+    header.nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 13, 16, 0.82);
+      border-bottom: 1px solid var(--border);
     }
 
-    /* Smooth fade transition for interactive tabs */
-    .fade-in {
-      animation: fadeIn 0.35s ease-out forwards;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
     }
 
-    /* Print Document Styling: Formal Executive PDF on White Paper */
-    #print-document {
+    .brand {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #0B0D10;
+    }
+
+    .btn-gold:hover { background: #FACC15; }
+
+    .btn-ghost {
+      background: rgba(255,255,255,0.04);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255,255,255,0.09);
+      border-color: rgba(255,255,255,0.2);
+    }
+
+    /* HERO */
+    .hero {
+      padding: 84px 0 64px;
+      background:
+        radial-gradient(60% 55% at 70% 15%, rgba(234, 179, 8, 0.12), transparent 65%),
+        radial-gradient(45% 45% at 15% 80%, rgba(255, 255, 255, 0.04), transparent 70%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+      display: inline-block;
+    }
+
+    h1.hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.2rem, 8vw, 6.2rem);
+      line-height: 0.94;
+      letter-spacing: 0.02em;
+      max-width: 920px;
+      margin-bottom: 20px;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: clamp(1rem, 1.8vw, 1.18rem);
+      max-width: 680px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 44px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .stat-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .stat-num.gold { color: var(--gold); }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* SECTIONS */
+    section.block {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h2.sec-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .sec-lead {
+      color: var(--muted);
+      max-width: 680px;
+      margin-bottom: 34px;
+      font-size: 0.98rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .card h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .badge.gold {
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .badge.live {
+      background: rgba(239, 68, 68, 0.16);
+      color: #FCA5A5;
+    }
+
+    /* MULTIVIEW SIMULATOR */
+    .sim-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+
+    .sim-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .dot-live {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 10px var(--red);
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: #0B0D10;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .mode-btn.active {
+      background: var(--gold);
+      color: #0B0D10;
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(270px, 1fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .pgm-wrap {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #090B0E;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    canvas#pgmCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .pgm-hud {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      min-height: 360px;
+      padding: 18px;
+      background: linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.08) 45%, rgba(0,0,0,0.72) 100%);
+    }
+
+    .hud-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chip-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(11, 13, 16, 0.78);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .chip.red {
+      background: #DC2626;
+      border-color: #EF4444;
+      color: #fff;
+    }
+
+    .chip.green {
+      background: rgba(34, 197, 94, 0.18);
+      border-color: rgba(34, 197, 94, 0.45);
+      color: #86EFAC;
+    }
+
+    .hud-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hud-caption {
+      background: rgba(11, 13, 16, 0.78);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 14px 16px;
+      max-width: 460px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hud-caption .kicker {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .hud-caption h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .hud-caption p {
+      font-size: 0.8rem;
+      color: #D1D5DB;
+    }
+
+    .telemetry-box {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(92px, 1fr));
+      gap: 12px;
+      background: rgba(11, 13, 16, 0.82);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 12px 14px;
+      backdrop-filter: blur(8px);
+    }
+
+    .telemetry-item span.t-label {
+      display: block;
+      font-size: 0.66rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .telemetry-value {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      line-height: 1.15;
+    }
+
+    .telemetry-value.gold { color: var(--gold); }
+
+    .telemetry-unit {
+      font-size: 0.72em;
+      margin-left: 2px;
+      opacity: 0.9;
+    }
+
+    .hidden-clean {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+    }
+
+    .hud-transition {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    /* CAM SWITCHER */
+    .cam-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .cam-btn {
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .cam-btn:hover { border-color: rgba(255,255,255,0.25); }
+
+    .cam-btn.active {
+      border-color: var(--gold);
+      background: rgba(234, 179, 8, 0.08);
+    }
+
+    .cam-btn .c-id {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .cam-btn .c-name {
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* DATA PANEL */
+    .data-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .data-panel h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.96rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .data-row {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+    }
+
+    .data-row span:first-child { color: var(--muted); }
+    .data-row strong { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    /* PRICING */
+    .price-box {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      background: linear-gradient(135deg, rgba(234,179,8,0.12), rgba(18,22,29,0.95));
+      border: 1px solid rgba(234,179,8,0.35);
+      border-radius: 20px;
+      padding: 32px;
+    }
+
+    .price-total {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(2.4rem, 5vw, 3.4rem);
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    footer.site-footer {
+      padding: 36px 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+      text-align: center;
+    }
+
+    footer.site-footer a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* PRINT / PDF DOCUMENT */
+    #pdf-document {
       display: none;
+    }
+
+    @media (max-width: 980px) {
+      .hero-stats, .grid-3, .grid-2, .sim-grid { grid-template-columns: 1fr; }
+      .cam-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-links { display: none; }
     }
 
     @media print {
       @page {
         size: letter portrait;
-        margin: 14mm 15mm;
+        margin: 14mm;
       }
+
       body {
         background: #ffffff !important;
         color: #111827 !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
       }
-      #web-app {
+
+      .screen-only {
         display: none !important;
       }
-      #print-document {
+
+      #pdf-document {
         display: block !important;
-        font-family: 'Inter', sans-serif;
+        font-family: 'Inter', Arial, sans-serif;
         color: #111827;
+        font-size: 10.5pt;
+        line-height: 1.45;
+      }
+
+      .pdf-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 2px solid #111827;
+        padding-bottom: 12px;
+        margin-bottom: 18px;
+      }
+
+      .pdf-brand {
+        font-family: 'Montserrat', Arial, sans-serif;
+        font-weight: 800;
+        font-size: 14pt;
+        letter-spacing: 0.06em;
+      }
+
+      .pdf-sub {
+        font-size: 8.5pt;
+        color: #4B5563;
+        margin-top: 2px;
+      }
+
+      .pdf-meta {
+        text-align: right;
+        font-size: 8.5pt;
+        color: #374151;
+      }
+
+      .pdf-meta a {
+        color: #B45309;
+        font-weight: 700;
+        text-decoration: underline;
+      }
+
+      .pdf-title {
+        font-family: 'Montserrat', Arial, sans-serif;
+        font-size: 15pt;
+        font-weight: 800;
+        margin: 10px 0 6px;
+      }
+
+      .pdf-section {
+        margin-top: 14px;
+      }
+
+      .pdf-section h3 {
+        font-family: 'Montserrat', Arial, sans-serif;
+        font-size: 10.5pt;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        border-bottom: 1px solid #D1D5DB;
+        padding-bottom: 4px;
+        margin-bottom: 8px;
+        color: #111827;
+      }
+
+      table.pdf-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 6px;
+        font-size: 9.5pt;
+      }
+
+      table.pdf-table th,
+      table.pdf-table td {
+        border: 1px solid #D1D5DB;
+        padding: 7px 9px;
+        text-align: left;
+      }
+
+      table.pdf-table th {
+        background: #F3F4F6;
+        font-weight: 700;
+      }
+
+      .pdf-total-row td {
+        background: #FEF3C7;
+        font-weight: 800;
+        font-size: 10.5pt;
+      }
+
+      .pdf-link-box {
+        margin-top: 14px;
+        padding: 10px 12px;
+        border: 1px solid #E5E7EB;
+        background: #F9FAFB;
+        border-radius: 6px;
+        font-size: 9pt;
+      }
+
+      .pdf-link-box a {
+        color: #B45309;
+        font-weight: 700;
+        text-decoration: underline;
+      }
+
+      .pdf-signatures {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-top: 38px;
+        text-align: center;
+        font-size: 8.5pt;
+      }
+
+      .sig-line {
+        border-top: 1px solid #111827;
+        padding-top: 6px;
+        color: #374151;
       }
     }
   </style>
 </head>
-<body class="overflow-x-hidden selection:bg-maillot selection:text-obsidian">
+<body>
 
-  <!-- ===================================================================== -->
-  <!-- WEB APPLICATION (INTERACTIVE PRESENTATION)                            -->
-  <!-- ===================================================================== -->
-  <div id="web-app" class="min-h-screen flex flex-col">
-
-    <!-- Fixed Minimalist Navigation -->
-    <header class="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-obsidian/80 border-b border-white/10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        <a href="#inicio" class="flex items-center gap-3 group">
-          <div class="w-8 h-8 rounded-lg bg-maillot flex items-center justify-center text-obsidian font-display font-extrabold text-sm tracking-tight shadow-glow">
-            VR
-          </div>
-          <div class="hidden sm:block leading-tight">
-            <div class="text-xs font-semibold tracking-[0.18em] uppercase text-ink group-hover:text-maillot transition-colors">
-              Venezuela Renace
-            </div>
-            <div class="text-[10px] tracking-[0.14em] uppercase text-muted">
-              Broadcast Proposal · VTV
-            </div>
-          </div>
-        </a>
-
-        <nav class="hidden md:flex items-center gap-8 text-xs font-medium tracking-wider uppercase text-muted">
-          <a href="#justificacion" class="hover:text-ink transition-colors">Visión</a>
-          <a href="#ecosistema" class="hover:text-ink transition-colors">Ecosistema</a>
-          <a href="#simulador" class="hover:text-ink transition-colors">Multiview</a>
-          <a href="#inversion" class="hover:text-ink transition-colors">Inversión</a>
+  <!-- CONTENIDO WEB INTERACTIVO -->
+  <div class="screen-only">
+    <header class="nav">
+      <div class="container nav-inner">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          BARBARIE ENTERTAINMENT
+        </div>
+        <nav class="nav-links">
+          <a href="#justificacion">Justificación</a>
+          <a href="#arquitectura">Clean Feed + Datos</a>
+          <a href="#simulador">Simulador</a>
+          <a href="#inversion">Inversión</a>
         </nav>
-
-        <button
-          onclick="downloadFormalPDF()"
-          class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-maillot text-obsidian text-xs font-bold tracking-wide uppercase hover:bg-maillotSoft transition-all cursor-pointer shadow-glow"
-        >
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17v3a2 2 0 002 2h14a2 2 0 002-2v-3" />
-          </svg>
-          <span>Propuesta PDF</span>
+        <button class="btn btn-gold" onclick="descargarPDF()">
+          Descargar PDF ($10,000)
         </button>
       </div>
     </header>
 
-    <!-- 1. HERO CINEMATOGRÁFICO -->
-    <section id="inicio" class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 lg:pt-44 lg:pb-32 overflow-hidden broadcast-grid">
-      <!-- Ambient lighting -->
-      <div class="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[780px] h-[420px] rounded-full bg-maillot/10 blur-[120px]"></div>
-      <div class="pointer-events-none absolute bottom-0 inset-x-0 h-32 bg-gradient-to-t from-obsidian to-transparent"></div>
-
-      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-4xl">
-          <!-- Institutional badge -->
-          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface border border-white/10 text-[11px] font-medium tracking-[0.14em] uppercase text-muted mb-7">
-            <span class="w-2 h-2 rounded-full bg-maillot live-dot"></span>
-            <span>Propuesta Exclusiva · Venezolana de Televisión &amp; Ministerio del Deporte</span>
-          </div>
-
-          <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.04] text-ink">
-            Clásico Internacional
-            <span class="block text-transparent bg-clip-text bg-gradient-to-r from-maillot via-maillotSoft to-white">
-              Venezuela Renace
-            </span>
-          </h1>
-
-          <p class="mt-6 text-lg sm:text-xl text-muted max-w-2xl font-light leading-relaxed">
-            Propuesta de Transmisión &amp; Ecosistema Broadcast en Vivo con estética y estándar internacional tipo <span class="text-ink font-medium">Tour de Francia</span>.
-          </p>
-
-          <!-- Key metadata bar -->
-          <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-ink/90">
-            <div class="flex items-center gap-2">
-              <span class="w-1.5 h-1.5 rounded-full bg-maillot"></span>
-              <span class="font-medium">6 de Enero de 2027</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="w-1.5 h-1.5 rounded-full bg-maillot"></span>
-              <span>San Cristóbal, Táchira</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="w-1.5 h-1.5 rounded-full bg-maillot"></span>
-              <span>144 km · Apertura Calendario UCI</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="w-1.5 h-1.5 rounded-full bg-maillot"></span>
-              <span>50 Años del Mundial 1977</span>
-            </div>
-          </div>
-
-          <!-- CTAs -->
-          <div class="mt-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-            <a
-              href="#ecosistema"
-              class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-ink text-obsidian font-semibold text-sm hover:bg-white transition-all"
-            >
-              <span>Explorar Ecosistema</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-              </svg>
-            </a>
-            <button
-              onclick="downloadFormalPDF()"
-              class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-surface border border-maillot/50 text-maillot font-semibold text-sm hover:bg-maillot hover:text-obsidian transition-all cursor-pointer"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17v3a2 2 0 002 2h14a2 2 0 002-2v-3" />
-              </svg>
-              <span>Descargar Propuesta PDF</span>
-            </button>
-          </div>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Propuesta Técnica y Comercial · VTV &amp; Ministerio del Deporte</span>
+        <h1 class="hero-title">Clásico Internacional Venezuela Renace</h1>
+        <p class="hero-sub">
+          Levantamiento de señal en vivo con estándar cinematográfico internacional para el 6 de enero en San Cristóbal, Táchira:
+          <strong>2 cámaras aéreas</strong>, <strong>3 cámaras en sitio</strong>, <strong>Clean Feed</strong> directo a planta y un <strong>ecosistema en la nube</strong> para el programa en estudio.
+        </p>
+        <div class="hero-actions">
+          <a href="#simulador" class="btn btn-gold">Explorar Simulador Multiview</a>
+          <button class="btn btn-ghost" onclick="descargarPDF()">Descargar Propuesta Formal PDF</button>
         </div>
 
-        <!-- Subtle Key Metrics Strip -->
-        <div class="mt-16 grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="bg-surface/80 border border-white/10 rounded-2xl p-5 backdrop-blur-sm">
-            <div class="text-2xl sm:text-3xl font-display font-bold text-ink">2 + 3</div>
-            <div class="mt-1 text-xs uppercase tracking-wider text-muted">Cámaras Aéreas &amp; en Sitio</div>
+        <div class="hero-stats">
+          <div class="stat-card">
+            <div class="stat-num gold">$10,000 USD</div>
+            <div class="stat-label">Cobertura integral llave en mano</div>
           </div>
-          <div class="bg-surface/80 border border-white/10 rounded-2xl p-5 backdrop-blur-sm">
-            <div class="text-2xl sm:text-3xl font-display font-bold text-ink">100% IP</div>
-            <div class="mt-1 text-xs uppercase tracking-wider text-muted">Ingesta Cloud a Planta VTV</div>
+          <div class="stat-card">
+            <div class="stat-num">5 Cámaras</div>
+            <div class="stat-label">2 aéreas + 3 en sitio (1080p60)</div>
           </div>
-          <div class="bg-surface/80 border border-white/10 rounded-2xl p-5 backdrop-blur-sm">
-            <div class="text-2xl sm:text-3xl font-display font-bold text-ink">144 km</div>
-            <div class="mt-1 text-xs uppercase tracking-wider text-muted">Trazado Oficial Andino</div>
+          <div class="stat-card">
+            <div class="stat-num">Clean Feed</div>
+            <div class="stat-label">Señal limpia SRT para VTV / ITV</div>
           </div>
-          <div class="bg-surface/80 border border-maillot/30 rounded-2xl p-5 backdrop-blur-sm">
-            <div class="text-2xl sm:text-3xl font-display font-bold text-maillot">$10,000</div>
-            <div class="mt-1 text-xs uppercase tracking-wider text-muted">USD · Llave en Mano Total</div>
+          <div class="stat-card">
+            <div class="stat-num">Cloud Data</div>
+            <div class="stat-label">Ecosistema en vivo para estudio</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. JUSTIFICACIÓN ESTRATÉGICA -->
-    <section id="justificacion" class="py-20 sm:py-24 border-t border-white/5">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
-          <div class="max-w-2xl">
-            <p class="text-xs font-semibold tracking-[0.2em] uppercase text-maillot mb-3">Justificación Estratégica</p>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-ink">
-              Estándar <span class="text-maillot">Tour de Francia</span> para un hito histórico del ciclismo nacional
-            </h2>
+    <section id="justificacion" class="block">
+      <div class="container">
+        <span class="eyebrow">Por qué este estándar</span>
+        <h2 class="sec-title">Una vitrina televisiva a la altura del ciclismo mundial</h2>
+        <p class="sec-lead">
+          El clásico del 6 de enero en San Cristóbal abre el calendario con proyección nacional e internacional. Una cobertura visual de alto nivel multiplica el valor institucional para Venezolana de Televisión y el Ministerio del Deporte.
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <span class="badge gold">01 · Narrativa Aérea</span>
+            <h3>Identidad visual andina</h3>
+            <p>Las 2 unidades aéreas muestran la escala real del pelotón, la topografía del Táchira y la energía del público, replicando el lenguaje visual del Tour de Francia.</p>
           </div>
-          <p class="text-sm text-muted max-w-md leading-relaxed">
-            No se trata solo de transmitir una carrera: es consolidar la imagen institucional y deportiva de Venezuela ante la región desde la capital mundial del ciclismo en el país.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          <!-- Card 1 -->
-          <div class="group bg-surface border border-white/10 rounded-2xl p-6 hover:border-maillot/40 transition-colors">
-            <div class="w-10 h-10 rounded-xl bg-maillot/10 text-maillot flex items-center justify-center font-display font-bold text-sm mb-5">
-              50°
-            </div>
-            <h3 class="text-base font-semibold text-ink mb-2">50 Años del Mundial 1977</h3>
-            <p class="text-sm text-muted leading-relaxed">
-              San Cristóbal conmemora medio siglo del histórico Campeonato Mundial de Ciclismo de 1977, un relato audiovisual de alto valor patrimonial para la audiencia de VTV.
-            </p>
+          <div class="card">
+            <span class="badge gold">02 · Señal Profesional</span>
+            <h3>Clean Feed sin gráficos</h3>
+            <p>VTV / ITV recibe la señal pura 1080p60 con audio ambiente independiente para montar su propia mosca, gráficos oficiales, narración y pauta comercial.</p>
           </div>
-
-          <!-- Card 2 -->
-          <div class="group bg-surface border border-white/10 rounded-2xl p-6 hover:border-maillot/40 transition-colors">
-            <div class="w-10 h-10 rounded-xl bg-maillot/10 text-maillot flex items-center justify-center mb-5">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064" />
-              </svg>
-            </div>
-            <h3 class="text-base font-semibold text-ink mb-2">Apertura del Calendario UCI</h3>
-            <p class="text-sm text-muted leading-relaxed">
-              El 6 de enero inaugura oficialmente la temporada ciclística nacional y continental, captando la atención temprana de medios, equipos y federaciones.
-            </p>
-          </div>
-
-          <!-- Card 3 -->
-          <div class="group bg-surface border border-white/10 rounded-2xl p-6 hover:border-maillot/40 transition-colors">
-            <div class="w-10 h-10 rounded-xl bg-maillot/10 text-maillot flex items-center justify-center font-display font-bold text-sm mb-5">
-              62ª
-            </div>
-            <h3 class="text-base font-semibold text-ink mb-2">Previa a la Vuelta al Táchira</h3>
-            <p class="text-sm text-muted leading-relaxed">
-              Sirve como plataforma estratégica y calentamiento técnico-audiovisual previo a la 62ª edición de la Vuelta al Táchira, fidelizando la audiencia desde el primer día.
-            </p>
-          </div>
-
-          <!-- Card 4 -->
-          <div class="group bg-surface border border-white/10 rounded-2xl p-6 hover:border-maillot/40 transition-colors">
-            <div class="w-10 h-10 rounded-xl bg-maillot/10 text-maillot flex items-center justify-center mb-5">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-              </svg>
-            </div>
-            <h3 class="text-base font-semibold text-ink mb-2">Proyección Internacional</h3>
-            <p class="text-sm text-muted leading-relaxed">
-              Una señal limpia con tomas aéreas estabilizadas y graficación en vivo posiciona a VTV y al Ministerio del Deporte al nivel de las grandes transmisiones europeas.
-            </p>
+          <div class="card">
+            <span class="badge gold">03 · Estudio Conectado</span>
+            <h3>Ecosistema paralelo de datos</h3>
+            <p>Mientras el video llega limpio, el equipo en estudio consulta tiempos, fuga, kilómetros restantes y alertas de carrera actualizadas en la nube.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. ECOSISTEMA BROADCAST INTERACTIVO -->
-    <section id="ecosistema" class="py-20 sm:py-24 border-t border-white/5 bg-surface/30">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl mb-12">
-          <p class="text-xs font-semibold tracking-[0.2em] uppercase text-maillot mb-3">Arquitectura de Señal</p>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-ink">
-            Ecosistema Broadcast Interactivo
-          </h2>
-          <p class="mt-3 text-sm text-muted leading-relaxed">
-            Seleccione cada capa del flujo de producción para conocer el equipamiento, la conectividad y el valor que recibe directamente la planta de Venezolana de Televisión.
-          </p>
-        </div>
-
-        <!-- Flow Selector Tabs -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8" role="tablist">
-          <button
-            onclick="selectEcosystemLayer('aerea')"
-            id="tab-aerea"
-            class="eco-tab text-left p-4 rounded-2xl border transition-all cursor-pointer bg-surface border-maillot shadow-glow"
-          >
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[11px] font-bold tracking-wider uppercase text-maillot">Capa 01</span>
-              <span class="text-xs font-semibold text-ink">2 Unidades</span>
-            </div>
-            <div class="text-sm font-semibold text-ink">Cámaras Aéreas</div>
-            <div class="text-xs text-muted mt-1">Pelotón &amp; montañas andinas</div>
-          </button>
-
-          <button
-            onclick="selectEcosystemLayer('sitio')"
-            id="tab-sitio"
-            class="eco-tab text-left p-4 rounded-2xl border transition-all cursor-pointer bg-surface/60 border-white/10 hover:border-white/25"
-          >
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[11px] font-bold tracking-wider uppercase text-muted">Capa 02</span>
-              <span class="text-xs font-semibold text-ink">3 Unidades</span>
-            </div>
-            <div class="text-sm font-semibold text-ink">Cámaras en Sitio</div>
-            <div class="text-xs text-muted mt-1">Meta, sprints &amp; zona mixta</div>
-          </button>
-
-          <button
-            onclick="selectEcosystemLayer('cloud')"
-            id="tab-cloud"
-            class="eco-tab text-left p-4 rounded-2xl border transition-all cursor-pointer bg-surface/60 border-white/10 hover:border-white/25"
-          >
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[11px] font-bold tracking-wider uppercase text-muted">Capa 03</span>
-              <span class="text-xs font-semibold text-ink">IP Baja Latencia</span>
-            </div>
-            <div class="text-sm font-semibold text-ink">Sistema Cloud</div>
-            <div class="text-xs text-muted mt-1">Ingesta directo a planta VTV</div>
-          </button>
-
-          <button
-            onclick="selectEcosystemLayer('estudio')"
-            id="tab-estudio"
-            class="eco-tab text-left p-4 rounded-2xl border transition-all cursor-pointer bg-surface/60 border-white/10 hover:border-white/25"
-          >
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[11px] font-bold tracking-wider uppercase text-muted">Capa 04</span>
-              <span class="text-xs font-semibold text-ink">En Vivo</span>
-            </div>
-            <div class="text-sm font-semibold text-ink">Ecosistema Estudio</div>
-            <div class="text-xs text-muted mt-1">Feed limpio + datos actualizados</div>
-          </button>
-        </div>
-
-        <!-- Active Layer Detail Panel -->
-        <div id="eco-detail" class="bg-surface border border-white/10 rounded-3xl p-6 sm:p-8 lg:p-10 fade-in">
-          <!-- Populated dynamically by JS -->
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. SIMULADOR INTERACTIVO DE SEÑAL / MULTIVIEW EN ESTUDIO -->
-    <section id="simulador" class="py-20 sm:py-24 border-t border-white/5">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-          <div class="max-w-2xl">
-            <p class="text-xs font-semibold tracking-[0.2em] uppercase text-maillot mb-3">Experiencia de Control Master</p>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-ink">
-              Simulador Multiview en Estudio
-            </h2>
-            <p class="mt-3 text-sm text-muted leading-relaxed">
-              Visualice cómo el equipo de producción de VTV en Caracas alterna en vivo entre las 5 señales provenientes de Táchira mientras recibe telemetría de carrera actualizada.
-            </p>
+    <section id="arquitectura" class="block">
+      <div class="container">
+        <span class="eyebrow">Arquitectura Broadcast en 2 Vías</span>
+        <h2 class="sec-title">Separación limpia entre video e información</h2>
+        <p class="sec-lead">
+          A diferencia de un streaming convencional, la producción opera en dos canales independientes sincronizados para garantizar máxima calidad técnica y flexibilidad editorial en planta.
+        </p>
+        <div class="grid-2">
+          <div class="card">
+            <span class="badge live">Vía 1 · Video Clean Feed</span>
+            <h3>Señal limpia hacia planta VTV / ITV</h3>
+            <p>Transporte de baja latencia vía SRT/nube con 2 cámaras aéreas y 3 cámaras en tierra. Sin marcadores ni rótulos incrustados para que el control master de la televisora mantenga el control total de la pantalla.</p>
           </div>
-          <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-surface border border-white/10 text-xs font-medium text-ink">
-            <span class="w-2 h-2 rounded-full bg-red-500 live-dot"></span>
-            <span>PGM EN VIVO · FEED CARACAS</span>
-          </div>
-        </div>
-
-        <!-- Switcher Layout -->
-        <div class="bg-surface border border-white/10 rounded-3xl overflow-hidden shadow-2xl">
-          <!-- Main Program Monitor (PGM) -->
-          <div class="grid grid-cols-1 lg:grid-cols-12">
-            <div class="lg:col-span-8 relative aspect-video lg:aspect-auto lg:min-h-[420px] bg-obsidian overflow-hidden">
-              <!-- Dynamic visual background for each camera -->
-              <div id="pgm-visual" class="absolute inset-0 transition-all duration-500"></div>
-              <div class="absolute inset-0 monitor-scanlines pointer-events-none"></div>
-              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-obsidian/45 pointer-events-none"></div>
-
-              <!-- Top Broadcast Overlays -->
-              <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-3">
-                <div class="flex items-center gap-2">
-                  <span class="px-2.5 py-1 rounded-md bg-red-600 text-white text-[10px] font-bold tracking-wider uppercase flex items-center gap-1.5">
-                    <span class="w-1.5 h-1.5 rounded-full bg-white live-dot"></span>
-                    PGM
-                  </span>
-                  <span id="pgm-badge" class="px-2.5 py-1 rounded-md bg-obsidian/80 backdrop-blur border border-white/15 text-ink text-[11px] font-semibold">
-                    CAM 1 · AÉREA 1
-                  </span>
-                </div>
-                <div class="px-2.5 py-1 rounded-md bg-obsidian/80 backdrop-blur border border-white/15 text-maillot text-[11px] font-mono font-semibold">
-                  1080p60 · SRT 42ms
-                </div>
-              </div>
-
-              <!-- Bottom Broadcast Lower Third (Tour de France Style) -->
-              <div class="absolute bottom-4 left-4 right-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                <div class="bg-obsidian/85 backdrop-blur-md border border-white/15 rounded-xl px-4 py-3 max-w-md">
-                  <div class="text-[10px] font-bold tracking-[0.18em] uppercase text-maillot">Clásico Venezuela Renace · 144 km</div>
-                  <div id="pgm-title" class="text-sm sm:text-base font-bold text-ink mt-0.5">
-                    Toma Aérea Panorámica — Ascenso Principal
-                  </div>
-                  <div id="pgm-desc" class="text-xs text-muted mt-0.5">
-                    Pelotón compacto a 32 km de meta. Fuga controlada por el equipo líder.
-                  </div>
-                </div>
-
-                <!-- Live Timing Mini Bug -->
-                <div class="bg-obsidian/85 backdrop-blur-md border border-white/15 rounded-xl px-3.5 py-2.5 flex items-center gap-4 text-xs font-mono">
-                  <div>
-                    <div class="text-[9px] text-muted uppercase tracking-wider">Restan</div>
-                    <div id="hud-km" class="text-sm font-bold text-maillot">32.4 km</div>
-                  </div>
-                  <div class="h-6 w-px bg-white/15"></div>
-                  <div>
-                    <div class="text-[9px] text-muted uppercase tracking-wider">Fuga</div>
-                    <div id="hud-gap" class="text-sm font-bold text-ink">+01:18</div>
-                  </div>
-                  <div class="h-6 w-px bg-white/15"></div>
-                  <div>
-                    <div class="text-[9px] text-muted uppercase tracking-wider">Tiempo</div>
-                    <div id="hud-time" class="text-sm font-bold text-ink">02:41:15</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Right Studio Data Panel -->
-            <div class="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-white/10 p-5 sm:p-6 flex flex-col justify-between bg-surface">
-              <div>
-                <div class="flex items-center justify-between mb-4">
-                  <h3 class="text-xs font-bold tracking-[0.18em] uppercase text-maillot">Panel de Datos en Estudio</h3>
-                  <span class="text-[10px] font-mono text-muted">ACTUALIZADO</span>
-                </div>
-
-                <!-- Situation of Race -->
-                <div class="space-y-3">
-                  <div class="bg-obsidian/60 border border-white/10 rounded-xl p-3.5">
-                    <div class="flex justify-between text-[11px] text-muted mb-1">
-                      <span>Situación de Carrera</span>
-                      <span class="text-maillot font-semibold">En Fuga</span>
-                    </div>
-                    <div class="text-sm font-semibold text-ink">3 corredores · Ventaja +01:18</div>
-                    <div class="mt-2 h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
-                      <div class="h-full bg-maillot rounded-full" style="width: 77.5%;"></div>
-                    </div>
-                    <div class="mt-1 flex justify-between text-[10px] text-muted font-mono">
-                      <span>KM 0</span>
-                      <span class="text-ink">KM 111.6 / 144</span>
-                      <span>META</span>
-                    </div>
-                  </div>
-
-                  <!-- Elevation Profile Mini SVG -->
-                  <div class="bg-obsidian/60 border border-white/10 rounded-xl p-3.5">
-                    <div class="text-[11px] text-muted mb-2 flex justify-between">
-                      <span>Perfil de Etapa · Táchira</span>
-                      <span class="font-mono text-ink">1.180 msnm</span>
-                    </div>
-                    <svg viewBox="0 0 280 56" class="w-full h-14">
-                      <defs>
-                        <linearGradient id="elevGrad" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stop-color="#EAB308" stop-opacity="0.35" />
-                          <stop offset="100%" stop-color="#EAB308" stop-opacity="0" />
-                        </linearGradient>
-                      </defs>
-                      <path d="M0,48 L35,44 L75,30 L110,36 L155,16 L205,26 L235,12 L280,24 L280,56 L0,56 Z" fill="url(#elevGrad)" />
-                      <path d="M0,48 L35,44 L75,30 L110,36 L155,16 L205,26 L235,12 L280,24" fill="none" stroke="#EAB308" stroke-width="2" stroke-linecap="round" />
-                      <circle cx="216" cy="20" r="4" fill="#F5F7FA" stroke="#EAB308" stroke-width="2" />
-                    </svg>
-                  </div>
-
-                  <!-- Signal Health -->
-                  <div class="grid grid-cols-2 gap-2.5">
-                    <div class="bg-obsidian/60 border border-white/10 rounded-xl p-3">
-                      <div class="text-[10px] text-muted uppercase tracking-wider">Enlace Cloud</div>
-                      <div class="text-sm font-semibold text-emerald-400 mt-0.5">Estable · 99.9%</div>
-                    </div>
-                    <div class="bg-obsidian/60 border border-white/10 rounded-xl p-3">
-                      <div class="text-[10px] text-muted uppercase tracking-wider">Retorno Audio</div>
-                      <div class="text-sm font-semibold text-ink mt-0.5">IFB Activo</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="mt-5 pt-4 border-t border-white/10 text-[11px] text-muted leading-relaxed">
-                Los presentadores en Caracas reciben simultáneamente la señal limpia y estos datos para conducir un <span class="text-ink font-medium">programa en vivo paralelo</span>.
-              </div>
-            </div>
-          </div>
-
-          <!-- Bottom Camera Switcher Strip (5 Feeds) -->
-          <div class="border-t border-white/10 bg-obsidian/70 p-3 sm:p-4">
-            <div class="text-[10px] font-bold tracking-[0.18em] uppercase text-muted mb-2.5 px-1">
-              Selector de Señal en Vivo (Haga clic para conmutar a PGM)
-            </div>
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5" id="camera-buttons">
-              <!-- Populated by JS -->
-            </div>
+          <div class="card">
+            <span class="badge gold">Vía 2 · Ecosistema Cloud</span>
+            <h3>Dashboard informativo para estudio</h3>
+            <p>Plataforma web en tiempo real con estado de fuga, kilómetros restantes, altimetría, notas de prensa, puntos de interés y alertas de producción para conductores y comentaristas.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. INVERSIÓN TRANSPARENTE -->
-    <section id="inversion" class="py-20 sm:py-24 border-t border-white/5 bg-surface/30">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-12">
-          <p class="text-xs font-semibold tracking-[0.2em] uppercase text-maillot mb-3">Propuesta Económica</p>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-ink">
-            Inversión Transparente Llave en Mano
-          </h2>
-          <p class="mt-3 text-sm text-muted">
-            Estructura de costos consolidada para la operación integral en San Cristóbal y entrega directa en la planta de Venezolana de Televisión.
-          </p>
+    <section id="simulador" class="block">
+      <div class="container">
+        <span class="eyebrow">Experiencia de Control Master</span>
+        <h2 class="sec-title">Simulador Multiview en Estudio</h2>
+        <p class="sec-lead">
+          Alterne entre las 5 señales provenientes de Táchira y pruebe la diferencia entre recibir el <strong>Clean Feed</strong> puro para ITV/VTV o la <strong>Vista Estudio</strong> con telemetría superpuesta.
+        </p>
+
+        <div class="sim-topbar">
+          <div class="sim-status">
+            <span class="dot-live"></span>
+            <span id="statusText">PGM EN VIVO · CLEAN FEED VTV / ITV</span>
+          </div>
+          <div class="mode-switch">
+            <button class="mode-btn active" id="btnClean" onclick="setFeedMode('clean')">Clean Feed (Sin Gráficos)</button>
+            <button class="mode-btn" id="btnStudio" onclick="setFeedMode('studio')">Vista Estudio (Con Datos)</button>
+          </div>
         </div>
 
-        <div class="bg-surface border border-white/10 rounded-3xl overflow-hidden shadow-xl">
-          <div class="divide-y divide-white/10">
-            <!-- Item 1 -->
-            <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-surfaceHover/60 transition-colors">
-              <div>
-                <div class="text-sm sm:text-base font-semibold text-ink">Cobertura Aérea</div>
-                <div class="text-xs sm:text-sm text-muted mt-0.5">2 Cámaras aéreas estabilizadas + pilotos, baterías y enlace de transmisión en vivo.</div>
+        <div class="sim-grid">
+          <div>
+            <div class="pgm-wrap">
+              <canvas id="pgmCanvas"></canvas>
+              <div class="pgm-hud">
+                <div class="hud-top">
+                  <div class="chip-group">
+                    <span class="chip red">● PGM</span>
+                    <span class="chip" id="hudCamTag">CAM 1 · AÉREA 1</span>
+                    <span class="chip green" id="hudModeBadge">CLEAN FEED · SIN GRÁFICOS</span>
+                  </div>
+                  <span class="chip" id="hudTech">1080p60 · SRT 42ms</span>
+                </div>
+
+                <div class="hud-bottom hud-transition hidden-clean" id="studioOverlay">
+                  <div class="hud-caption">
+                    <div class="kicker">Clásico Venezuela Renace · 144 km</div>
+                    <h4 id="hudTitle">Toma Aérea Panorámica — Ascenso Principal</h4>
+                    <p id="hudDesc">Vista cenital del pelotón cruzando la cordillera andina hacia San Cristóbal.</p>
+                  </div>
+
+                  <div class="telemetry-box">
+                    <div class="telemetry-item">
+                      <span class="t-label">Restan</span>
+                      <div class="telemetry-value gold">32.4<span class="telemetry-unit">km</span></div>
+                    </div>
+                    <div class="telemetry-item">
+                      <span class="t-label">Fuga</span>
+                      <div class="telemetry-value">+01:18</div>
+                    </div>
+                    <div class="telemetry-item">
+                      <span class="t-label">Tiempo</span>
+                      <div class="telemetry-value" id="raceClock">02:41:15</div>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div class="text-lg font-display font-bold text-ink whitespace-nowrap">$3,500 USD</div>
             </div>
 
-            <!-- Item 2 -->
-            <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-surfaceHover/60 transition-colors">
-              <div>
-                <div class="text-sm sm:text-base font-semibold text-ink">Cobertura Terrestre</div>
-                <div class="text-xs sm:text-sm text-muted mt-0.5">3 Cámaras en sitio (salida/meta, puntos críticos de montaña/sprint y zona mixta/podio) + operación.</div>
-              </div>
-              <div class="text-lg font-display font-bold text-ink whitespace-nowrap">$3,000 USD</div>
-            </div>
-
-            <!-- Item 3 -->
-            <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-surfaceHover/60 transition-colors">
-              <div>
-                <div class="text-sm sm:text-base font-semibold text-ink">Infraestructura Cloud</div>
-                <div class="text-xs sm:text-sm text-muted mt-0.5">Ingesta IP, transporte de baja latencia en nube, respaldo y entrega directa a planta VTV.</div>
-              </div>
-              <div class="text-lg font-display font-bold text-ink whitespace-nowrap">$2,000 USD</div>
-            </div>
-
-            <!-- Item 4 -->
-            <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-surfaceHover/60 transition-colors">
-              <div>
-                <div class="text-sm sm:text-base font-semibold text-ink">Ecosistema de Estudio &amp; Datos</div>
-                <div class="text-xs sm:text-sm text-muted mt-0.5">Feed limpio, paquete de información actualizada en vivo, graficación y retornos para programa simultáneo.</div>
-              </div>
-              <div class="text-lg font-display font-bold text-ink whitespace-nowrap">$1,500 USD</div>
-            </div>
-          </div>
-
-          <!-- Total Bar -->
-          <div class="bg-obsidian/90 border-t border-maillot/30 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-            <div>
-              <div class="text-[11px] font-bold tracking-[0.2em] uppercase text-maillot">Monto Total Llave en Mano</div>
-              <div class="text-xs text-muted mt-1">Cobertura integral del 6 de enero de 2027 · San Cristóbal, Táchira.</div>
-            </div>
-            <div class="flex flex-col sm:flex-row sm:items-center gap-5">
-              <div class="text-3xl sm:text-4xl font-display font-extrabold text-ink tracking-tight">
-                $10,000 <span class="text-base font-semibold text-maillot">USD</span>
-              </div>
-              <button
-                onclick="downloadFormalPDF()"
-                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-maillot text-obsidian text-xs sm:text-sm font-bold tracking-wide uppercase hover:bg-maillotSoft transition-all cursor-pointer shadow-glow"
-              >
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17v3a2 2 0 002 2h14a2 2 0 002-2v-3" />
-                </svg>
-                <span>Descargar Propuesta Formal (PDF)</span>
+            <div class="cam-strip">
+              <button class="cam-btn active" onclick="selectCam(0, this)">
+                <div class="c-id">CAM 1 · Aérea</div>
+                <div class="c-name">Ascenso Principal</div>
+              </button>
+              <button class="cam-btn" onclick="selectCam(1, this)">
+                <div class="c-id">CAM 2 · Aérea</div>
+                <div class="c-name">Seguimiento Fuga</div>
+              </button>
+              <button class="cam-btn" onclick="selectCam(2, this)">
+                <div class="c-id">CAM 3 · Sitio</div>
+                <div class="c-name">Arco de Meta</div>
+              </button>
+              <button class="cam-btn" onclick="selectCam(3, this)">
+                <div class="c-id">CAM 4 · Sitio</div>
+                <div class="c-name">Punto de Salida</div>
+              </button>
+              <button class="cam-btn" onclick="selectCam(4, this)">
+                <div class="c-id">CAM 5 · Sitio</div>
+                <div class="c-name">Zona Mixta / Pódium</div>
               </button>
             </div>
           </div>
+
+          <aside class="data-panel">
+            <h3>
+              Ecosistema Cloud · Estudio
+              <span class="badge gold" style="margin:0;">Live Sync</span>
+            </h3>
+            <div class="data-row">
+              <span>Distancia restante</span>
+              <strong style="color:var(--gold);">32.4 km</strong>
+            </div>
+            <div class="data-row">
+              <span>Ventaja de fuga</span>
+              <strong>+01:18 min</strong>
+            </div>
+            <div class="data-row">
+              <span>Velocidad pelotón</span>
+              <strong>44.6 km/h</strong>
+            </div>
+            <div class="data-row">
+              <span>Altitud actual</span>
+              <strong>1,180 msnm</strong>
+            </div>
+            <div class="data-row">
+              <span>Clima en ruta</span>
+              <strong>23 °C · Parcial</strong>
+            </div>
+            <div class="data-row">
+              <span>Estado de señal</span>
+              <strong style="color:var(--green);">SRT Estable · 6.5 Mbps</strong>
+            </div>
+            <p style="font-size:0.78rem; color:var(--muted); margin-top:4px;">
+              Esta información vive en la nube y actualiza a los narradores y productores en Caracas sin intervenir la señal limpia enviada a VTV / ITV.
+            </p>
+          </aside>
         </div>
       </div>
     </section>
 
-    <!-- Minimal Footer -->
-    <footer class="border-t border-white/10 py-10 text-center text-xs text-muted">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
-        <div>
-          <span class="text-ink font-semibold">Clásico Internacional Venezuela Renace</span> · 6 de Enero de 2027
+    <section id="inversion" class="block">
+      <div class="container">
+        <span class="eyebrow">Inversión Llave en Mano</span>
+        <h2 class="sec-title">Propuesta Económica Integral</h2>
+        <p class="sec-lead">
+          Presupuesto único y cerrado que integra captura aérea y terrestre, transmisión Clean Feed hacia planta y ecosistema digital en la nube para el programa en vivo.
+        </p>
+
+        <div class="price-box">
+          <div>
+            <div style="font-size:0.8rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.12em; margin-bottom:6px;">Monto Total del Cubrimiento</div>
+            <div class="price-total">$10,000 USD</div>
+            <div style="font-size:0.88rem; color:#D1D5DB; margin-top:8px;">
+              2 cámaras aéreas · 3 cámaras en sitio · Clean Feed SRT a planta · Ecosistema Cloud para estudio
+            </div>
+          </div>
+          <div>
+            <button class="btn btn-gold" onclick="descargarPDF()">
+              Descargar Propuesta Formal PDF
+            </button>
+          </div>
         </div>
-        <div>
-          Propuesta Técnica y Comercial · VTV &amp; Ministerio del Deporte
-        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p><strong>BARBARIE ENTERTAINMENT</strong> · Propuesta Broadcast — Clásico Internacional Venezuela Renace</p>
+        <p style="margin-top:6px;">Versión interactiva oficial: <a href="https://www.barbariestudios.com/broadcast.html" target="_blank" rel="noopener">www.barbariestudios.com/broadcast.html</a></p>
       </div>
     </footer>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- FORMAL EXECUTIVE PDF DOCUMENT (SHOWN ONLY ON PRINT / PDF EXPORT)      -->
-  <!-- ===================================================================== -->
-  <div id="print-document">
-    <div class="border-b-2 border-gray-900 pb-4 mb-6 flex items-start justify-between">
+  <!-- DOCUMENTO FORMAL PARA DESCARGA PDF -->
+  <article id="pdf-document">
+    <div class="pdf-header">
       <div>
-        <div class="text-[10px] font-bold tracking-[0.2em] uppercase text-yellow-600 mb-1">
-          Propuesta Técnica &amp; Comercial · Documento Formal
-        </div>
-        <h1 class="text-2xl font-extrabold tracking-tight text-gray-900">
-          Clásico Internacional "Venezuela Renace"
-        </h1>
-        <p class="text-xs text-gray-600 mt-0.5">
-          Levantamiento de Señal en Vivo &amp; Ecosistema Broadcast Cloud
-        </p>
+        <div class="pdf-brand">BARBARIE ENTERTAINMENT</div>
+        <div class="pdf-sub">Producción Audiovisual &amp; Broadcast en Vivo · Táchira / Caracas</div>
       </div>
-      <div class="text-right text-[11px] text-gray-600 leading-relaxed">
-        <div><strong>Fecha Evento:</strong> 6 de enero de 2027</div>
-        <div><strong>Sede:</strong> San Cristóbal, Táchira</div>
-        <div><strong>Distancia:</strong> 144 km (Calendario UCI)</div>
+      <div class="pdf-meta">
+        <div><strong>Fecha:</strong> 31 de diciembre de 2026</div>
+        <div><strong>Evento:</strong> 6 de enero de 2027</div>
+        <div><strong>Web:</strong> <a href="https://www.barbariestudios.com/broadcast.html">www.barbariestudios.com/broadcast.html</a></div>
       </div>
     </div>
 
-    <!-- Institutional Addressee -->
-    <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 mb-6 text-xs leading-relaxed">
-      <div class="grid grid-cols-2 gap-4">
-        <div>
-          <div class="text-[10px] uppercase tracking-wider text-gray-500 font-bold mb-0.5">Dirigido a</div>
-          <div class="font-bold text-gray-900">Venezolana de Televisión (VTV)</div>
-          <div class="font-bold text-gray-900">Ministerio del Deporte</div>
-        </div>
-        <div>
-          <div class="text-[10px] uppercase tracking-wider text-gray-500 font-bold mb-0.5">Objeto</div>
-          <div class="text-gray-800">
-            Contratación llave en mano del levantamiento de señal en vivo, cobertura aérea y terrestre, transporte cloud directo a planta VTV y ecosistema de datos para estudio simultáneo.
-          </div>
-        </div>
-      </div>
-    </div>
+    <div class="pdf-title">Propuesta Técnica y Comercial — Clásico Internacional Venezuela Renace</div>
+    <p>
+      <strong>Dirigido a:</strong> Venezolana de Televisión (VTV / ITV) y Ministerio del Deporte de la República Bolivariana de Venezuela.<br />
+      <strong>Objeto:</strong> Levantamiento de señal en vivo con estándar broadcast internacional en San Cristóbal, Estado Táchira, combinando entrega de <strong>Clean Feed</strong> (señal limpia sin gráficos) para la planta televisora y un <strong>ecosistema informativo en la nube</strong> para el estudio en vivo.
+    </p>
 
-    <!-- 1. Justificación Institucional -->
-    <div class="mb-6">
-      <h2 class="text-xs font-bold uppercase tracking-widest text-gray-900 border-b border-gray-300 pb-1 mb-2.5">
-        1. Justificación Institucional y Estándar Internacional
-      </h2>
-      <p class="text-xs text-gray-700 leading-relaxed text-justify">
-        El <strong>Clásico Internacional "Venezuela Renace"</strong> inaugura el calendario ciclista UCI el 6 de enero de 2027 en San Cristóbal, estado Táchira, sobre un trazado oficial de 144 km. Su realización conmemora el <strong>50º aniversario del histórico Campeonato Mundial de Ciclismo de San Cristóbal 1977</strong> y sirve como antesala estratégica a la <strong>62ª edición de la Vuelta al Táchira</strong>. Esta propuesta plantea una producción audiovisual de alto impacto con estética y estándar internacional tipo <em>Tour de Francia</em>, proyectando al país y posicionando a Venezolana de Televisión y al Ministerio del Deporte como referentes en transmisiones deportivas en vivo.
+    <div class="pdf-section">
+      <h3>1. Justificación Estratégica</h3>
+      <p>
+        La edición del 6 de enero del Clásico Venezuela Renace representa una vitrina deportiva y cultural clave para el país. Un despliegue multicámara con narrativa aérea profesional permite proyectar una estética a la altura de las grandes vueltas internacionales, fortaleciendo la audiencia de VTV y la proyección institucional del Ministerio del Deporte.
       </p>
     </div>
 
-    <!-- 2. Alcance Técnico Detallado -->
-    <div class="mb-6">
-      <h2 class="text-xs font-bold uppercase tracking-widest text-gray-900 border-b border-gray-300 pb-1 mb-2.5">
-        2. Alcance Técnico del Ecosistema Broadcast
-      </h2>
-      <ul class="space-y-2 text-xs text-gray-700">
-        <li class="flex gap-2">
-          <span class="font-bold text-gray-900 min-w-[140px]">• 2 Cámaras Aéreas:</span>
-          <span>Cobertura panorámica cinematográfica y estabilizada sobre pelotón, ascensos de montaña andina y grupo de fuga, con enlace de transmisión en vivo.</span>
-        </li>
-        <li class="flex gap-2">
-          <span class="font-bold text-gray-900 min-w-[140px]">• 3 Cámaras en Sitio:</span>
-          <span>Despliegue terrestre estratégico en salida/meta, puntos críticos de montaña y sprint intermedio, y cobertura de zona mixta y premiación en podio.</span>
-        </li>
-        <li class="flex gap-2">
-          <span class="font-bold text-gray-900 min-w-[140px]">• Sistema en Nube (Cloud):</span>
-          <span>Arquitectura de ingesta IP, contribución de baja latencia, respaldo y entrega directa y segura a la planta de Venezolana de Televisión (VTV).</span>
-        </li>
-        <li class="flex gap-2">
-          <span class="font-bold text-gray-900 min-w-[140px]">• Ecosistema de Estudio:</span>
-          <span>Entrega de señal limpia (clean feed) acompañada de paquete de datos actualizado en tiempo real (kilómetros restantes, tiempos de fuga, situación de carrera y retornos) para habilitar un programa en vivo simultáneo desde los estudios de VTV.</span>
-        </li>
-      </ul>
-    </div>
-
-    <!-- 3. Cuadro Económico Formal -->
-    <div class="mb-8">
-      <h2 class="text-xs font-bold uppercase tracking-widest text-gray-900 border-b border-gray-300 pb-1 mb-2.5">
-        3. Propuesta Económica (Llave en Mano)
-      </h2>
-      <table class="w-full text-xs border-collapse border border-gray-300">
+    <div class="pdf-section">
+      <h3>2. Alcance Técnico del Cubrimiento</h3>
+      <table class="pdf-table">
         <thead>
-          <tr class="bg-gray-100">
-            <th class="border border-gray-300 px-3 py-2 text-left font-bold text-gray-900">Concepto / Rubro</th>
-            <th class="border border-gray-300 px-3 py-2 text-left font-bold text-gray-900">Descripción</th>
-            <th class="border border-gray-300 px-3 py-2 text-right font-bold text-gray-900 w-28">Monto (USD)</th>
+          <tr>
+            <th>Componente</th>
+            <th>Descripción Operativa</th>
+            <th>Entrega</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td class="border border-gray-300 px-3 py-2 font-semibold text-gray-900">Cobertura Aérea</td>
-            <td class="border border-gray-300 px-3 py-2 text-gray-700">2 cámaras aéreas estabilizadas y enlace en vivo.</td>
-            <td class="border border-gray-300 px-3 py-2 text-right font-mono">$3,500.00</td>
+            <td><strong>2 Cámaras Aéreas</strong></td>
+            <td>Seguimiento dinámico del pelotón, fuga y panorámicas andinas de alto impacto.</td>
+            <td>1080p60 Clean Feed</td>
           </tr>
           <tr>
-            <td class="border border-gray-300 px-3 py-2 font-semibold text-gray-900">Cobertura Terrestre</td>
-            <td class="border border-gray-300 px-3 py-2 text-gray-700">3 cámaras en sitio y operación técnica integral.</td>
-            <td class="border border-gray-300 px-3 py-2 text-right font-mono">$3,000.00</td>
+            <td><strong>3 Cámaras en Sitio</strong></td>
+            <td>Cobertura estratégica en salida, arco de meta y zona mixta / premiación.</td>
+            <td>1080p60 Clean Feed</td>
           </tr>
           <tr>
-            <td class="border border-gray-300 px-3 py-2 font-semibold text-gray-900">Infraestructura Cloud</td>
-            <td class="border border-gray-300 px-3 py-2 text-gray-700">Ingesta, distribución IP y entrega directa a planta VTV.</td>
-            <td class="border border-gray-300 px-3 py-2 text-right font-mono">$2,000.00</td>
+            <td><strong>Señal Limpia (Clean Feed)</strong></td>
+            <td>Transporte SRT / nube de baja latencia sin rótulos ni marcadores para que VTV / ITV aplique su propia línea gráfica.</td>
+            <td>Directo a Planta</td>
           </tr>
           <tr>
-            <td class="border border-gray-300 px-3 py-2 font-semibold text-gray-900">Ecosistema de Estudio &amp; Datos</td>
-            <td class="border border-gray-300 px-3 py-2 text-gray-700">Señal limpia y datos actualizados para programa simultáneo.</td>
-            <td class="border border-gray-300 px-3 py-2 text-right font-mono">$1,500.00</td>
+            <td><strong>Ecosistema Cloud de Datos</strong></td>
+            <td>Dashboard web en tiempo real con tiempos, fuga, distancias, clima y notas para presentadores y producción en estudio.</td>
+            <td>Acceso Web en Vivo</td>
+          </tr>
+          <tr class="pdf-total-row">
+            <td colspan="2">INVERSIÓN TOTAL LLAVE EN MANO</td>
+            <td>$10,000 USD</td>
           </tr>
         </tbody>
-        <tfoot>
-          <tr class="bg-gray-900 text-white">
-            <td colspan="2" class="border border-gray-900 px-3 py-2.5 text-right font-bold uppercase tracking-wider">
-              Monto Total Llave en Mano
-            </td>
-            <td class="border border-gray-900 px-3 py-2.5 text-right font-mono font-extrabold text-sm">
-              $10,000.00
-            </td>
-          </tr>
-        </tfoot>
       </table>
     </div>
 
-    <!-- 4. Firmas y Aprobación -->
-    <div class="pt-8 mt-8 border-t border-gray-200">
-      <div class="text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-10">
-        Conformidad y Aprobación Ejecutiva
+    <div class="pdf-link-box">
+      <strong>Ver versión web interactiva y simulador Multiview:</strong><br />
+      Para explorar la experiencia interactiva completa y revisar el simulador de señal limpia vs. estudio, visite:<br />
+      <a href="https://www.barbariestudios.com/broadcast.html">https://www.barbariestudios.com/broadcast.html</a>
+    </div>
+
+    <div class="pdf-signatures">
+      <div class="sig-line">
+        <strong>BARBARIE ENTERTAINMENT</strong><br />Dirección de Producción
       </div>
-      <div class="grid grid-cols-3 gap-8 text-center text-[11px] text-gray-700">
-        <div>
-          <div class="border-t border-gray-800 pt-2 font-semibold text-gray-900">Venezolana de Televisión (VTV)</div>
-          <div class="text-[10px] text-gray-500">Presidencia / Dirección Técnica</div>
-        </div>
-        <div>
-          <div class="border-t border-gray-800 pt-2 font-semibold text-gray-900">Ministerio del Deporte</div>
-          <div class="text-[10px] text-gray-500">Despacho / Dirección de Eventos</div>
-        </div>
-        <div>
-          <div class="border-t border-gray-800 pt-2 font-semibold text-gray-900">Producción General Broadcast</div>
-          <div class="text-[10px] text-gray-500">Representante Autorizado</div>
-        </div>
+      <div class="sig-line">
+        <strong>Venezolana de Televisión (VTV)</strong><br />Dirección / Aprobación
+      </div>
+      <div class="sig-line">
+        <strong>Ministerio del Deporte</strong><br />Coordinación Institucional
       </div>
     </div>
-  </div>
+  </article>
 
-  <!-- ===================================================================== -->
-  <!-- JAVASCRIPT LOGIC                                                      -->
-  <!-- ===================================================================== -->
   <script>
-    // Data for Interactive Ecosystem Layers
-    const ecosystemLayers = {
-      aerea: {
-        tag: 'Capa 01 · Cobertura Aérea',
-        title: '2 Cámaras Aéreas Estabilizadas',
-        subtitle: 'Tomas panorámicas cinematográficas del pelotón, la fuga y la geografía andina de Táchira.',
-        bullets: [
-          'Dos unidades aéreas de alto rendimiento operando en rotación para cobertura continua.',
-          'Seguimiento dinámico de ascensos de montaña, descensos rápidos y formación de pelotón.',
-          'Transmisión de señal estabilizada de baja latencia integrada en tiempo real al switcher Cloud.'
-        ],
-        spec: '2× Enlaces Aéreos · 1080p60 · Estabilización 3 Ejes'
-      },
-      sitio: {
-        tag: 'Capa 02 · Cobertura Terrestre',
-        title: '3 Cámaras en Sitio Estratégicas',
-        subtitle: 'Presencia directa en los puntos decisivos que definen la narrativa y la emoción de la carrera.',
-        bullets: [
-          'Cámara 1 (Salida / Meta): Emoción de la partida oficial y definición de llegada en San Cristóbal.',
-          'Cámara 2 (Montaña / Sprint): Captura de los puntos críticos, pasos de montaña y metas volantes.',
-          'Cámara 3 (Zona Mixta / Podio): Reacciones inmediatas de ganadores, entrevistas y ceremonia oficial.'
-        ],
-        spec: '3× Unidades ENG/Broadcast · Audio Ambiente & Micrófono'
-      },
-      cloud: {
-        tag: 'Capa 03 · Transporte IP',
-        title: 'Sistema Cloud de Ingesta & Contribución',
-        subtitle: 'Transporte de video profesional sobre nube directo a la planta de Venezolana de Televisión.',
-        bullets: [
-          'Ingesta multi-cámara en nube con redundancia y baja latencia (SRT / IP broadcast).',
-          'Monitoreo remoto continuo del estado de señal y respaldo automático ante caídas locales.',
-          'Entrega limpia y directa a la sala de control maestro de VTV en Caracas.'
-        ],
-        spec: 'SRT / IP Baja Latencia · Redundancia Cloud 99.9%'
-      },
-      estudio: {
-        tag: 'Capa 04 · Integración VTV',
-        title: 'Ecosistema para Estudio en Vivo',
-        subtitle: 'Todo lo necesario para que el panel de VTV conduzca un programa en vivo simultáneo.',
-        bullets: [
-          'Feed limpio (clean feed) listo para insertar identidad gráfica y comerciales del canal.',
-          'Flujo de datos actualizado: km restantes, situación de fuga, tiempos de carrera y perfil.',
-          'Retornos de comunicación (IFB) para coordinar comentaristas en Caracas con el equipo en Táchira.'
-        ],
-        spec: 'Clean Feed + Data Feed + Retorno IFB en Vivo'
-      }
-    };
-
-    function selectEcosystemLayer(key) {
-      const data = ecosystemLayers[key];
-      if (!data) return;
-
-      // Update active tab styles
-      document.querySelectorAll('.eco-tab').forEach(tab => {
-        tab.classList.remove('border-maillot', 'shadow-glow', 'bg-surface');
-        tab.classList.add('bg-surface/60', 'border-white/10');
-        const label = tab.querySelector('span');
-        if (label) {
-          label.classList.remove('text-maillot');
-          label.classList.add('text-muted');
-        }
-      });
-
-      const activeTab = document.getElementById(`tab-${key}`);
-      if (activeTab) {
-        activeTab.classList.remove('bg-surface/60', 'border-white/10');
-        activeTab.classList.add('bg-surface', 'border-maillot', 'shadow-glow');
-        const label = activeTab.querySelector('span');
-        if (label) {
-          label.classList.remove('text-muted');
-          label.classList.add('text-maillot');
-        }
-      }
-
-      // Render detail panel with smooth animation
-      const container = document.getElementById('eco-detail');
-      container.classList.remove('fade-in');
-      void container.offsetWidth; // trigger reflow
-      container.classList.add('fade-in');
-
-      container.innerHTML = `
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div class="lg:col-span-7">
-            <div class="text-xs font-bold tracking-[0.2em] uppercase text-maillot mb-2">${data.tag}</div>
-            <h3 class="font-display text-2xl sm:text-3xl font-bold text-ink">${data.title}</h3>
-            <p class="mt-3 text-sm sm:text-base text-muted leading-relaxed">${data.subtitle}</p>
-            <ul class="mt-6 space-y-3">
-              ${data.bullets.map(item => `
-                <li class="flex items-start gap-3 text-sm text-ink/90">
-                  <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-maillot shrink-0"></span>
-                  <span>${item}</span>
-                </li>
-              `).join('')}
-            </ul>
-          </div>
-          <div class="lg:col-span-5 bg-obsidian/70 border border-white/10 rounded-2xl p-6">
-            <div class="text-[10px] font-bold tracking-[0.2em] uppercase text-muted mb-3">Especificación Clave</div>
-            <div class="text-base font-display font-bold text-maillot">${data.spec}</div>
-            <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-muted">
-              <span>Estado</span>
-              <span class="inline-flex items-center gap-1.5 text-emerald-400 font-medium">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                Listo para Despliegue
-              </span>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    // Data for Multiview Switcher Simulator (5 Cameras)
     const cameras = [
       {
-        id: 'cam1',
-        code: 'CAM 1',
-        name: 'Aérea 1',
-        badge: 'CAM 1 · AÉREA 1',
+        tag: 'CAM 1 · AÉREA 1',
         title: 'Toma Aérea Panorámica — Ascenso Principal',
         desc: 'Vista cenital del pelotón cruzando la cordillera andina hacia San Cristóbal.',
-        km: '32.4 km',
-        gap: '+01:18',
-        time: '02:41:15',
-        gradient: 'radial-gradient(circle at 30% 35%, rgba(234,179,8,0.22), transparent 55%), linear-gradient(135deg, #101826 0%, #0B0D10 60%, #1c1917 100%)'
+        tech: '1080p60 · SRT 42ms',
+        type: 'aerial'
       },
       {
-        id: 'cam2',
-        code: 'CAM 2',
-        name: 'Aérea 2',
-        badge: 'CAM 2 · AÉREA 2',
-        title: 'Seguimiento Aéreo — Grupo de Fuga',
-        desc: '3 ciclistas mantienen ventaja de 1 minuto 18 segundos sobre el grupo principal.',
-        km: '30.8 km',
-        gap: '+01:18',
-        time: '02:43:02',
-        gradient: 'radial-gradient(circle at 70% 30%, rgba(56,189,248,0.2), transparent 55%), linear-gradient(145deg, #0f172a 0%, #0B0D10 65%, #17202a 100%)'
+        tag: 'CAM 2 · AÉREA 2',
+        title: 'Seguimiento Dinámico — Grupo de Fuga',
+        desc: 'Plano abierto en vuelo bajo acompañando la punta de carrera.',
+        tech: '1080p60 · SRT 46ms',
+        type: 'aerial'
       },
       {
-        id: 'cam3',
-        code: 'CAM 3',
-        name: 'Sitio 1 · Meta',
-        badge: 'CAM 3 · SITIO 1 (META)',
-        title: 'Arco de Meta — San Cristóbal',
-        desc: 'Preparación final en la recta de llegada. Público congregado a ambos lados.',
-        km: '00.0 km',
-        gap: 'EN META',
-        time: '02:44:10',
-        gradient: 'radial-gradient(circle at 50% 60%, rgba(234,179,8,0.18), transparent 60%), linear-gradient(180deg, #14181F 0%, #0B0D10 100%)'
+        tag: 'CAM 3 · SITIO 1',
+        title: 'Cámara Fija — Arco de Meta',
+        desc: 'Encuadre de alta velocidad para definición de embalaje y llegada.',
+        tech: '1080p60 · SRT 35ms',
+        type: 'ground'
       },
       {
-        id: 'cam4',
-        code: 'CAM 4',
-        name: 'Sitio 2 · Pelotón',
-        badge: 'CAM 4 · SITIO 2 (PELOTÓN)',
-        title: 'Punto Crítico de Montaña / Sprint',
-        desc: 'Paso de alta intensidad por el premio de montaña con cámaras fijas en curva.',
-        km: '28.5 km',
-        gap: '+01:04',
-        time: '02:46:40',
-        gradient: 'radial-gradient(circle at 20% 70%, rgba(251,146,60,0.2), transparent 55%), linear-gradient(135deg, #18181b 0%, #0B0D10 100%)'
+        tag: 'CAM 4 · SITIO 2',
+        title: 'Unidad Móvil — Punto de Salida',
+        desc: 'Presentación de equipos, banderazo inicial y ambiente del público.',
+        tech: '1080p60 · SRT 39ms',
+        type: 'ground'
       },
       {
-        id: 'cam5',
-        code: 'CAM 5',
-        name: 'Sitio 3 · Zona Mixta',
-        badge: 'CAM 5 · SITIO 3 (ZONA MIXTA)',
-        title: 'Zona Mixta & Podio Oficial',
-        desc: 'Set listo para entrevistas post-etapa, reacciones de directores y premiación.',
-        km: 'FINAL',
-        gap: 'PODIO',
-        time: '03:18:00',
-        gradient: 'radial-gradient(circle at 65% 50%, rgba(16,185,129,0.18), transparent 55%), linear-gradient(160deg, #111827 0%, #0B0D10 100%)'
+        tag: 'CAM 5 · SITIO 3',
+        title: 'Zona Mixta y Pódium Oficial',
+        desc: 'Entrevistas post-etapa, reacciones de ganadores y premiación institucional.',
+        tech: '1080p60 · SRT 37ms',
+        type: 'ground'
       }
     ];
 
-    function renderCameraButtons(activeId) {
-      const container = document.getElementById('camera-buttons');
-      container.innerHTML = cameras.map(cam => {
-        const isActive = cam.id === activeId;
-        return `
-          <button
-            onclick="switchCamera('${cam.id}')"
-            class="text-left rounded-xl p-3 border transition-all cursor-pointer ${
-              isActive
-                ? 'bg-surface border-maillot shadow-glow'
-                : 'bg-surface/60 border-white/10 hover:border-white/30'
-            }"
-          >
-            <div class="flex items-center justify-between mb-1">
-              <span class="text-[10px] font-mono font-bold ${isActive ? 'text-maillot' : 'text-muted'}">${cam.code}</span>
-              ${isActive ? '<span class="w-1.5 h-1.5 rounded-full bg-red-500 live-dot"></span>' : ''}
-            </div>
-            <div class="text-xs font-semibold text-ink truncate">${cam.name}</div>
-          </button>
-        `;
-      }).join('');
+    let activeCam = 0;
+    let feedMode = 'clean';
+
+    function setFeedMode(mode) {
+      feedMode = mode;
+      const overlay = document.getElementById('studioOverlay');
+      const btnClean = document.getElementById('btnClean');
+      const btnStudio = document.getElementById('btnStudio');
+      const badge = document.getElementById('hudModeBadge');
+      const statusText = document.getElementById('statusText');
+
+      if (mode === 'clean') {
+        overlay.classList.add('hidden-clean');
+        btnClean.classList.add('active');
+        btnStudio.classList.remove('active');
+        badge.textContent = 'CLEAN FEED · SIN GRÁFICOS';
+        badge.classList.add('green');
+        statusText.textContent = 'PGM EN VIVO · CLEAN FEED VTV / ITV';
+      } else {
+        overlay.classList.remove('hidden-clean');
+        btnStudio.classList.add('active');
+        btnClean.classList.remove('active');
+        badge.textContent = 'VISTA ESTUDIO · CON DATOS';
+        badge.classList.remove('green');
+        statusText.textContent = 'PGM EN VIVO · REFERENCIA DE ESTUDIO';
+      }
     }
 
-    function switchCamera(id) {
-      const cam = cameras.find(c => c.id === id);
-      if (!cam) return;
+    function selectCam(index, btn) {
+      activeCam = index;
+      const cam = cameras[index];
+      document.getElementById('hudCamTag').textContent = cam.tag;
+      document.getElementById('hudTitle').textContent = cam.title;
+      document.getElementById('hudDesc').textContent = cam.desc;
+      document.getElementById('hudTech').textContent = cam.tech;
 
-      document.getElementById('pgm-visual').style.background = cam.gradient;
-      document.getElementById('pgm-badge').textContent = cam.badge;
-      document.getElementById('pgm-title').textContent = cam.title;
-      document.getElementById('pgm-desc').textContent = cam.desc;
-      document.getElementById('hud-km').textContent = cam.km;
-      document.getElementById('hud-gap').textContent = cam.gap;
-      document.getElementById('hud-time').textContent = cam.time;
-
-      renderCameraButtons(id);
+      document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
     }
 
-    // Trigger formal PDF export via browser print dialog styled with @media print
-    function downloadFormalPDF() {
+    function descargarPDF() {
       window.print();
     }
 
-    // Initialize default views on load
-    document.addEventListener('DOMContentLoaded', () => {
-      selectEcosystemLayer('aerea');
-      switchCamera('cam1');
-    });
+    // Reloj de carrera simulado
+    let secondsTotal = 2 * 3600 + 41 * 60 + 15;
+    setInterval(() => {
+      secondsTotal++;
+      const h = String(Math.floor(secondsTotal / 3600)).padStart(2, '0');
+      const m = String(Math.floor((secondsTotal % 3600) / 60)).padStart(2, '0');
+      const s = String(secondsTotal % 60).padStart(2, '0');
+      document.getElementById('raceClock').textContent = `${h}:${m}:${s}`;
+    }, 1000);
+
+    // Canvas animado para dar vida al visor PGM
+    const canvas = document.getElementById('pgmCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width * devicePixelRatio;
+      canvas.height = rect.height * devicePixelRatio;
+      ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function drawFrame(time) {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      const isAerial = cameras[activeCam].type === 'aerial';
+
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      if (isAerial) {
+        grad.addColorStop(0, '#0E1218');
+        grad.addColorStop(0.5, '#201B0E');
+        grad.addColorStop(1, '#090B0E');
+      } else {
+        grad.addColorStop(0, '#10151E');
+        grad.addColorStop(0.5, '#171C26');
+        grad.addColorStop(1, '#090B0E');
+      }
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Líneas de movimiento y relieve
+      ctx.strokeStyle = isAerial ? 'rgba(234, 179, 8, 0.22)' : 'rgba(255, 255, 255, 0.12)';
+      ctx.lineWidth = isAerial ? 1.8 : 1.1;
+
+      const count = isAerial ? 8 : 5;
+      for (let i = 0; i < count; i++) {
+        const offset = ((time * (isAerial ? 0.035 : 0.02) + i * 65) % (h + 120)) - 60;
+        ctx.beginPath();
+        ctx.moveTo(0, offset);
+        ctx.quadraticCurveTo(w * 0.5, offset - (isAerial ? 48 : 18), w, offset + 14);
+        ctx.stroke();
+      }
+
+      // Guía sutil central de cámara (safe frame)
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(22, 22, w - 44, h - 44);
+
+      requestAnimationFrame(drawFrame);
+    }
+
+    requestAnimationFrame(drawFrame);
   </script>
 </body>
 </html>
