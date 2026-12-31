@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sala de 3 Hilos + Concepto Vivo | BARBARIE</title>
+  <style>
+    :root {
+      --bg: #0b0d10; --panel: #13171f; --card: #1a202c; --border: rgba(255,255,255,.09);
+      --text: #f3f4f6; --muted: #9ca3af; --gold: #eab308;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, sans-serif; padding: 20px; }
+    .wrap { max-width: 1240px; margin: 0 auto; }
+    .top { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .top input { background: var(--panel); border: 1px solid var(--border); color: var(--text); padding: 9px 12px; border-radius: 10px; min-width: 240px; }
+    .btn { background: var(--gold); color: #0b0d10; border: 0; padding: 10px 16px; border-radius: 999px; font-weight: 700; cursor: pointer; }
+    .grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 16px; }
+    .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+    .tab { background: var(--card); color: var(--muted); border: 1px solid var(--border); padding: 8px 14px; border-radius: 999px; cursor: pointer; font-weight: 600; }
+    .tab.active { background: var(--gold); color: #0b0d10; border-color: var(--gold); }
+    .msgs { display: flex; flex-direction: column; gap: 8px; min-height: 260px; max-height: 360px; overflow: auto; margin-bottom: 12px; }
+    .msg { background: var(--card); padding: 10px 12px; border-radius: 12px; font-size: .92rem; }
+    .msg small { color: var(--gold); font-weight: 700; display: block; margin-bottom: 2px; }
+    .composer { display: flex; gap: 8px; }
+    .composer input { flex: 1; background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 10px; }
+    .box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+    .box h3 { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--gold); margin-bottom: 6px; }
+    ul { padding-left: 18px; font-size: .9rem; color: #e5e7eb; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1 style="font-size:1.35rem;">Mesa de Socios · 3 Hilos + Concepto Vivo</h1>
+        <small style="color:var(--muted);">Cada socio habla aparte; Gemini ata las ideas al centro.</small>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <input id="proyecto" value="Clásico Venezuela Renace" />
+        <input id="workerUrl" placeholder="URL Cloudflare Worker (opcional)" />
+        <button class="btn" onclick="decantar()">Decantar con Gemini</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <section class="panel">
+        <div class="tabs">
+          <button class="tab active" data-s="socio1" onclick="setSocio('socio1', this)">Socio 1 (Dirección)</button>
+          <button class="tab" data-s="socio2" onclick="setSocio('socio2', this)">Socio 2 (Campo)</button>
+          <button class="tab" data-s="socio3" onclick="setSocio('socio3', this)">Socio 3 (Labs/Cloud)</button>
+        </div>
+        <div class="msgs" id="msgs"></div>
+        <div class="composer">
+          <input id="texto" placeholder="Escribe tu idea para este hilo..." onkeydown="if(event.key==='Enter') enviar()" />
+          <button class="btn" onclick="enviar()">Enviar</button>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <div class="box">
+          <h3>Concepto Central (Ronda <span id="ronda">0</span>)</h3>
+          <p id="concepto" style="font-size:.93rem;">Aún sin decantar. Agrega ideas en los hilos y pulsa "Decantar con Gemini".</p>
+        </div>
+        <div class="box">
+          <h3>Lectura por Socio</h3>
+          <p id="resumenSocios" style="font-size:.88rem; color:var(--muted);">—</p>
+        </div>
+        <div class="box">
+          <h3>Tensiones / Huecos</h3>
+          <ul id="tensiones"><li>—</li></ul>
+        </div>
+        <div class="box">
+          <h3>Decisiones para Cerrar</h3>
+          <ul id="decisiones"><li>—</li></ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const hilos = {
+      socio1: [{ autor: "Socio 1", texto: "Queremos Clean Feed 1080p60 y 2 cámaras aéreas con estética de gran vuelta." }],
+      socio2: [{ autor: "Socio 2", texto: "3 cámaras en salida, meta y podio con respaldo SRT." }],
+      socio3: [{ autor: "Socio 3", texto: "Dashboard en la nube para el estudio sin tocar la señal limpia." }]
+    };
+    let actual = "socio1";
+    let ronda = 0;
+    let conceptoAnterior = null;
+
+    function setSocio(id, btn) {
+      actual = id;
+      document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t === btn));
+      renderMsgs();
+    }
+
+    function renderMsgs() {
+      const box = document.getElementById("msgs");
+      box.innerHTML = hilos[actual].map(m => `<div class="msg"><small>${m.autor}</small>${escapeHtml(m.texto)}</div>`).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function enviar() {
+      const inp = document.getElementById("texto");
+      const val = inp.value.trim();
+      if (!val) return;
+      hilos[actual].push({ autor: actual.toUpperCase(), texto: val });
+      inp.value = "";
+      renderMsgs();
+    }
+
+    async function decantar() {
+      ronda++;
+      document.getElementById("ronda").textContent = ronda;
+      const url = document.getElementById("workerUrl").value.trim();
+      const proyecto = document.getElementById("proyecto").value.trim();
+
+      let out;
+      if (url) {
+        const r = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ proyecto, hilos, conceptoAnterior })
+        });
+        out = await r.json();
+      } else {
+        out = {
+          resumen_socios: {
+            socio1: hilos.socio1.at(-1)?.texto || "Sin aportes",
+            socio2: hilos.socio2.at(-1)?.texto || "Sin aportes",
+            socio3: hilos.socio3.at(-1)?.texto || "Sin aportes"
+          },
+          concepto_central: `Señal limpia multicámara (2 aéreas + 3 en sitio) para ${proyecto}, con ecosistema cloud paralelo para el estudio.`,
+          tensiones: ["Confirmar permisos de vuelo y respaldo de enlace antes de cerrar costos."],
+          decisiones_clave: ["Validar audio ambiente vs dual en Clean Feed.", "Aprobar presupuesto base."]
+        };
+      }
+
+      conceptoAnterior = out.concepto_central;
+      document.getElementById("concepto").textContent = out.concepto_central;
+      document.getElementById("resumenSocios").innerHTML =
+        `<strong>S1:</strong> ${escapeHtml(out.resumen_socios.socio1)}<br>` +
+        `<strong>S2:</strong> ${escapeHtml(out.resumen_socios.socio2)}<br>` +
+        `<strong>S3:</strong> ${escapeHtml(out.resumen_socios.socio3)}`;
+      document.getElementById("tensiones").innerHTML = (out.tensiones || []).map(x => `<li>${escapeHtml(x)}</li>`).join("");
+      document.getElementById("decisiones").innerHTML = (out.decisiones_clave || []).map(x => `<li>${escapeHtml(x)}</li>`).join("");
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    renderMsgs();
+  </script>
+</body>
+</html>
